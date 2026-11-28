@@ -101,7 +101,8 @@
   $('#cancelCheckin').addEventListener('click',()=>{panel.classList.remove('open');selectedMood=null;$$('.mood').forEach(m=>m.classList.remove('selected'))});
   $$('.mood').forEach(m=>m.addEventListener('click',()=>{selectedMood=m.dataset.mood;$$('.mood').forEach(x=>x.classList.toggle('selected',x===m));$('#saveCheckin').disabled=false;$('#saveCheckin').style.opacity='1';$('#saveCheckin').style.cursor='pointer'}));
   // The reflection indicator combines user-reported context. It is intentionally not presented as a diagnosis.
-  $('#saveCheckin').addEventListener('click',()=>{
+  $('#saveCheckin').addEventListener('click',(event)=>{
+    event.preventDefault();event.stopImmediatePropagation();
     if(!selectedMood)return;
     const factors={sleep:Number($('#sleepQuality').value),workload:Number($('#workloadLevel').value),energy:Number($('#energyLevel').value),tension:Number($('#tensionLevel').value)};
     const moodFactor={great:1,good:2,okay:3,low:4,rough:5}[selectedMood];
