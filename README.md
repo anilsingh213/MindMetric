@@ -51,3 +51,19 @@ The journal currently clears after saving and does not persist to a server or da
 4. Add export and permanent deletion controls.
 5. Test with users and audit WCAG 2.2 AA contrast, keyboard access, and screen-reader behavior.
 6. Add professional-support and region-appropriate crisis pathways before any public wellbeing launch.
+
+
+## Backend API (Node.js + Express + MongoDB)
+
+The backend starter lives in `server/`. It includes account registration/login, HttpOnly JWT sessions, user-owned mood check-ins, journal entries, weekly insights, request validation, rate limits, and security headers.
+
+To run it locally:
+
+```bash
+cd server
+npm install
+# Copy .env.example to .env and configure MongoDB + JWT_SECRET
+npm run dev
+```
+
+See [server/README.md](server/README.md) for environment setup and API documentation. The current static frontend is still a separate prototype; configure its API URL and add the sign-in experience before treating the full product as connected. Do not deploy with placeholder secrets or sample stress values as clinical measurements.
