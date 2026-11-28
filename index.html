@@ -44,7 +44,7 @@
         <div class="greeting"><div class="eyebrow">SATURDAY, NOVEMBER 28</div><h1>Hey there, Anil <span aria-hidden="true">✳</span></h1><p>Take a breath. Let's see how you're doing today.</p></div>
         <section class="hero" aria-label="Today's stress snapshot">
           <div class="hero-copy"><div class="hero-tag"><span></span> YOUR DAILY SNAPSHOT</div><h2>Your wellbeing is worth checking in on.</h2><p>A little awareness goes a long way. Take a quick check-in to understand how today feels.</p><button class="light-btn" id="startCheckin">Start a check-in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-          <div class="score-wrap"><div class="gauge"><svg viewBox="0 0 120 120" aria-label="Stress score not yet recorded"><circle class="track" cx="60" cy="60" r="54"/><circle class="progress" cx="60" cy="60" r="54" id="gaugeProgress"/></svg><div class="gauge-text"><strong id="scoreValue">—</strong><span>STRESS SCORE</span></div><div class="gauge-caption" id="scoreCaption">Check in to begin</div></div></div>
+          <div class="score-wrap"><div class="gauge"><svg viewBox="0 0 120 120" aria-label="Stress score not yet recorded"><circle class="track" cx="60" cy="60" r="54"/><circle class="progress" cx="60" cy="60" r="54" id="gaugeProgress"/></svg><div class="gauge-text"><strong id="scoreValue">—</strong><span>REFLECTION INDICATOR</span></div><div class="gauge-caption" id="scoreCaption">Check in to begin</div></div></div>
         </section>
         <section class="checkin" id="checkinPanel" aria-labelledby="checkinTitle">
           <h3 id="checkinTitle">How are you feeling right now?</h3><p>There are no right or wrong answers. Choose what feels closest.</p>
@@ -107,7 +107,7 @@
     const factors={sleep:Number($('#sleepQuality').value),workload:Number($('#workloadLevel').value),energy:Number($('#energyLevel').value),tension:Number($('#tensionLevel').value)};
     const moodFactor={great:1,good:2,okay:3,low:4,rough:5}[selectedMood];
     const raw=(moodFactor*30+factors.sleep*20+factors.workload*20+(6-factors.energy)*15+factors.tension*15);
-    const score=Math.max(0,Math.min(100,Math.round((raw-20)*100/380)));
+    const score=Math.max(0,Math.min(100,Math.round((raw-100)/4)));
     const record={date:new Date().toISOString(),mood:selectedMood,score,factors,stressor:$('#mainStressor').value};
     const records=JSON.parse(sessionStorage.getItem('mindmetric_checkins')||'[]');records.unshift(record);sessionStorage.setItem('mindmetric_checkins',JSON.stringify(records.slice(0,100)));
     $('#scoreValue').textContent=score;$('#scoreCaption').textContent='Reflection indicator · not a diagnosis';$('#gaugeProgress').style.strokeDashoffset=339-(339*score/100);
