@@ -213,12 +213,31 @@
       .auth-theme-actions button{width:43px;height:43px;border-radius:15px}
     }
 
-  </style>
+  
+    /* Keep the initial route focused strictly on the reference login composition. */
+    .auth-form[hidden],#authDefault[hidden],#forgotForm[hidden],#resetForm[hidden]{display:none!important}
+    .auth-tabs,#authGuestArea,.auth-social-hint{display:none!important}
+    .auth-mobile-brand{font-size:0!important}
+    .auth-mobile-brand b{padding:23px}
+    .auth-mobile-brand svg{width:100%;height:100%;filter:drop-shadow(0 8px 5px rgba(15,70,190,.22))}
+    .auth-form-wrap h2{margin-top:0}
+    .auth-subtitle{margin-bottom:30px}
+    .auth-field input{padding-left:68px;background-repeat:no-repeat;background-position:25px center;background-size:23px 23px}
+    #loginEmail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2z'/%3E%3C/svg%3E")}
+    #loginPassword{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v2'/%3E%3C/svg%3E")}
+    .auth-primary{position:relative;display:flex;align-items:center;justify-content:center}
+    .auth-primary b{position:absolute;right:15px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.17);font-size:24px}
+    .auth-tagline{text-align:center;margin:42px 0 0;color:#52658f;font-size:10px;font-weight:800;letter-spacing:4px}
+    .auth-theme-actions button{font-size:0}
+    .auth-theme-actions button:before{content:"☾";font-size:23px}
+    body.dark-theme .auth-tagline{color:#b8c9e8}
+    @media(max-width:600px){.auth-tagline{margin-top:34px;font-size:9px;letter-spacing:3px}}
+\n  </style>
 </head>
 <body>
 
 <div class="auth-gate" id="authGate">
-  <div class="auth-theme-actions"><button type="button" id="authThemeToggle" aria-label="Toggle night mode">☾</button><button type="button" id="openAppearance" aria-label="Customize appearance">✦</button></div>
+  <div class="auth-theme-actions"><button type="button" id="authThemeToggle" aria-label="Toggle night mode">☾</button></div>
   <section class="auth-card" aria-label="MindMetric account">
     <div class="auth-story">
       <div class="auth-brand"><span class="auth-brand-mark">✳</span> mindmetric.</div>
@@ -236,16 +255,16 @@
     </div>
     <div class="auth-form-side">
       <div class="auth-form-wrap">
-        <div class="auth-mobile-brand"><b>✳</b> mindmetric.</div>
+        <div class="auth-mobile-brand" aria-label="MindMetric"><b><svg viewBox="0 0 100 112" role="img" aria-label="MindMetric flame logo"><defs><linearGradient id="flameBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58b5ff"/><stop offset=".52" stop-color="#1764f5"/><stop offset="1" stop-color="#082da9"/></linearGradient><linearGradient id="flameWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d2ff"/></linearGradient></defs><path d="M52 4C25 28 38 43 15 57 2 66 10 91 31 105 29 84 50 78 59 62 70 42 53 27 52 4Z" fill="url(#flameBlue)"/><path d="M57 10C52 31 83 38 83 60 83 77 72 94 55 104 70 78 41 68 42 48 43 33 55 23 57 10Z" fill="url(#flameWhite)"/></svg></b></div>
         <div id="authDefault">
-          <h2 id="authTitle">Welcome back ✨</h2>
-          <p class="auth-subtitle" id="authSubtitle">Your space is right where you left it.</p>
+          <h2 id="authTitle">Welcome Back</h2>
+          <p class="auth-subtitle" id="authSubtitle">Sign in to continue</p>
           <div class="auth-tabs" role="tablist"><button type="button" class="active" id="showLogin" role="tab">Log in</button><button type="button" id="showRegister" role="tab">Create account</button></div>
           <form class="auth-form" id="loginForm">
             <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
             <label class="auth-field">Password<span class="auth-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="auth-eye" data-toggle="loginPassword">Show</button></span></label>
             <div class="auth-row auth-login-options"><label class="remember-option"><input id="rememberMe" type="checkbox" checked><span class="remember-box">✓</span> Remember me</label><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
-            <button class="auth-primary" type="submit">Log in to my space →</button>
+            <button class="auth-primary" type="submit"><span>Login</span><b aria-hidden="true">➜</b></button>
           </form>
           <form class="auth-form" id="registerForm" hidden>
             <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="What should we call you?" required minlength="2" maxlength="60"></label>
@@ -444,8 +463,8 @@
     registerForm.hidden = !registering;
     document.getElementById('showLogin').classList.toggle('active', !registering);
     document.getElementById('showRegister').classList.toggle('active', registering);
-    document.getElementById('authTitle').textContent = registering ? 'Make this space yours ✨' : 'Welcome back ✨';
-    document.getElementById('authSubtitle').textContent = registering ? 'A few details, then you’re in.' : 'Your space is right where you left it.';
+    document.getElementById('authTitle').textContent = registering ? 'Create Account' : 'Welcome Back';
+    document.getElementById('authSubtitle').textContent = registering ? 'Create your MindMetric account' : 'Sign in to continue';
   }
   async function request(path, payload) {
     let response;
