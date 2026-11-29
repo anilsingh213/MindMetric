@@ -1,0 +1,31 @@
+const mongoose = require('mongoose');
+
+const stressAssessmentSchema = new mongoose.Schema({
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true
+  },
+  mood: {
+    type: String,
+    enum: ['great', 'good', 'okay', 'low', 'rough'],
+    required: true
+  },
+  sleepQuality: { type: Number, min: 1, max: 5, required: true },
+  workloadLevel: { type: Number, min: 1, max: 5, required: true },
+  energyLevel: { type: Number, min: 1, max: 5, required: true },
+  tensionLevel: { type: Number, min: 1, max: 5, required: true },
+  mainStressor: {
+    type: String,
+    enum: ['not-sure', 'work-study', 'relationships', 'money', 'health', 'future', 'other'],
+    default: 'not-sure'
+  },
+  note: { type: String, trim: true, maxlength: 500, default: '' },
+  // A self-reflection indicator only; this is not a validated clinical stress score.
+  reflectionScore: { type: Number, min: 0, max: 100, required: true }
+}, { timestamps: true });
+
+stressAssessmentSchema.index({ user: 1, createdAt: -1 });
+
+module.exports = mongoose.model('StressAssessment', stressAssessmentSchema);
