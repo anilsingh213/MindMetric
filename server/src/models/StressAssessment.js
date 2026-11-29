@@ -24,7 +24,7 @@ const stressAssessmentSchema = new mongoose.Schema({
   note: { type: String, trim: true, maxlength: 500, default: '' },
   // A self-reflection indicator only; this is not a validated clinical stress score.
   reflectionScore: { type: Number, min: 0, max: 100, required: true }
-}, { timestamps: true });
+}, { timestamps: true, collection: 'checkins' });
 
 stressAssessmentSchema.index({ user: 1, createdAt: -1 });
 
