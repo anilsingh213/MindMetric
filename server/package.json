@@ -2,12 +2,12 @@
   "name": "mindmetric-api",
   "version": "1.0.0",
   "private": true,
-  "description": "MindMetric REST API for accounts, mood check-ins, journal entries and personal insights",
+  "description": "MindMetric REST API for accounts, stress assessments, journal entries and personal insights",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "check": "node --check src/server.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js"
+    "check": "node --check src/server.js && node --check src/config/db.js && node --check src/middleware/auth.js && node --check src/models/User.js && node --check src/models/StressAssessment.js && node --check src/models/JournalEntry.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js"
   },
   "engines": { "node": ">=20" },
   "dependencies": {
