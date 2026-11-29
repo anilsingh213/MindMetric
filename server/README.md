@@ -35,6 +35,8 @@ All bodies use JSON. Authenticated endpoints use the HttpOnly `mindmetric_token`
 | GET | `/api/health` | No | API status |
 | POST | `/api/auth/register` | No | Create account |
 | POST | `/api/auth/login` | No | Sign in |
+| POST | `/api/auth/forgot-password` | No | Email a one-time password reset link |
+| POST | `/api/auth/reset-password` | No | Set a new password using the emailed token |
 | GET | `/api/auth/me` | Yes | Current account |
 | POST | `/api/auth/logout` | No | Clear session |
 | POST | `/api/checkins` | Yes | Save a stress assessment (legacy route retained) |
