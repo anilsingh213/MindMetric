@@ -1,35 +1,34 @@
 # MindMetric API
 
-Node.js + Express + MongoDB REST API for MindMetric.
-
-## Requirements
-
-- Node.js 20+
-- MongoDB local instance or MongoDB Atlas database
+Node.js 20+, Express 4 and MongoDB/Mongoose API for MindMetric.
 
 ## Setup
 
+From this directory:
+
 ```bash
-cd server
 npm install
 ```
 
-Copy `.env.example` to `.env`, then set:
-- `MONGODB_URI`: your MongoDB connection string
-- `JWT_SECRET`: a unique random secret (at least 32 characters)
-- `CLIENT_ORIGIN`: exact frontend origin; comma-separate multiple origins if needed
+Copy `.env.example` to `.env`. Set:
+- `MONGODB_URI`: your MongoDB Atlas connection string (or local MongoDB URI). Replace the username, password and cluster-host placeholders in the Atlas URI privately.
+- `JWT_SECRET`: a unique random value of at least 32 characters.
+- `CLIENT_ORIGIN`: the exact origin serving the frontend; comma-separate origins only when needed.
 
-Start the API:
+Do not commit `.env`. It is excluded by `.gitignore`.
+
+Start and check:
 
 ```bash
 npm run dev
+npm run check
 ```
 
-Health check: `GET http://localhost:5000/api/health`
+Health check: `GET http://localhost:5000/api/health`. A successful health response only proves the API process is responding; successful startup also requires a working MongoDB connection and a valid JWT secret.
 
 ## API
 
-All request and response bodies use JSON. Authenticated endpoints use an HttpOnly session cookie named `mindmetric_token`; send requests with credentials enabled.
+All bodies use JSON. Authenticated endpoints use the HttpOnly `mindmetric_token` cookie; browser requests must include `credentials: 'include'`.
 
 | Method | Endpoint | Auth | Purpose |
 |---|---|---:|---|
@@ -38,26 +37,34 @@ All request and response bodies use JSON. Authenticated endpoints use an HttpOnl
 | POST | `/api/auth/login` | No | Sign in |
 | GET | `/api/auth/me` | Yes | Current account |
 | POST | `/api/auth/logout` | No | Clear session |
-| POST | `/api/checkins` | Yes | Save mood check-in |
-| GET | `/api/checkins?limit=30` | Yes | List own check-ins |
-| DELETE | `/api/checkins/:id` | Yes | Delete own check-in |
+| POST | `/api/checkins` | Yes | Save a stress assessment (legacy route retained) |
+| GET | `/api/checkins?limit=30` | Yes | List the signed-in user's assessments |
+| DELETE | `/api/checkins/:id` | Yes | Delete own assessment |
 | POST | `/api/journal` | Yes | Save journal entry |
 | GET | `/api/journal?limit=20` | Yes | List own journal entries |
 | DELETE | `/api/journal/:id` | Yes | Delete own journal entry |
 | GET | `/api/insights/weekly` | Yes | Last-seven-day summary |
 
-### Example requests
+### Create a full assessment
+
+```json
+{
+  "mood": "okay",
+  "sleepQuality": 3,
+  "workloadLevel": 4,
+  "energyLevel": 2,
+  "tensionLevel": 3,
+  "mainStressor": "work-study",
+  "note": "A busy day with several deadlines."
+}
+```
+
+Ratings are integers from 1 to 5 and use the same field values as the MindMetric check-in screen. For backward compatibility, omitted rating fields default to 3, and the existing `/api/checkins` route and `checkIn` response property remain available.
 
 Register:
 
 ```json
-{ "name": "Anil", "email": "anil@example.com", "password": "use-a-strong-password" }
-```
-
-Create a check-in:
-
-```json
-{ "mood": "okay", "note": "A busy day with several deadlines." }
+{ "name": "Example User", "email": "user@example.com", "password": "use-a-strong-password" }
 ```
 
 Create a journal entry:
@@ -66,26 +73,17 @@ Create a journal entry:
 { "prompt": "What is on your mind?", "body": "I want to reflect on today..." }
 ```
 
-Frontend fetch example:
+## Data ownership and security
 
-```js
-const response = await fetch('http://localhost:5000/api/auth/me', {
-  credentials: 'include'
-});
-const data = await response.json();
-```
+- Passwords are bcrypt-hashed; plaintext passwords are never stored or returned.
+- Email addresses are normalized to lowercase and uniquely indexed.
+- Sessions use signed JWTs in HttpOnly cookies.
+- CORS uses an explicit origin allowlist with credentials.
+- Helmet, JSON size limits, and API/auth rate limits are enabled.
+- Every assessment, insight and journal query is scoped to the authenticated user's ID. Users cannot read or delete another user's records by changing an ID.
+- Use HTTPS in production. For cross-site frontend/API hosting, configure `COOKIE_SAME_SITE=none` and HTTPS on both origins; add CSRF protection before exposing cookie-authenticated write operations publicly.
+- Never commit `.env` or expose database credentials/JWT secrets.
 
-## Security and privacy notes
+## Important note
 
-- Passwords are hashed with bcrypt; plaintext passwords are never stored.
-- JWT sessions are stored in HttpOnly cookies.
-- CORS uses an explicit origin allowlist and credentials.
-- Helmet security headers, JSON size limit, and API/auth rate limits are enabled.
-- Every personal-data query is scoped to the authenticated user.
-- Use HTTPS in production. If frontend and API are cross-site, set `COOKIE_SAME_SITE=none` and deploy both over HTTPS.
-- Do not commit `.env` or expose database credentials/JWT secrets.
-- Add CSRF protection before deploying cookie-authenticated write operations publicly; keep the frontend and API on a trusted same-site origin where possible.
-
-## Wellbeing disclaimer
-
-Mood-to-score mapping is a simple reflective prompt, not a validated stress scale or clinical assessment. Do not use this API to diagnose, triage, or make medical decisions. The weekly average is descriptive only.
+The reflection score is a simple self-reflection indicator, not a validated stress scale, diagnosis, triage tool or medical assessment. It must not be used for medical decisions.
