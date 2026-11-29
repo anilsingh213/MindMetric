@@ -255,6 +255,19 @@
     body.dark-theme #registerName::placeholder,body.dark-theme #registerEmail::placeholder,
     body.dark-theme #registerPassword::placeholder,body.dark-theme #registerConfirm::placeholder{color:#aab9d6}
 
+  
+    /* Registration field icons: user, email and lock, matching the login screen */
+    #registerName,#registerEmail,#registerPassword,#registerConfirm{
+      padding-left:68px!important;
+      background-repeat:no-repeat!important;
+      background-position:25px center!important;
+      background-size:23px 23px!important;
+    }
+    #registerName{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2z'/%3E%3C/svg%3E")}
+    #registerEmail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E")}
+    #registerPassword,#registerConfirm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v2'/%3E%3C/svg%3E")}
+    #registerPassword,#registerConfirm{padding-right:72px!important}
+
   </style>
 </head>
 <body>
@@ -291,7 +304,7 @@
           </form>
           <form class="auth-form" id="registerForm" hidden>
             <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="Name (Full name)" aria-label="Name (Full name)" required minlength="2" maxlength="60"></label>
-            <label class="auth-field">Email address<input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+            <label class="auth-field">Email address<input id="registerEmail" type="email" autocomplete="email" placeholder="Email ID (you@example.com)" aria-label="Email ID" required maxlength="254"></label>
             <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" aria-label="Create password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
             <div class="password-rules" id="passwordRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
             <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" aria-label="Re-enter password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
