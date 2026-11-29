@@ -21,7 +21,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     select: false
-  }
+  },
+  resetPasswordTokenHash: { type: String, select: false },
+  resetPasswordExpires: { type: Date, select: false },
+  sessionVersion: { type: Number, default: 0, select: false }
 }, { timestamps: true });
 
 userSchema.index({ email: 1 }, { unique: true });
