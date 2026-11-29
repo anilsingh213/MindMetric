@@ -12,8 +12,8 @@ async function requireAuth(req, res, next) {
     if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured.');
 
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(payload.sub).select('_id name email');
-    if (!user) return res.status(401).json({ message: 'Your session is no longer valid.' });
+    const user = await User.findById(payload.sub).select('_id name email +sessionVersion');
+    if (!user || (payload.ver || 0) !== (user.sessionVersion || 0)) return res.status(401).json({ message: 'Your session is no longer valid. Please sign in again.' });
 
     req.user = user;
     next();
