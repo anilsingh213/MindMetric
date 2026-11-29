@@ -270,10 +270,13 @@
 
   
     /* Inline SVG icons are used so the registration icons render reliably on GitHub Pages. */
-    .auth-icon-wrap{display:block;position:relative;width:100%}
-    .auth-icon-wrap>.auth-field-icon{position:absolute;z-index:2;left:22px;top:50%;transform:translateY(-50%);width:22px;height:22px;fill:none;stroke:#586d9b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-    .auth-icon-wrap>input{padding-left:60px!important}
+    .auth-icon-wrap{display:block;position:relative;width:100%;isolation:isolate}
+    .auth-icon-wrap>.auth-field-icon{position:absolute;z-index:5;left:22px;top:50%;transform:translateY(-50%);width:22px;height:22px;fill:none;stroke:#586d9b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:1;visibility:visible}
+    .auth-icon-wrap>input{position:relative;z-index:1;padding-left:68px!important}
+    .auth-icon-wrap>input:focus{padding-left:68px!important}
     .auth-icon-wrap>input[type="password"]{padding-right:68px!important}
+    .auth-icon-wrap>input[type="password"]:focus{padding-right:68px!important}
+    .auth-icon-wrap>.auth-eye{z-index:6}
     body.dark-theme .auth-icon-wrap>.auth-field-icon{stroke:#b8cbea}
 
   </style>
