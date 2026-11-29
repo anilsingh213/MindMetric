@@ -232,7 +232,16 @@
     .auth-theme-actions button:before{content:"☾";font-size:23px}
     body.dark-theme .auth-tagline{color:#b8c9e8}
     @media(max-width:600px){.auth-tagline{margin-top:34px;font-size:9px;letter-spacing:3px}}
-\n  </style>
+\n  
+    .auth-signup-prompt{text-align:center;margin:18px 0 0;color:#53658e;font-size:13px}
+    .auth-signup-prompt button,.auth-back-login{border:0;background:transparent;color:#1457df;font-weight:800;padding:4px 2px}
+    .auth-signup-prompt button:hover,.auth-back-login:hover{text-decoration:underline}
+    .auth-back-login{align-self:center;font-size:13px;margin-top:2px}
+    .auth-signup-prompt[hidden]{display:none!important}
+    body.dark-theme .auth-signup-prompt{color:#bdcbea}
+    body.dark-theme .auth-signup-prompt button,body.dark-theme .auth-back-login{color:#91b8ff}
+
+  </style>
 </head>
 <body>
 
@@ -272,7 +281,7 @@
             <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Make it strong" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
             <div class="password-rules" id="passwordRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
             <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Type it again" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
-            <button class="auth-primary" type="submit">Create my account ✨</button>
+            <button class="auth-primary" type="submit">Create my account ✨</button><button type="button" class="auth-link auth-back-login" id="registerBackToLogin">Already have an account? Log in</button>
           </form>
         </div>
         <form class="auth-form" id="forgotForm" hidden>
@@ -288,7 +297,7 @@
           <button class="auth-primary" type="submit">Update password →</button>
         </form>
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-        <div class="auth-social-note"><span></span> OR CONTINUE WITH <span></span></div><div class="auth-socials"><button type="button" disabled aria-label="Google sign in coming soon"><b class="google-letter">G</b></button><button type="button" disabled aria-label="Discord sign in coming soon"><b class="discord-letter">◉</b></button><button type="button" disabled aria-label="Facebook sign in coming soon"><b class="facebook-letter">f</b></button></div><p class="auth-hint auth-social-hint">Social sign-in is coming soon.</p><div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div><p class="auth-tagline">PLAY&nbsp; • &nbsp;COMPETE&nbsp; • &nbsp;GROW TOGETHER</p>
+        <div class="auth-social-note"><span></span> OR CONTINUE WITH <span></span></div><div class="auth-socials"><button type="button" disabled aria-label="Google sign in coming soon"><b class="google-letter">G</b></button><button type="button" disabled aria-label="Discord sign in coming soon"><b class="discord-letter">◉</b></button><button type="button" disabled aria-label="Facebook sign in coming soon"><b class="facebook-letter">f</b></button></div><p class="auth-signup-prompt" id="loginSignupPrompt">New to MindMetric? <button type="button" id="createAccountPrompt">Create account</button></p><p class="auth-hint auth-social-hint">Social sign-in is coming soon.</p><div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div><p class="auth-tagline">PLAY&nbsp; • &nbsp;COMPETE&nbsp; • &nbsp;GROW TOGETHER</p>
       </div>
     </div>
   </section>
@@ -465,6 +474,7 @@
     document.getElementById('showRegister').classList.toggle('active', registering);
     document.getElementById('authTitle').textContent = registering ? 'Create Account' : 'Welcome Back';
     document.getElementById('authSubtitle').textContent = registering ? 'Create your MindMetric account' : 'Sign in to continue';
+    document.getElementById('loginSignupPrompt').hidden = registering;
   }
   async function request(path, payload) {
     let response;
@@ -535,6 +545,8 @@
 
   document.getElementById('showLogin').addEventListener('click', () => mode('login'));
   document.getElementById('showRegister').addEventListener('click', () => mode('register'));
+  document.getElementById('createAccountPrompt').addEventListener('click', () => mode('register'));
+  document.getElementById('registerBackToLogin').addEventListener('click', () => mode('login'));
   document.getElementById('forgotLink').addEventListener('click', () => { showView('forgot'); document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value; });
   document.getElementById('backToLogin').addEventListener('click', () => mode('login'));
   document.querySelectorAll('[data-toggle]').forEach(button => button.addEventListener('click', () => {
