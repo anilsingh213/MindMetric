@@ -18,9 +18,126 @@
     @media(max-width:850px){.shell{grid-template-columns:1fr;padding:24px 25px 40px}.sidebar{display:none}.main{max-width:680px}.mobile-brand{display:flex;align-items:center;gap:9px;font:800 17px Manrope}.mobile-brand .brand-mark{width:31px;height:31px;border-radius:11px}.topbar{margin-bottom:30px}.mobile-nav{position:fixed;z-index:15;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:2px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.mobile-nav button{border:0;background:transparent;color:#8a958d;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 13px;font-size:9px;font-weight:600;min-width:58px}.mobile-nav button svg{width:19px;height:19px}.mobile-nav button.active{color:var(--green)}.toast{bottom:90px}}
     @media(max-width:560px){.shell{padding:18px 16px calc(100px + env(safe-area-inset-bottom))}.topbar{margin-bottom:26px}.date{font-size:10px}.top-actions{gap:8px}.icon-btn{width:36px;height:36px}.avatar{width:36px;height:36px}.greeting{margin-bottom:21px}.greeting h1{font-size:28px}.hero{grid-template-columns:1fr .72fr;padding:21px 18px;border-radius:22px;gap:2px}.hero h2{font-size:20px;margin:13px 0 6px}.hero p{font-size:10px;margin-bottom:14px}.hero-tag{font-size:8px;padding:6px 8px}.light-btn{font-size:9px;padding:10px 11px}.gauge{width:112px;height:112px}.gauge-text strong{font-size:29px}.gauge-text span{font-size:8px}.gauge-caption{font-size:8px;bottom:-14px}.section-head{margin:26px 0 12px}.section-head h3{font-size:14px}.stats{gap:8px}.stat{padding:12px 11px;border-radius:15px}.stat-icon{width:25px;height:25px}.stat small{font-size:9px}.stat strong{font-size:20px;margin:9px 0 2px}.stat p{font-size:8px}.content-grid{grid-template-columns:1fr;gap:10px}.panel{padding:17px}.tip-card{min-height:155px}.tools{gap:8px}.tool{padding:12px 10px;border-radius:15px}.tool-icon{width:31px;height:31px;margin-bottom:10px}.tool strong{font-size:10px}.tool span{font-size:8px}.moods{gap:5px}.mood{font-size:9px;padding:10px 2px}.mood .face{font-size:21px}.checkin{padding:19px}.page-heading h1{font-size:25px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  
+    /* MindMetric account experience */
+    .auth-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 12% 12%,rgba(211,239,153,.48),transparent 28%),radial-gradient(circle at 88% 82%,rgba(222,210,255,.58),transparent 30%),#f5f6f1;overflow:auto}
+    .auth-gate[hidden]{display:none}
+    .auth-card{width:min(1040px,100%);min-height:620px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:32px;overflow:hidden;box-shadow:0 30px 100px rgba(30,52,39,.15)}
+    .auth-story{position:relative;overflow:hidden;padding:48px;background:linear-gradient(145deg,#193f32,#245b45 58%,#557a60);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+    .auth-story:before,.auth-story:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;width:420px;height:420px;right:-210px;top:80px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
+    .auth-story:after{width:260px;height:260px;right:-120px;top:160px}
+    .auth-brand{display:flex;align-items:center;gap:10px;font:800 20px Manrope;letter-spacing:-.8px;position:relative;z-index:1}
+    .auth-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:14px;background:#d9ef9b;color:#244532;font-size:20px}
+    .auth-story-copy{position:relative;z-index:1;max-width:400px}
+    .auth-kicker{display:inline-flex;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:30px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#e0eddf}
+    .auth-story h1{font:800 clamp(34px,4vw,49px)/1.08 Manrope;letter-spacing:-2.4px;margin:22px 0 15px}
+    .auth-story h1 em{font-style:normal;color:#d9ef9b}
+    .auth-story-copy p{font-size:13px;line-height:1.8;color:#d3e1d5;max-width:350px}
+    .auth-perks{display:grid;gap:11px;margin-top:28px}
+    .auth-perks span{font-size:12px;color:#edf5ed;display:flex;align-items:center;gap:10px}
+    .auth-perks b{width:22px;height:22px;border-radius:8px;background:rgba(217,239,155,.17);color:#d9ef9b;display:grid;place-items:center}
+    .auth-story-foot{position:relative;z-index:1;color:#c1d2c4;font-size:10px;line-height:1.6}
+    .auth-form-side{padding:44px clamp(25px,5vw,58px);display:flex;align-items:center;justify-content:center}
+    .auth-form-wrap{width:100%;max-width:390px}
+    .auth-mobile-brand{display:none}
+    .auth-form-wrap h2{font:800 27px Manrope;letter-spacing:-1.1px;margin:0 0 7px;color:#17251f}
+    .auth-subtitle{font-size:12px;line-height:1.6;color:#758078;margin:0 0 23px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#f2f5f0;border-radius:14px;margin-bottom:23px}
+    .auth-tabs button{border:0;background:transparent;border-radius:10px;padding:11px;color:#758078;font-size:12px;font-weight:700}
+    .auth-tabs button.active{background:#fff;color:#245b45;box-shadow:0 3px 12px rgba(30,52,39,.08)}
+    .auth-form{display:grid;gap:13px}
+    .auth-field{display:grid;gap:7px;color:#45554b;font-size:11px;font-weight:700}
+    .auth-input-wrap{position:relative}
+    .auth-field input{width:100%;height:47px;border:1px solid #e4eae2;border-radius:13px;padding:0 14px;background:#fbfcf9;color:#17251f;font-size:12px;outline:none;transition:.2s}
+    .auth-field input:focus{border-color:#80a98a;box-shadow:0 0 0 3px rgba(128,169,138,.14)}
+    .auth-field input::placeholder{color:#a5aea7}
+    .auth-input-wrap input{padding-right:60px}
+    .auth-eye{position:absolute;right:9px;top:8px;height:31px;border:0;background:transparent;color:#758078;font-size:10px;font-weight:700}
+    .auth-primary{height:48px;border:0;border-radius:13px;background:#245b45;color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 18px rgba(36,91,69,.16);transition:.2s}
+    .auth-primary:hover{background:#193f32;transform:translateY(-1px)}
+    .auth-primary:disabled{opacity:.6;cursor:wait;transform:none}
+    .auth-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .auth-link{border:0;background:transparent;color:#477a57;font-size:11px;font-weight:700;padding:5px 0}
+    .auth-divider{display:flex;align-items:center;gap:12px;color:#a0aaa2;font-size:10px;margin:17px 0}
+    .auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e9eee7}
+    .auth-guest{width:100%;height:46px;border:1px solid #dfe8dc;border-radius:13px;background:#f8faf6;color:#315b40;font-size:12px;font-weight:800;transition:.2s}
+    .auth-guest:hover{background:#edf4e9}
+    .auth-message{min-height:18px;margin:2px 0 0;font-size:11px;line-height:1.5;color:#b34f42}
+    .auth-message.success{color:#34764c}
+    .auth-hint{font-size:10px;line-height:1.6;color:#89948c;margin:0}
+    .password-rules{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:-3px}
+    .password-rules span{font-size:10px;color:#9aa49c;display:flex;gap:6px;align-items:center}
+    .password-rules span:before{content:"○";font-size:12px}
+    .password-rules span.ok{color:#3f8758}
+    .password-rules span.ok:before{content:"✓"}
+    .auth-account{display:flex;align-items:center;gap:8px}
+    .auth-account-name{font-size:10px;color:#647269;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .auth-logout{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 11px;color:#526158;font-size:10px;font-weight:700}
+    .guest-pill{font-size:10px;color:#795c36;background:#f7eadf;border-radius:20px;padding:7px 10px;font-weight:700}
+    @media(max-width:760px){.auth-gate{padding:12px}.auth-card{max-width:500px;min-height:0;display:block;border-radius:25px}.auth-story{display:none}.auth-form-side{padding:30px 24px}.auth-mobile-brand{display:flex;align-items:center;gap:8px;font:800 17px Manrope;margin-bottom:27px;color:#1c392b}.auth-mobile-brand b{width:32px;height:32px;border-radius:11px;background:#245b45;color:#d9ef9b;display:grid;place-items:center}.auth-form-wrap h2{font-size:25px}}
+    @media(max-width:390px){.auth-form-side{padding:24px 18px}.password-rules{grid-template-columns:1fr}.auth-row{align-items:flex-start}}
+
   </style>
 </head>
 <body>
+
+<div class="auth-gate" id="authGate">
+  <section class="auth-card" aria-label="MindMetric account">
+    <div class="auth-story">
+      <div class="auth-brand"><span class="auth-brand-mark">✳</span> mindmetric.</div>
+      <div class="auth-story-copy">
+        <span class="auth-kicker">your mind, your space</span>
+        <h1>Less pressure.<br><em>More you.</em></h1>
+        <p>A softer place to check in, understand your patterns and make room for the things that matter.</p>
+        <div class="auth-perks">
+          <span><b>✓</b> Your own private wellness space</span>
+          <span><b>✓</b> Tiny check-ins, meaningful patterns</span>
+          <span><b>✓</b> No streaks. No judgement. Just you.</span>
+        </div>
+      </div>
+      <div class="auth-story-foot">A self-reflection companion — not a diagnosis or a replacement for professional care.</div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-form-wrap">
+        <div class="auth-mobile-brand"><b>✳</b> mindmetric.</div>
+        <div id="authDefault">
+          <h2 id="authTitle">Welcome back ✨</h2>
+          <p class="auth-subtitle" id="authSubtitle">Your space is right where you left it.</p>
+          <div class="auth-tabs" role="tablist"><button type="button" class="active" id="showLogin" role="tab">Log in</button><button type="button" id="showRegister" role="tab">Create account</button></div>
+          <form class="auth-form" id="loginForm">
+            <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+            <label class="auth-field">Password<span class="auth-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="auth-eye" data-toggle="loginPassword">Show</button></span></label>
+            <div class="auth-row"><span></span><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
+            <button class="auth-primary" type="submit">Log in to my space →</button>
+          </form>
+          <form class="auth-form" id="registerForm" hidden>
+            <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="What should we call you?" required minlength="2" maxlength="60"></label>
+            <label class="auth-field">Email address<input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+            <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Make it strong" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
+            <div class="password-rules" id="passwordRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
+            <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Type it again" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
+            <button class="auth-primary" type="submit">Create my account ✨</button>
+          </form>
+        </div>
+        <form class="auth-form" id="forgotForm" hidden>
+          <h2>Reset your password</h2><p class="auth-subtitle">We'll email you a secure, one-time reset link.</p>
+          <label class="auth-field">Email address<input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <button class="auth-primary" type="submit">Send reset link →</button><button type="button" class="auth-link" id="backToLogin">← Back to log in</button>
+        </form>
+        <form class="auth-form" id="resetForm" hidden>
+          <h2>New password, fresh start ✨</h2><p class="auth-subtitle">Choose a strong password you haven't used here before.</p>
+          <label class="auth-field">New password<span class="auth-input-wrap"><input id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button type="button" class="auth-eye" data-toggle="resetPassword">Show</button></span></label>
+          <div class="password-rules" id="resetRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
+          <label class="auth-field">Confirm new password<input id="resetConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <button class="auth-primary" type="submit">Update password →</button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <div class="app">
   <div class="shell">
     <aside class="sidebar" aria-label="Main navigation">
@@ -145,5 +262,211 @@
   });
   renderJournalHistory();
 </script>
+
+<script>
+(() => {
+  const API = (window.MINDMETRIC_API_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api/auth';
+  const gate = document.getElementById('authGate');
+  const msg = document.getElementById('authMessage');
+  const defaultView = document.getElementById('authDefault');
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const forgotForm = document.getElementById('forgotForm');
+  const resetForm = document.getElementById('resetForm');
+  const guestArea = document.getElementById('authGuestArea');
+  let resetToken = '', resetEmail = '', currentUser = null;
+
+  const passwordChecks = value => ({
+    length: value.length >= 8 && value.length <= 72,
+    upper: /[A-Z]/.test(value),
+    lower: /[a-z]/.test(value),
+    number: /\d/.test(value),
+    special: /[^A-Za-z0-9]/.test(value)
+  });
+  function updateRules(inputId, containerId) {
+    const value = document.getElementById(inputId).value;
+    const checks = passwordChecks(value);
+    document.querySelectorAll('#' + containerId + ' [data-rule]').forEach(item => item.classList.toggle('ok', !!checks[item.dataset.rule]));
+  }
+  function showMessage(text, success=false) {
+    msg.textContent = text || '';
+    msg.classList.toggle('success', success);
+  }
+  function showView(view) {
+    defaultView.hidden = view !== 'default';
+    forgotForm.hidden = view !== 'forgot';
+    resetForm.hidden = view !== 'reset';
+    guestArea.hidden = view === 'reset';
+    showMessage('');
+  }
+  function mode(which) {
+    showView('default');
+    const registering = which === 'register';
+    loginForm.hidden = registering;
+    registerForm.hidden = !registering;
+    document.getElementById('showLogin').classList.toggle('active', !registering);
+    document.getElementById('showRegister').classList.toggle('active', registering);
+    document.getElementById('authTitle').textContent = registering ? 'Make this space yours ✨' : 'Welcome back ✨';
+    document.getElementById('authSubtitle').textContent = registering ? 'A few details, then you’re in.' : 'Your space is right where you left it.';
+  }
+  async function request(path, payload) {
+    let response;
+    try {
+      response = await fetch(API + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+    } catch (error) {
+      throw new Error('MindMetric API is not reachable yet. Please try again when the backend is running.');
+    }
+    const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.');
+    return data;
+  }
+  function enterApp(user, guest=false) {
+    currentUser = user || null;
+    sessionStorage.setItem('mindmetric_mode', guest ? 'guest' : 'account');
+    if (user) sessionStorage.setItem('mindmetric_user', JSON.stringify(user));
+    else sessionStorage.removeItem('mindmetric_user');
+    gate.hidden = true;
+    const top = document.querySelector('.top-actions');
+    if (top) {
+      let account = document.getElementById('accountControls');
+      if (!account) {
+        account = document.createElement('div');
+        account.id = 'accountControls';
+        account.className = 'auth-account';
+        top.append(account);
+      }
+      account.replaceChildren();
+      const label = document.createElement('span');
+      label.className = guest ? 'guest-pill' : 'auth-account-name';
+      label.textContent = guest ? 'GUEST MODE' : (user?.name || 'MY ACCOUNT');
+      account.append(label);
+      const exit = document.createElement('button');
+      exit.className = 'auth-logout';
+      exit.textContent = guest ? 'Exit guest' : 'Log out';
+      exit.addEventListener('click', leaveApp);
+      account.append(exit);
+    }
+    if (user) {
+      const greeting = document.querySelector('.greeting h1');
+      if (greeting) greeting.innerHTML = 'Hey, ' + escapeText(user.name) + ' <span aria-hidden="true">✳</span>';
+      const avatar = document.querySelector('.avatar');
+      if (avatar) avatar.textContent = user.name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase();
+    } else {
+      const greeting = document.querySelector('.greeting h1');
+      if (greeting) greeting.innerHTML = 'Hey there, guest <span aria-hidden="true">✳</span>';
+    }
+  }
+  function escapeText(value) {
+    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  async function leaveApp() {
+    if (currentUser) {
+      try { await fetch(API + '/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+    }
+    sessionStorage.removeItem('mindmetric_mode');
+    sessionStorage.removeItem('mindmetric_user');
+    currentUser = null;
+    gate.hidden = false;
+    mode('login');
+    showView('default');
+  }
+
+  document.getElementById('showLogin').addEventListener('click', () => mode('login'));
+  document.getElementById('showRegister').addEventListener('click', () => mode('register'));
+  document.getElementById('forgotLink').addEventListener('click', () => { showView('forgot'); document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value; });
+  document.getElementById('backToLogin').addEventListener('click', () => mode('login'));
+  document.querySelectorAll('[data-toggle]').forEach(button => button.addEventListener('click', () => {
+    const input = document.getElementById(button.dataset.toggle);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    button.textContent = input.type === 'password' ? 'Show' : 'Hide';
+  }));
+  document.getElementById('registerPassword').addEventListener('input', () => updateRules('registerPassword','passwordRules'));
+  document.getElementById('resetPassword').addEventListener('input', () => updateRules('resetPassword','resetRules'));
+
+  loginForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = loginForm.querySelector('button[type=submit]');
+    button.disabled = true; showMessage('Signing you in…');
+    try {
+      const data = await request('/login', { email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value });
+      enterApp(data.user);
+    } catch (error) { showMessage(error.message); }
+    finally { button.disabled = false; }
+  });
+  registerForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = document.getElementById('registerPassword').value;
+    const checks = passwordChecks(password);
+    if (!Object.values(checks).every(Boolean)) return showMessage('Your password needs all five checks below.');
+    if (password !== document.getElementById('registerConfirm').value) return showMessage('Those passwords don’t match yet.');
+    const button = registerForm.querySelector('button[type=submit]');
+    button.disabled = true; showMessage('Creating your space…');
+    try {
+      const data = await request('/register', { name: document.getElementById('registerName').value, email: document.getElementById('registerEmail').value, password });
+      enterApp(data.user);
+    } catch (error) { showMessage(error.message); }
+    finally { button.disabled = false; }
+  });
+  forgotForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = forgotForm.querySelector('button[type=submit]');
+    button.disabled = true; showMessage('Sending your reset link…');
+    try {
+      const data = await request('/forgot-password', { email: document.getElementById('forgotEmail').value });
+      showMessage(data.message, true);
+    } catch (error) { showMessage(error.message); }
+    finally { button.disabled = false; }
+  });
+  resetForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = document.getElementById('resetPassword').value;
+    if (!Object.values(passwordChecks(password)).every(Boolean)) return showMessage('Your password needs all five checks.');
+    if (password !== document.getElementById('resetConfirm').value) return showMessage('Those passwords don’t match yet.');
+    const button = resetForm.querySelector('button[type=submit]');
+    button.disabled = true; showMessage('Updating your password…');
+    try {
+      const data = await request('/reset-password', { email: resetEmail, token: resetToken, password });
+      showMessage(data.message, true);
+      resetToken = ''; resetEmail = '';
+      setTimeout(() => mode('login'), 1800);
+    } catch (error) { showMessage(error.message); }
+    finally { button.disabled = false; }
+  });
+  document.getElementById('continueGuest').addEventListener('click', () => enterApp(null, true));
+
+  async function boot() {
+    const hash = location.hash.startsWith('#reset=') ? location.hash.slice(7) : '';
+    if (hash) {
+      const params = new URLSearchParams(hash);
+      resetToken = params.get('reset') || '';
+      resetEmail = params.get('email') || '';
+      history.replaceState(null, '', location.pathname + location.search);
+      showView('reset');
+      if (!resetToken || !resetEmail) showMessage('This reset link looks incomplete. Request a new one.');
+      return;
+    }
+    try {
+      const response = await fetch(API + '/me', { credentials: 'include' });
+      if (response.ok) {
+        const data = await response.json();
+        enterApp(data.user);
+        return;
+      }
+    } catch (_) { /* Guest access remains available while the API is offline. */ }
+    if (sessionStorage.getItem('mindmetric_mode') === 'guest') {
+      enterApp(null, true);
+      return;
+    }
+    gate.hidden = false;
+  }
+  boot();
+})();
+</script>
+
 </body>
 </html>
