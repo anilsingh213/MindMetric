@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema({
     lowercase: true,
     trim: true,
     maxlength: 254,
-    match: [/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, 'Enter a valid email address.']
+    match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter a valid email address.']
   },
   // Store only a bcrypt hash. Never accept or return a plaintext password.
   passwordHash: {
