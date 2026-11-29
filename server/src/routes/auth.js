@@ -33,16 +33,16 @@ function cookieOptions() {
   };
 }
 function issueSession(user, res) {
-  const token = jwt.sign({ sub: user._id.toString() }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  const token = jwt.sign({ sub: user._id.toString(), ver: user.sessionVersion || 0 }, process.env.JWT_SECRET, { expiresIn: '7d' });
   res.cookie('mindmetric_token', token, cookieOptions());
 }
 function publicUser(user) {
   return { id: user._id, name: user.name, email: user.email };
 }
 function validPassword(password) {
-  return typeof password === 'string' && password.length >= 8 && password.length <= 72 &&
+  return typeof password === 'string' && password.length >= 8 && password.length <= 72 && Buffer.byteLength(password, 'utf8') <= 72 &&
     /[a-z]/.test(password) && /[A-Z]/.test(password) &&
-    /\d/.test(password) && /[^A-Za-z0-9]/.test(password);
+    /\d/.test(password) && /[^A-Za-z0-9\s]/.test(password);
 }
 function passwordMessage() {
   return 'Use 8–72 characters with at least one uppercase letter, one lowercase letter, one number and one special character.';
@@ -150,6 +150,7 @@ router.post('/reset-password', resetLimiter, async (req, res, next) => {
     if (!user) return res.status(400).json({ message: 'This reset link is invalid or has expired. Request a new one.' });
 
     user.passwordHash = await bcrypt.hash(password, 12);
+    user.sessionVersion = (user.sessionVersion || 0) + 1;
     user.resetPasswordTokenHash = undefined;
     user.resetPasswordExpires = undefined;
     await user.save();
