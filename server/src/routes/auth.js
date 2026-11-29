@@ -22,19 +22,24 @@ const resetLimiter = rateLimit({
   message: { message: 'Too many password reset requests. Try again later.' }
 });
 
-function cookieOptions() {
+function cookieOptions(remember = true) {
   const sameSite = process.env.COOKIE_SAME_SITE || 'lax';
-  return {
+  const options = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production' || sameSite === 'none',
     sameSite,
-    path: '/',
-    maxAge: 7 * 24 * 60 * 60 * 1000
+    path: '/'
   };
+  if (remember) options.maxAge = 30 * 24 * 60 * 60 * 1000;
+  return options;
 }
-function issueSession(user, res) {
-  const token = jwt.sign({ sub: user._id.toString(), ver: user.sessionVersion || 0 }, process.env.JWT_SECRET, { expiresIn: '7d' });
-  res.cookie('mindmetric_token', token, cookieOptions());
+function issueSession(user, res, remember = true) {
+  const token = jwt.sign(
+    { sub: user._id.toString(), ver: user.sessionVersion || 0 },
+    process.env.JWT_SECRET,
+    { expiresIn: remember ? '30d' : '1d' }
+  );
+  res.cookie('mindmetric_token', token, cookieOptions(remember));
 }
 function publicUser(user) {
   return { id: user._id, name: user.name, email: user.email };
@@ -103,7 +108,8 @@ router.post('/login', authLimiter, async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({ message: 'Email or password is incorrect.' });
     }
-    issueSession(user, res);
+    const remember = req.body.remember !== false;
+    issueSession(user, res, remember);
     res.json({ user: publicUser(user) });
   } catch (error) { next(error); }
 });
