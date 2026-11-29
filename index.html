@@ -241,6 +241,13 @@
     body.dark-theme .auth-signup-prompt{color:#bdcbea}
     body.dark-theme .auth-signup-prompt button,body.dark-theme .auth-back-login{color:#91b8ff}
 
+  
+    .auth-signup-prompt{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;text-align:center;margin:16px 0 2px;color:#53658e;font-size:13px;line-height:1.5}
+    .auth-signup-prompt button{display:inline!important;visibility:visible!important;border:0;background:transparent;color:#1457df;font-weight:800;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+    .auth-signup-prompt[hidden]{display:none!important}
+    body.dark-theme .auth-signup-prompt{color:#bdcbea}
+    body.dark-theme .auth-signup-prompt button{color:#91b8ff}
+
   </style>
 </head>
 <body>
@@ -273,7 +280,7 @@
             <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
             <label class="auth-field">Password<span class="auth-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="auth-eye" data-toggle="loginPassword">Show</button></span></label>
             <div class="auth-row auth-login-options"><label class="remember-option"><input id="rememberMe" type="checkbox" checked><span class="remember-box">✓</span> Remember me</label><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
-            <button class="auth-primary" type="submit"><span>Login</span><b aria-hidden="true">➜</b></button>
+            <button class="auth-primary" type="submit"><span>Login</span><b aria-hidden="true">➜</b></button><p class="auth-signup-prompt" id="loginSignupPrompt">New to MindMetric? <button type="button" id="createAccountPrompt">Create account</button></p>
           </form>
           <form class="auth-form" id="registerForm" hidden>
             <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="What should we call you?" required minlength="2" maxlength="60"></label>
@@ -297,7 +304,7 @@
           <button class="auth-primary" type="submit">Update password →</button>
         </form>
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-        <div class="auth-social-note"><span></span> OR CONTINUE WITH <span></span></div><div class="auth-socials"><button type="button" disabled aria-label="Google sign in coming soon"><b class="google-letter">G</b></button><button type="button" disabled aria-label="Discord sign in coming soon"><b class="discord-letter">◉</b></button><button type="button" disabled aria-label="Facebook sign in coming soon"><b class="facebook-letter">f</b></button></div><p class="auth-signup-prompt" id="loginSignupPrompt">New to MindMetric? <button type="button" id="createAccountPrompt">Create account</button></p><p class="auth-hint auth-social-hint">Social sign-in is coming soon.</p><div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div><p class="auth-tagline">PLAY&nbsp; • &nbsp;COMPETE&nbsp; • &nbsp;GROW TOGETHER</p>
+        <div class="auth-social-note"><span></span> OR CONTINUE WITH <span></span></div><div class="auth-socials"><button type="button" disabled aria-label="Google sign in coming soon"><b class="google-letter">G</b></button><button type="button" disabled aria-label="Discord sign in coming soon"><b class="discord-letter">◉</b></button><button type="button" disabled aria-label="Facebook sign in coming soon"><b class="facebook-letter">f</b></button></div><p class="auth-hint auth-social-hint">Social sign-in is coming soon.</p><div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div><p class="auth-tagline">PLAY&nbsp; • &nbsp;COMPETE&nbsp; • &nbsp;GROW TOGETHER</p>
       </div>
     </div>
   </section>
