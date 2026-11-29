@@ -268,6 +268,14 @@
     #registerPassword,#registerConfirm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586d9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v2'/%3E%3C/svg%3E")}
     #registerPassword,#registerConfirm{padding-right:72px!important}
 
+  
+    /* Inline SVG icons are used so the registration icons render reliably on GitHub Pages. */
+    .auth-icon-wrap{display:block;position:relative;width:100%}
+    .auth-icon-wrap>.auth-field-icon{position:absolute;z-index:2;left:22px;top:50%;transform:translateY(-50%);width:22px;height:22px;fill:none;stroke:#586d9b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+    .auth-icon-wrap>input{padding-left:60px!important}
+    .auth-icon-wrap>input[type="password"]{padding-right:68px!important}
+    body.dark-theme .auth-icon-wrap>.auth-field-icon{stroke:#b8cbea}
+
   </style>
 </head>
 <body>
@@ -303,11 +311,11 @@
             <button class="auth-primary" type="submit"><span>Login</span><b aria-hidden="true">➜</b></button><p class="auth-signup-prompt" id="loginSignupPrompt">New to MindMetric? <button type="button" id="createAccountPrompt">Create account</button></p>
           </form>
           <form class="auth-form" id="registerForm" hidden>
-            <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="Name (Full name)" aria-label="Name (Full name)" required minlength="2" maxlength="60"></label>
-            <label class="auth-field">Email address<input id="registerEmail" type="email" autocomplete="email" placeholder="Email ID (you@example.com)" aria-label="Email ID" required maxlength="254"></label>
-            <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" aria-label="Create password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
+            <label class="auth-field">Your name<span class="auth-input-wrap auth-icon-wrap"><svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2z"></path></svg><input id="registerName" type="text" autocomplete="name" placeholder="Name (Full name)" aria-label="Name (Full name)" required minlength="2" maxlength="60"></span></label>
+            <label class="auth-field">Email address<span class="auth-input-wrap auth-icon-wrap"><svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><input id="registerEmail" type="email" autocomplete="email" placeholder="Email ID (you@example.com)" aria-label="Email ID" required maxlength="254"></span></label>
+            <label class="auth-field">Create password<span class="auth-input-wrap auth-icon-wrap"><svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path></svg><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" aria-label="Create password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
             <div class="password-rules" id="passwordRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
-            <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" aria-label="Re-enter password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
+            <label class="auth-field">Confirm password<span class="auth-input-wrap auth-icon-wrap"><svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path></svg><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" aria-label="Re-enter password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
             <button class="auth-primary" type="submit">Create my account ✨</button><button type="button" class="auth-link auth-back-login" id="registerBackToLogin">Already have an account? Log in</button>
           </form>
         </div>
