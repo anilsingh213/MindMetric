@@ -141,6 +141,78 @@
     body.dark-theme .auth-social-note{color:#b8c7e2}
     @media(max-width:760px){.auth-theme-actions{top:18px;right:18px}.auth-theme-actions button{width:38px;height:38px}.auth-card{padding-top:34px}.auth-form-side{padding-top:42px}}
 
+  
+    /* Reference-matched single-column glass login screen */
+    .auth-gate{
+      min-height:100vh;align-items:flex-start;justify-content:center;padding:52px 20px 34px;
+      background:radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.98),transparent 48%),linear-gradient(145deg,#eaf1ff 0%,#e5edff 52%,#f2f5ff 100%);
+    }
+    .auth-gate:before,.auth-gate:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(255,255,255,.95);border-radius:50%;box-shadow:inset 4px 5px 18px rgba(111,146,218,.09),0 0 0 14px rgba(255,255,255,.13),0 18px 42px rgba(94,126,190,.10)}
+    .auth-gate:before{width:330px;height:330px;left:-205px;top:-145px}
+    .auth-gate:after{width:260px;height:260px;right:-165px;bottom:-105px}
+    .auth-card{display:block;width:min(560px,100%);min-height:0;max-width:560px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;position:relative;z-index:1}
+    .auth-story{display:none}
+    .auth-form-side{padding:30px 18px 26px;display:flex;align-items:flex-start;justify-content:center}
+    .auth-form-wrap{max-width:560px}
+    .auth-mobile-brand{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;margin:0 auto 32px;color:#102354;font-size:0}
+    .auth-mobile-brand b{width:132px;height:132px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(222,233,255,.75));border:1px solid rgba(255,255,255,.98);box-shadow:12px 16px 34px rgba(92,124,190,.18),-9px -9px 24px rgba(255,255,255,.9);font-size:66px;color:#1557e8;text-shadow:0 5px 12px rgba(27,81,214,.35)}
+    .auth-form-wrap h2{text-align:center;font-size:clamp(30px,5vw,43px);letter-spacing:-1.8px;color:#101d49;margin:0 0 8px}
+    .auth-subtitle{text-align:center;font-size:13px;letter-spacing:3px;color:#65749a;margin:0 0 26px}
+    .auth-tabs{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.8);border-radius:18px;margin:0 auto 22px;max-width:340px}
+    .auth-tabs button{color:#64759d}
+    .auth-tabs button.active{background:rgba(255,255,255,.85);color:#1456d9;box-shadow:0 5px 15px rgba(74,108,180,.12)}
+    .auth-form{gap:14px}
+    .auth-field{font-size:0;gap:0;color:#4c5f8c}
+    .auth-field input{height:64px;border-radius:23px;padding:0 24px;background:rgba(235,242,255,.76);border:1px solid rgba(255,255,255,.98);box-shadow:inset 3px 4px 9px rgba(105,133,185,.10),inset -3px -3px 9px rgba(255,255,255,.95),0 9px 18px rgba(86,117,180,.10);font-size:16px;color:#172b5c}
+    .auth-field input::placeholder{color:#7180a2}
+    .auth-input-wrap input{padding-right:72px}
+    .auth-eye{top:16px;right:17px;height:30px;color:#53678f;font-size:11px}
+    .auth-row{margin:4px 4px 2px}
+    .remember-option{font-size:14px;color:#263c6a;gap:10px}
+    .remember-box{width:27px;height:27px;border-radius:8px;font-size:15px}
+    .auth-link{font-size:14px;color:#1457df}
+    .auth-primary{height:68px;border-radius:28px;font-size:19px;background:linear-gradient(105deg,#3289ff 0%,#1451df 72%,#6358ed 100%);box-shadow:0 13px 25px rgba(36,88,221,.28),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.8)}
+    .auth-primary:hover{background:linear-gradient(105deg,#2379ef,#123fc9 72%,#5749dc)}
+    .auth-social-note{margin:28px 0 17px;letter-spacing:4px;justify-content:center;color:#60739f;font-size:10px}
+    .auth-social-note span{background:#aabce4}
+    .auth-socials{gap:20px}
+    .auth-socials button{width:82px;height:82px;border-radius:25px;background:rgba(237,243,255,.78);box-shadow:7px 9px 18px rgba(87,116,171,.14),-6px -6px 15px rgba(255,255,255,.95);font-size:32px}
+    .auth-social-hint{display:none}
+    .auth-divider{margin:23px 0 13px;color:#6d7da2;letter-spacing:2px}
+    .auth-guest{height:54px;border-radius:20px;background:rgba(239,244,255,.86);font-size:14px}
+    .auth-hint{font-size:11px;color:#7382a3}
+    .auth-message{text-align:center;font-size:12px}
+    .auth-theme-actions{top:24px;right:24px}
+    .auth-theme-actions button{width:56px;height:56px;border-radius:19px;font-size:21px}
+    .auth-gate #authDefault{width:100%}
+    .auth-gate #forgotForm,.auth-gate #resetForm{width:100%}
+    body.dark-theme .auth-gate{background:radial-gradient(ellipse at 50% 18%,#24395e,transparent 48%),linear-gradient(145deg,#111c33,#172747 58%,#101a30)}
+    body.dark-theme .auth-mobile-brand b{background:linear-gradient(145deg,#263b61,#192b4b);border-color:#344b72;color:#8bb6ff;box-shadow:10px 14px 30px rgba(0,0,0,.28),-5px -5px 18px rgba(100,132,190,.08)}
+    body.dark-theme .auth-form-wrap h2{color:#edf3ff}
+    body.dark-theme .auth-subtitle,body.dark-theme .remember-option{color:#bdcbea}
+    body.dark-theme .auth-field input{background:rgba(30,47,77,.88);border-color:#40577e;color:#edf3ff;box-shadow:inset 3px 4px 9px rgba(0,0,0,.16),0 8px 18px rgba(0,0,0,.12)}
+    body.dark-theme .auth-field input::placeholder{color:#aab9d6}
+    body.dark-theme .auth-theme-actions button,body.dark-theme .auth-socials button{background:#22375a;border-color:#3b5278;color:#dce8ff}
+    body.dark-theme .auth-tabs{background:rgba(30,47,77,.55);border-color:#40577e}
+    body.dark-theme .auth-tabs button.active{background:#304a73;color:#cfe0ff}
+    body.dark-theme .auth-social-note{color:#b9c9e7}
+    body.dark-theme .auth-social-note span{background:#526b96}
+    body.dark-theme .auth-divider{color:#aebfe0}
+    body.dark-theme .auth-guest{background:#203658;border-color:#40577e;color:#dce8ff}
+    @media(max-width:600px){
+      .auth-gate{padding:35px 12px 28px}
+      .auth-form-side{padding:35px 8px 24px}
+      .auth-mobile-brand{margin-bottom:26px}
+      .auth-mobile-brand b{width:112px;height:112px;border-radius:34px;font-size:56px}
+      .auth-form-wrap h2{font-size:32px}
+      .auth-subtitle{font-size:11px;letter-spacing:2.5px}
+      .auth-field input{height:60px;border-radius:21px;font-size:15px;padding-left:20px}
+      .auth-primary{height:62px;font-size:17px}
+      .auth-socials button{width:72px;height:72px;border-radius:22px}
+      .auth-theme-actions{top:12px;right:12px}
+      .auth-theme-actions button{width:43px;height:43px;border-radius:15px}
+    }
+
   </style>
 </head>
 <body>
