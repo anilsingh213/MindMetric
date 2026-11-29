@@ -77,11 +77,76 @@
     @media(max-width:760px){.auth-gate{padding:12px}.auth-card{max-width:500px;min-height:0;display:block;border-radius:25px}.auth-story{display:none}.auth-form-side{padding:30px 24px}.auth-mobile-brand{display:flex;align-items:center;gap:8px;font:800 17px Manrope;margin-bottom:27px;color:#1c392b}.auth-mobile-brand b{width:32px;height:32px;border-radius:11px;background:#245b45;color:#d9ef9b;display:grid;place-items:center}.auth-form-wrap h2{font-size:25px}}
     @media(max-width:390px){.auth-form-side{padding:24px 18px}.password-rules{grid-template-columns:1fr}.auth-row{align-items:flex-start}}
 
+
+    /* Soft glass / blue login direction inspired by the supplied reference */
+    .auth-gate{background:radial-gradient(circle at 8% 0%,#fff 0,transparent 32%),radial-gradient(circle at 90% 85%,#dce7ff 0,transparent 32%),#e8efff}
+    .auth-card{max-width:980px;min-height:640px;border-radius:34px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:18px 22px 55px rgba(80,112,174,.13),-12px -12px 35px rgba(255,255,255,.8)}
+    .auth-story{background:linear-gradient(145deg,#102d76,#1765df 60%,#6a8eff)}
+    .auth-story h1 em{color:#cfe0ff}
+    .auth-brand-mark{background:#e4edff;color:#1452c7}
+    .auth-form-wrap h2{color:#101d49;font-size:30px}
+    .auth-subtitle{color:#66769d}
+    .auth-tabs{background:#e8efff}
+    .auth-tabs button.active{color:#174fc1}
+    .auth-field{color:#46577f}
+    .auth-field input{height:54px;border-radius:17px;border:1px solid rgba(255,255,255,.95);background:rgba(235,241,255,.8);box-shadow:inset 3px 3px 8px rgba(122,148,196,.12),inset -3px -3px 8px rgba(255,255,255,.9);color:#132653}
+    .auth-field input:focus{border-color:#6a9cff;box-shadow:0 0 0 3px rgba(55,117,235,.13),inset 2px 2px 5px rgba(122,148,196,.1)}
+    .auth-primary{height:55px;border-radius:18px;background:linear-gradient(105deg,#3186ff,#164bd8 72%,#6557e9);box-shadow:0 12px 24px rgba(35,91,218,.28);font-size:14px}
+    .auth-primary:hover{background:linear-gradient(105deg,#2378ef,#123fc2 72%,#5748d8)}
+    .auth-link{color:#1758d4;font-size:12px}
+    .auth-guest{background:rgba(239,244,255,.9);border-color:#dce6fb;color:#244b9c;border-radius:16px}
+    .auth-theme-actions{position:absolute;z-index:3;top:22px;right:24px;display:flex;gap:9px}
+    .auth-theme-actions button{width:42px;height:42px;border:1px solid rgba(255,255,255,.95);border-radius:15px;background:rgba(244,248,255,.8);color:#1749ae;box-shadow:5px 7px 16px rgba(91,120,174,.15),-4px -4px 12px rgba(255,255,255,.9);font-size:18px}
+    .auth-login-options{margin-top:1px}
+    .remember-option{display:flex;align-items:center;gap:8px;font-size:11px;color:#31456f;cursor:pointer}
+    .remember-option input{position:absolute;opacity:0;width:1px;height:1px}
+    .remember-box{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:#e5edff;color:transparent;border:1px solid #cfdbf6;box-shadow:inset 2px 2px 4px rgba(85,112,170,.12)}
+    .remember-option input:checked+.remember-box{background:linear-gradient(135deg,#3288ff,#174bd6);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(35,91,218,.25)}
+    .remember-option input:focus-visible+.remember-box{outline:3px solid #8eb5ff;outline-offset:3px}
+    .auth-social-note{display:flex;align-items:center;gap:10px;margin:20px 0 12px;color:#7181a6;font-size:9px;letter-spacing:3px;font-weight:800}
+    .auth-social-note span{height:1px;flex:1;background:#d4def3}
+    .auth-socials{display:flex;justify-content:center;gap:13px}
+    .auth-socials button{width:68px;height:62px;border:1px solid rgba(255,255,255,.95);border-radius:18px;background:rgba(237,243,255,.78);box-shadow:6px 8px 17px rgba(87,116,171,.13),-5px -5px 14px rgba(255,255,255,.9);font-size:25px}
+    .auth-socials button:disabled{opacity:1;cursor:not-allowed}
+    .google-letter{font-weight:800;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
+    .discord-letter{color:#5865f2}.facebook-letter{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#1877f2;color:#fff;font:bold 25px Arial}
+    .auth-social-hint{text-align:center;margin-top:7px!important;font-size:9px}
+    .appearance-popover{position:fixed;z-index:1100;right:24px;top:76px;width:min(290px,calc(100vw - 32px));padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(20,40,80,.18);color:var(--ink)}
+    .appearance-popover[hidden]{display:none}
+    .appearance-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font:700 14px Manrope}
+    .appearance-head button{border:0;background:transparent;color:var(--muted);font-size:22px}
+    .appearance-popover label{display:grid;gap:6px;margin:10px 0;font-size:11px;font-weight:700;color:var(--muted)}
+    .appearance-popover select{height:39px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+    .appearance-popover p{font-size:10px;color:var(--muted);margin:12px 0 0}
+    body.dark-theme{--bg:#101727;--surface:#192438;--ink:#edf3ff;--muted:#a5b2c8;--line:#2b3a54;--green:#78a8ff;--green2:#243a60;--shadow:0 16px 48px rgba(0,0,0,.25)}
+    body.dark-theme .sidebar .nav button{color:#a5b2c8}
+    body.dark-theme .sidebar .nav button.active,body.dark-theme .sidebar .nav button:hover{background:#263957;color:#b9d2ff}
+    body.dark-theme .side-note,body.dark-theme .tip-card{background:#202f45;color:#edf3ff}
+    body.dark-theme .side-note p,body.dark-theme .tip-card p{color:#b3bfd2}
+    body.dark-theme .panel,body.dark-theme .stat,body.dark-theme .tool,body.dark-theme .checkin,body.dark-theme .empty-state{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    body.dark-theme .tool{color:var(--ink)}
+    body.dark-theme .mood,body.dark-theme .assessment-field select,body.dark-theme .secondary-btn{background:#202f45;color:var(--ink);border-color:var(--line)}
+    body.dark-theme .mobile-nav{background:rgba(22,34,54,.95);border-color:var(--line)}
+    body.dark-theme .icon-btn,body.dark-theme .auth-logout{background:#202f45;color:var(--ink);border-color:var(--line)}
+    body.dark-theme .appearance-popover{background:#192438;border-color:#2b3a54}
+    body.dark-theme .auth-gate{background:radial-gradient(circle at 8% 0%,#1d3158 0,transparent 32%),radial-gradient(circle at 90% 85%,#1d2850 0,transparent 32%),#101727}
+    body.dark-theme .auth-card{background:#192438;border-color:#344866}
+    body.dark-theme .auth-form-wrap h2{color:#edf3ff}
+    body.dark-theme .auth-subtitle,body.dark-theme .auth-field,body.dark-theme .remember-option{color:#b8c7e2}
+    body.dark-theme .auth-field input{background:#202f45;color:#edf3ff;border-color:#344866}
+    body.dark-theme .auth-tabs{background:#202f45}
+    body.dark-theme .auth-tabs button.active{background:#314766;color:#c8dcff}
+    body.dark-theme .auth-theme-actions button{background:#202f45;color:#d8e5ff;border-color:#344866}
+    body.dark-theme .auth-guest,body.dark-theme .auth-socials button{background:#202f45;color:#d8e5ff;border-color:#344866}
+    body.dark-theme .auth-social-note{color:#b8c7e2}
+    @media(max-width:760px){.auth-theme-actions{top:18px;right:18px}.auth-theme-actions button{width:38px;height:38px}.auth-card{padding-top:34px}.auth-form-side{padding-top:42px}}
+
   </style>
 </head>
 <body>
 
 <div class="auth-gate" id="authGate">
+  <div class="auth-theme-actions"><button type="button" id="authThemeToggle" aria-label="Toggle night mode">☾</button><button type="button" id="openAppearance" aria-label="Customize appearance">✦</button></div>
   <section class="auth-card" aria-label="MindMetric account">
     <div class="auth-story">
       <div class="auth-brand"><span class="auth-brand-mark">✳</span> mindmetric.</div>
@@ -107,7 +172,7 @@
           <form class="auth-form" id="loginForm">
             <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
             <label class="auth-field">Password<span class="auth-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="auth-eye" data-toggle="loginPassword">Show</button></span></label>
-            <div class="auth-row"><span></span><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
+            <div class="auth-row auth-login-options"><label class="remember-option"><input id="rememberMe" type="checkbox" checked><span class="remember-box">✓</span> Remember me</label><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
             <button class="auth-primary" type="submit">Log in to my space →</button>
           </form>
           <form class="auth-form" id="registerForm" hidden>
@@ -132,12 +197,13 @@
           <button class="auth-primary" type="submit">Update password →</button>
         </form>
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-        <div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div>
+        <div class="auth-social-note"><span></span> OR CONTINUE WITH <span></span></div><div class="auth-socials"><button type="button" disabled aria-label="Google sign in coming soon"><b class="google-letter">G</b></button><button type="button" disabled aria-label="Discord sign in coming soon"><b class="discord-letter">◉</b></button><button type="button" disabled aria-label="Facebook sign in coming soon"><b class="facebook-letter">f</b></button></div><p class="auth-hint auth-social-hint">Social sign-in is coming soon.</p><div id="authGuestArea"><div class="auth-divider">or keep it low-key</div><button class="auth-guest" id="continueGuest" type="button">Continue as guest ↗</button><p class="auth-hint" style="margin-top:11px;text-align:center">Guest mode keeps your activity in this browser session only. Create an account to sign in later.</p></div>
       </div>
     </div>
   </section>
 </div>
 
+<div class="appearance-popover" id="appearancePopover" hidden><div class="appearance-head"><strong>Make it yours</strong><button type="button" id="closeAppearance" aria-label="Close appearance settings">×</button></div><label>Theme<select id="themeChoice"><option value="light">Light</option><option value="dark">Night mode</option><option value="system">Use device setting</option></select></label><label>Accent colour<select id="accentChoice"><option value="blue">Ocean blue</option><option value="green">Mindful green</option><option value="violet">Soft violet</option><option value="rose">Rose</option></select></label><p>Preferences are saved on this device.</p></div>
 <div class="app">
   <div class="shell">
     <aside class="sidebar" aria-label="Main navigation">
@@ -155,7 +221,7 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13c4-1 5-7 9-7 3 0 4 3 7 3M4 18c4-1 5-7 9-7 3 0 4 3 7 3"/></svg></span>mindmetric<span style="color:#91a18f">.</span></div>
         <div class="date" id="todayDate">YOUR SPACE, YOUR PACE</div>
-        <div class="top-actions"><button class="icon-btn" aria-label="Notifications"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar" aria-label="Profile">AS</div></div>
+        <div class="top-actions"><button class="icon-btn" id="appearanceButton" aria-label="Customize appearance" title="Customize appearance">✦</button><button class="icon-btn" id="themeToggle" aria-label="Toggle night mode" title="Toggle night mode">☾</button><button class="icon-btn" aria-label="Notifications"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar" aria-label="Profile">AS</div></div>
       </header>
       <section class="page active" id="page-home">
         <div class="greeting"><div class="eyebrow">SATURDAY, NOVEMBER 28</div><h1>Hey there, Anil <span aria-hidden="true">✳</span></h1><p>Take a breath. Let's see how you're doing today.</p></div>
@@ -393,7 +459,7 @@
     const button = loginForm.querySelector('button[type=submit]');
     button.disabled = true; showMessage('Signing you in…');
     try {
-      const data = await request('/login', { email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value });
+      const data = await request('/login', { email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value, remember: document.getElementById('rememberMe').checked });
       enterApp(data.user);
     } catch (error) { showMessage(error.message); }
     finally { button.disabled = false; }
@@ -468,5 +534,49 @@
 })();
 </script>
 
+<script>
+(() => {
+  const body = document.body;
+  const popover = document.getElementById('appearancePopover');
+  const themeSelect = document.getElementById('themeChoice');
+  const accentSelect = document.getElementById('accentChoice');
+  const accents = {
+    blue: ['#245bce','#dce8ff'],
+    green: ['#245b45','#dcebe1'],
+    violet: ['#6653b8','#e9e3ff'],
+    rose: ['#a84d70','#f8e2eb']
+  };
+  function applyTheme(choice) {
+    const dark = choice === 'dark' || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    body.classList.toggle('dark-theme', dark);
+    localStorage.setItem('mindmetric_theme', choice);
+    themeSelect.value = choice;
+    document.getElementById('themeToggle').textContent = dark ? '☀' : '☾';
+    document.getElementById('authThemeToggle').textContent = dark ? '☀' : '☾';
+  }
+  function applyAccent(choice) {
+    const pair = accents[choice] || accents.blue;
+    document.documentElement.style.setProperty('--green', pair[0]);
+    document.documentElement.style.setProperty('--green2', pair[1]);
+    localStorage.setItem('mindmetric_accent', choice);
+    accentSelect.value = choice;
+  }
+  function openSettings() { popover.hidden = false; }
+  document.getElementById('appearanceButton').addEventListener('click', openSettings);
+  document.getElementById('openAppearance').addEventListener('click', openSettings);
+  document.getElementById('closeAppearance').addEventListener('click', () => popover.hidden = true);
+  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark'));
+  document.getElementById('authThemeToggle').addEventListener('click', () => applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark'));
+  themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
+  accentSelect.addEventListener('change', () => applyAccent(accentSelect.value));
+  const savedTheme = localStorage.getItem('mindmetric_theme') || 'light';
+  const savedAccent = localStorage.getItem('mindmetric_accent') || 'blue';
+  applyTheme(savedTheme);
+  applyAccent(savedAccent);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    if (localStorage.getItem('mindmetric_theme') === 'system') applyTheme('system');
+  });
+})();
+</script>
 </body>
 </html>
