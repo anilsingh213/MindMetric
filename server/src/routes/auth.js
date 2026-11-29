@@ -112,6 +112,9 @@ router.post('/forgot-password', resetLimiter, async (req, res, next) => {
   try {
     const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const generic = { message: 'If an account exists for that email, a reset link will be sent shortly.' };
+    if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !process.env.CLIENT_APP_URL) {
+      return res.status(503).json({ message: 'Password reset email is not configured yet. Please try again later.' });
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return res.json(generic);
     const user = await User.findOne({ email });
     if (!user) return res.json(generic);
