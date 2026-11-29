@@ -248,6 +248,13 @@
     body.dark-theme .auth-signup-prompt{color:#bdcbea}
     body.dark-theme .auth-signup-prompt button{color:#91b8ff}
 
+  
+    #registerName::placeholder{color:#7180a2}
+    #registerEmail::placeholder{color:#7180a2}
+    #registerPassword::placeholder,#registerConfirm::placeholder{color:#7180a2}
+    body.dark-theme #registerName::placeholder,body.dark-theme #registerEmail::placeholder,
+    body.dark-theme #registerPassword::placeholder,body.dark-theme #registerConfirm::placeholder{color:#aab9d6}
+
   </style>
 </head>
 <body>
@@ -277,17 +284,17 @@
           <p class="auth-subtitle" id="authSubtitle">Sign in to continue</p>
           <div class="auth-tabs" role="tablist"><button type="button" class="active" id="showLogin" role="tab">Log in</button><button type="button" id="showRegister" role="tab">Create account</button></div>
           <form class="auth-form" id="loginForm">
-            <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+            <label class="auth-field">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="Email ID (you@example.com)" aria-label="Email ID" required maxlength="254"></label>
             <label class="auth-field">Password<span class="auth-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="auth-eye" data-toggle="loginPassword">Show</button></span></label>
             <div class="auth-row auth-login-options"><label class="remember-option"><input id="rememberMe" type="checkbox" checked><span class="remember-box">✓</span> Remember me</label><button type="button" class="auth-link" id="forgotLink">Forgot password?</button></div>
             <button class="auth-primary" type="submit"><span>Login</span><b aria-hidden="true">➜</b></button><p class="auth-signup-prompt" id="loginSignupPrompt">New to MindMetric? <button type="button" id="createAccountPrompt">Create account</button></p>
           </form>
           <form class="auth-form" id="registerForm" hidden>
-            <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="What should we call you?" required minlength="2" maxlength="60"></label>
+            <label class="auth-field">Your name<input id="registerName" type="text" autocomplete="name" placeholder="Name (Full name)" aria-label="Name (Full name)" required minlength="2" maxlength="60"></label>
             <label class="auth-field">Email address<input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
-            <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Make it strong" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
+            <label class="auth-field">Create password<span class="auth-input-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" aria-label="Create password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerPassword">Show</button></span></label>
             <div class="password-rules" id="passwordRules"><span data-rule="length">8+ characters</span><span data-rule="upper">Uppercase letter</span><span data-rule="lower">Lowercase letter</span><span data-rule="number">A number</span><span data-rule="special">Special character</span></div>
-            <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Type it again" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
+            <label class="auth-field">Confirm password<span class="auth-input-wrap"><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" aria-label="Re-enter password" required minlength="8" maxlength="72"><button type="button" class="auth-eye" data-toggle="registerConfirm">Show</button></span></label>
             <button class="auth-primary" type="submit">Create my account ✨</button><button type="button" class="auth-link auth-back-login" id="registerBackToLogin">Already have an account? Log in</button>
           </form>
         </div>
