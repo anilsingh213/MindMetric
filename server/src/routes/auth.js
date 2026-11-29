@@ -99,7 +99,7 @@ router.post('/login', authLimiter, async (req, res, next) => {
   try {
     const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const password = typeof req.body.password === 'string' ? req.body.password : '';
-    const user = await User.findOne({ email }).select('+passwordHash');
+    const user = await User.findOne({ email }).select('+passwordHash +sessionVersion');
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({ message: 'Email or password is incorrect.' });
     }
@@ -146,7 +146,7 @@ router.post('/reset-password', resetLimiter, async (req, res, next) => {
       email,
       resetPasswordTokenHash: hashToken(token),
       resetPasswordExpires: { $gt: new Date() }
-    }).select('+resetPasswordTokenHash +resetPasswordExpires');
+    }).select('+resetPasswordTokenHash +resetPasswordExpires +sessionVersion');
     if (!user) return res.status(400).json({ message: 'This reset link is invalid or has expired. Request a new one.' });
 
     user.passwordHash = await bcrypt.hash(password, 12);
