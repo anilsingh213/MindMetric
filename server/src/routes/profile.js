@@ -2,6 +2,7 @@ const express = require('express');
 const requireAuth = require('../middleware/auth');
 const StressAssessment = require('../models/StressAssessment');
 const JournalEntry = require('../models/JournalEntry');
+const User = require('../models/User');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -74,6 +75,23 @@ router.put('/', async (req, res, next) => {
     });
     await req.user.save();
     res.json({ user: profileUser(req.user) });
+  } catch (error) { next(error); }
+});
+
+router.delete('/account', async (req, res, next) => {
+  try {
+    await Promise.all([
+      StressAssessment.deleteMany({ user: req.user._id }),
+      JournalEntry.deleteMany({ user: req.user._id })
+    ]);
+    await User.deleteOne({ _id: req.user._id });
+    res.clearCookie('mindmetric_token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production' || process.env.COOKIE_SAME_SITE === 'none',
+      sameSite: process.env.COOKIE_SAME_SITE || 'lax',
+      path: '/'
+    });
+    res.json({ message: 'Your account and associated wellness data have been deleted.' });
   } catch (error) { next(error); }
 });
 
