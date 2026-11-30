@@ -1,5 +1,7 @@
 const express = require('express');
 const requireAuth = require('../middleware/auth');
+const StressAssessment = require('../models/StressAssessment');
+const JournalEntry = require('../models/JournalEntry');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -15,7 +17,11 @@ function profileUser(user) {
     averageSleepHours: user.averageSleepHours ?? null,
     occupation: user.occupation || '',
     activityLevel: user.activityLevel || '',
-    profilePhoto: user.profilePhoto || ''
+    profilePhoto: user.profilePhoto || '',
+    gender: user.gender || '',
+    foodHabits: user.foodHabits || '',
+    personalStressTriggers: user.personalStressTriggers || '',
+    emergencyContact: user.emergencyContact || ''
   };
 }
 
@@ -23,7 +29,7 @@ router.get('/', (req, res) => res.json({ user: profileUser(req.user) }));
 
 router.put('/', async (req, res, next) => {
   try {
-    const { name, age, heightCm, weightKg, averageSleepHours, occupation, activityLevel, profilePhoto } = req.body || {};
+    const { name, age, heightCm, weightKg, averageSleepHours, occupation, activityLevel, profilePhoto, gender, foodHabits, personalStressTriggers, emergencyContact } = req.body || {};
     const cleanName = typeof name === 'string' ? name.trim() : '';
     if (cleanName.length < 2 || cleanName.length > 60) {
       return res.status(400).json({ message: 'Name must be between 2 and 60 characters.' });
@@ -48,6 +54,8 @@ router.put('/', async (req, res, next) => {
       return res.status(400).json({ message: 'Choose a valid activity level.' });
     }
     const cleanPhoto = profilePhoto === undefined ? req.user.profilePhoto || '' : profilePhoto;
+    const cleanText = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
+    if (!['', 'woman', 'man', 'non-binary', 'self-describe', 'prefer-not'].includes(gender || '')) return res.status(400).json({ message: 'Choose a valid gender option.' });
     if (cleanPhoto && (typeof cleanPhoto !== 'string' ||
       !/^data:image\/(jpeg|png|webp);base64,/.test(cleanPhoto) ||
       cleanPhoto.length > 800000)) {
@@ -58,10 +66,21 @@ router.put('/', async (req, res, next) => {
     Object.assign(req.user, values, {
       occupation: cleanOccupation,
       activityLevel: activityLevel || '',
-      profilePhoto: cleanPhoto
+      profilePhoto: cleanPhoto,
+      gender: gender || '',
+      foodHabits: cleanText(foodHabits, 240),
+      personalStressTriggers: cleanText(personalStressTriggers, 500),
+      emergencyContact: cleanText(emergencyContact, 120)
     });
     await req.user.save();
     res.json({ user: profileUser(req.user) });
+  } catch (error) { next(error); }
+});
+
+router.delete('/data', async (req, res, next) => {
+  try {
+    await Promise.all([StressAssessment.deleteMany({ user: req.user._id }), JournalEntry.deleteMany({ user: req.user._id })]);
+    res.json({ message: 'Your check-ins and journal entries have been deleted.' });
   } catch (error) { next(error); }
 });
 
