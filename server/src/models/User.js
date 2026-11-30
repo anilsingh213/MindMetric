@@ -24,7 +24,14 @@ const userSchema = new mongoose.Schema({
   },
   resetPasswordTokenHash: { type: String, select: false },
   resetPasswordExpires: { type: Date, select: false },
-  sessionVersion: { type: Number, default: 0, select: false }
+  sessionVersion: { type: Number, default: 0, select: false },
+  age: { type: Number, min: 13, max: 120, default: null },
+  heightCm: { type: Number, min: 80, max: 250, default: null },
+  weightKg: { type: Number, min: 20, max: 400, default: null },
+  averageSleepHours: { type: Number, min: 0, max: 24, default: null },
+  occupation: { type: String, trim: true, maxlength: 80, default: '' },
+  activityLevel: { type: String, enum: ['', 'low', 'moderate', 'high'], default: '' },
+  profilePhoto: { type: String, maxlength: 800000, default: '' }
 }, { timestamps: true });
 
 userSchema.index({ email: 1 }, { unique: true });
