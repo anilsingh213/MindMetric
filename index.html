@@ -280,6 +280,44 @@
     .auth-icon-wrap .auth-field-icon{display:block!important}
     .auth-icon-wrap .auth-field-icon~.auth-field-icon{display:none!important}
 
+    /* Profile, preferences and accessible theme states */
+    .profile-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px;align-items:start}
+    .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:15px;color:var(--ink)}
+    .profile-card h3{font:700 15px Manrope;margin:0 0 5px}
+    .profile-card>p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+    .profile-identity{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .profile-photo{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;overflow:hidden;background:var(--green2);color:var(--green);font:800 23px Manrope;flex:none}
+    .profile-photo img{width:100%;height:100%;object-fit:cover}
+    .profile-identity strong{font:700 14px Manrope;display:block}
+    .profile-identity span{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+    .profile-photo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+    .profile-photo-actions button,.profile-photo-actions label{font-size:10px;font-weight:700;color:var(--green);background:var(--green2);border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
+    .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .profile-field{display:grid;gap:7px;font-size:10px;font-weight:700;color:var(--muted)}
+    .profile-field input,.profile-field select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;padding:0 11px;background:var(--bg);color:var(--ink);font:500 12px 'DM Sans';min-width:0}
+    .profile-field input:focus,.profile-field select:focus{outline:2px solid #8bbd9c;outline-offset:2px}
+    .profile-field input[readonly]{opacity:.72;cursor:not-allowed}
+    .profile-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+    .profile-save{border:0;border-radius:11px;padding:11px 17px;background:var(--green);color:white;font-size:11px;font-weight:800}
+    .profile-save:disabled{opacity:.6;cursor:wait}
+    .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .settings-row:last-child{border-bottom:0}
+    .settings-row strong{display:block;font-size:11px}
+    .settings-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.5}
+    .settings-row select{width:145px;max-width:45%;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink);font-size:11px}
+    .settings-row input[type=color]{width:44px;height:34px;padding:2px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+    .logout-button{width:100%;margin-top:12px;padding:12px;border:1px solid #e8b9b9;border-radius:12px;background:#fff5f4;color:#a64242;font-size:11px;font-weight:800}
+    .profile-privacy{font-size:10px!important;line-height:1.6;color:var(--muted)!important;margin:12px 0 0!important}
+    .profile-status{min-height:17px;font-size:10px;color:var(--green);margin:10px 0 0}
+    .avatar-button{border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer}
+    .avatar-button .avatar{width:42px;height:42px}
+    body.dark-theme .profile-card{background:var(--surface);border-color:var(--line)}
+    body.dark-theme .profile-field input,body.dark-theme .profile-field select,body.dark-theme .settings-row select{background:#202f45;border-color:var(--line);color:var(--ink)}
+    body.dark-theme .logout-button{background:#3a252b;border-color:#70434a;color:#ffb8bd}
+    body.dark-theme .mobile-nav{background:rgba(25,36,56,.95);border-color:var(--line)}
+    body.dark-theme .icon-btn{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    @media(max-width:760px){.profile-layout{grid-template-columns:1fr}.profile-card{padding:18px}}
+    @media(max-width:460px){.profile-grid{grid-template-columns:1fr}.profile-identity{align-items:flex-start}.profile-photo{width:68px;height:68px;border-radius:20px}.settings-row{align-items:flex-start}.settings-row select{max-width:48%}}
   </style>
 </head>
 <body>
@@ -353,6 +391,7 @@
         <button data-page="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V5m0 14h17M8 15l4-5 3 2 5-7"/></svg>My insights</button>
         <button data-page="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Journal</button>
         <button data-page="toolkit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg>Wellness toolkit</button>
+        <button data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Profile & settings</button>
       </nav>
       <div class="side-note"><div class="leaf">✳</div><strong>A gentle reminder</strong><p>You don't have to figure everything out today. One small check-in is enough.</p></div>
     </aside>
@@ -360,7 +399,7 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13c4-1 5-7 9-7 3 0 4 3 7 3M4 18c4-1 5-7 9-7 3 0 4 3 7 3"/></svg></span>mindmetric<span style="color:#91a18f">.</span></div>
         <div class="date" id="todayDate">YOUR SPACE, YOUR PACE</div>
-        <div class="top-actions"><button class="icon-btn" id="appearanceButton" aria-label="Customize appearance" title="Customize appearance">✦</button><button class="icon-btn" id="themeToggle" aria-label="Toggle night mode" title="Toggle night mode">☾</button><button class="icon-btn" aria-label="Notifications"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar" aria-label="Profile">AS</div></div>
+        <div class="top-actions"><button class="avatar-button" id="openProfile" type="button" aria-label="Open profile and settings" title="Profile and settings"><div class="avatar" id="topAvatar">AS</div></button></div>
       </header>
       <section class="page active" id="page-home">
         <div class="greeting"><div class="eyebrow">SATURDAY, NOVEMBER 28</div><h1>Hey there, Anil <span aria-hidden="true">✳</span></h1><p>Take a breath. Let's see how you're doing today.</p></div>
@@ -405,9 +444,53 @@
       <section class="page" id="page-insights"><div class="page-heading"><div class="eyebrow">YOUR PERSONAL OVERVIEW</div><h1>Insights that make sense.</h1><p>Notice patterns over time, without judging the days in between.</p></div><div class="stats"><article class="stat"><small>CHECK-INS LOGGED</small><strong id="insightCount">0</strong><p>Your reflections</p></article><article class="stat"><small>MINDFUL MINUTES</small><strong>12</strong><p>Time for yourself</p></article><article class="stat"><small>DATA RANGE</small><strong>7 <small>days</small></strong><p>Sample view</p></article></div><div class="section-head"><h3>Your stress rhythm</h3></div><div class="panel"><div class="panel-title"><h4>Weekly overview</h4><span>Illustrative until you log check-ins</span></div><div class="chart" style="height:170px"><div class="bar-col"><div class="bar" style="height:42%"></div><span>Mon</span></div><div class="bar-col"><div class="bar" style="height:65%"></div><span>Tue</span></div><div class="bar-col"><div class="bar" style="height:48%"></div><span>Wed</span></div><div class="bar-col"><div class="bar" style="height:76%"></div><span>Thu</span></div><div class="bar-col"><div class="bar" style="height:36%"></div><span>Fri</span></div><div class="bar-col"><div class="bar" style="height:55%"></div><span>Sat</span></div><div class="bar-col"><div class="bar today" style="height:24%"></div><span>Today</span></div></div></div><div class="section-head"><h3>A note on your data</h3></div><div class="panel"><p style="font-size:12px;line-height:1.7;color:var(--muted);margin:0">Your insights become more useful as you add check-ins. MindMetric does not diagnose stress or mental health conditions. Scores are reflective prompts, not clinical measurements.</p></div></section>
       <section class="page" id="page-journal"><div class="page-heading"><div class="eyebrow">A LITTLE SPACE TO REFLECT</div><h1>What's on your mind?</h1><p>Write freely. This is your space, and you can keep it simple.</p></div><div class="panel"><label for="journalText" style="display:block;font:700 13px Manrope;margin-bottom:10px">A gentle prompt</label><p style="font-size:12px;color:var(--muted);margin:0 0 14px">What's one thing that's taking up space in your mind today?</p><textarea id="journalText" rows="7" placeholder="Start wherever you are..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px 'DM Sans';color:var(--ink);background:#fbfcf9;line-height:1.6"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:10px;color:var(--muted)">Saved only in this browser session.</span><button class="primary-btn" id="saveJournal">Save reflection</button></div></div><div class="section-head"><h3>Your recent reflections</h3><span class="date">THIS SESSION</span></div><div id="journalHistory" class="journal-history"><div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Saved reflections will appear here until you close this browser session.</p></div></div></section>
       <section class="page" id="page-toolkit"><div class="page-heading"><div class="eyebrow">TOOLS FOR YOUR EVERYDAY</div><h1>Your wellness toolkit.</h1><p>Small, practical pauses you can return to whenever you need.</p></div><div class="tools" style="grid-template-columns:repeat(2,1fr)"><button class="tool" id="toolBreath2"><div class="tool-icon" style="background:#e5efe4;color:#477354">〰</div><strong>Breathing space</strong><span>A gentle 2-minute reset</span></button><button class="tool" data-goto="journal"><div class="tool-icon" style="background:#f6e9de;color:#a77c5a">✎</div><strong>Guided journal</strong><span>Put thoughts into words</span></button><button class="tool" data-goto="insights"><div class="tool-icon" style="background:#ebe8f5;color:#796da4">↗</div><strong>Personal insights</strong><span>Explore your patterns</span></button><button class="tool" id="toolCheckin"><div class="tool-icon" style="background:#e8f0ed;color:#477d69">♡</div><strong>Daily check-in</strong><span>Pause and notice how you feel</span></button></div></section>
+      <section class="page" id="page-profile">
+        <div class="page-heading"><div class="eyebrow">YOUR ACCOUNT</div><h1>Your profile & preferences.</h1><p>Keep your personal details and app appearance in one place.</p></div>
+        <div class="profile-layout">
+          <div>
+            <form class="profile-card" id="profileForm">
+              <h3>Personal information</h3><p>These optional details help add context to your wellbeing reflections.</p>
+              <div class="profile-identity">
+                <div class="profile-photo" id="profilePhotoPreview">AS</div>
+                <div><strong id="profileDisplayName">Your profile</strong><span id="profileDisplayEmail">Your account email</span>
+                  <div class="profile-photo-actions"><label for="profilePhotoInput">Upload photo</label><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="removeProfilePhoto">Remove photo</button></div>
+                </div>
+              </div>
+              <div class="profile-grid">
+                <label class="profile-field">Full name<input id="profileName" type="text" maxlength="60" minlength="2" required placeholder="Your full name"></label>
+                <label class="profile-field">Email address<input id="profileEmail" type="email" readonly></label>
+                <label class="profile-field">Age (years)<input id="profileAge" type="number" min="13" max="120" placeholder="Optional"></label>
+                <label class="profile-field">Height (cm)<input id="profileHeight" type="number" min="80" max="250" step="0.1" placeholder="Optional"></label>
+                <label class="profile-field">Weight (kg)<input id="profileWeight" type="number" min="20" max="400" step="0.1" placeholder="Optional"></label>
+                <label class="profile-field">Average sleep (hours)<input id="profileSleep" type="number" min="0" max="24" step="0.5" placeholder="e.g. 7.5"></label>
+                <label class="profile-field">Occupation / study<input id="profileOccupation" type="text" maxlength="80" placeholder="e.g. Student"></label>
+                <label class="profile-field">Activity level<select id="profileActivity"><option value="">Prefer not to say</option><option value="low">Low</option><option value="moderate">Moderate</option><option value="high">High</option></select></label>
+              </div>
+              <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
+              <div class="profile-actions"><button class="profile-save" id="saveProfile" type="submit">Save profile</button></div>
+              <p class="profile-privacy">Your profile is private to your account. Age, height and weight are optional and are not used to diagnose stress or any medical condition. Profile photos are resized before saving.</p>
+            </form>
+          </div>
+          <div>
+            <section class="profile-card">
+              <h3>Appearance & modes</h3><p>Choose a comfortable look. Your preferences are saved on this device.</p>
+              <div class="settings-row"><div><strong>Display mode</strong><small>Switch between light, night and device mode.</small></div><select id="profileThemeChoice"><option value="light">Light mode</option><option value="dark">Night mode</option><option value="system">Device setting</option></select></div>
+              <div class="settings-row"><div><strong>Colour theme</strong><small>Choose your dashboard accent.</small></div><select id="profileAccentChoice"><option value="blue">Ocean blue</option><option value="green">Mindful green</option><option value="violet">Soft violet</option><option value="rose">Rose</option></select></div>
+              <div class="settings-row"><div><strong>Customize your light</strong><small>Pick your own accent colour.</small></div><input type="color" id="customAccent" value="#245bce" aria-label="Choose custom accent colour"></div>
+              <div class="settings-row"><div><strong>Quick mode</strong><small>Toggle light and night mode.</small></div><button class="secondary-btn" type="button" id="profileThemeToggle">Switch mode</button></div>
+            </section>
+            <section class="profile-card">
+              <h3>Account & privacy</h3><p>Manage your current session.</p>
+              <div class="settings-row"><div><strong>Account type</strong><small id="accountTypeLabel">Signed-in account</small></div></div>
+              <button class="logout-button" type="button" id="profileLogout">Log out of MindMetric</button>
+              <p class="profile-privacy">If you are using guest mode, your profile details stay in this browser only. Sign in to sync profile details to your account.</p>
+            </section>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
-  <nav class="mobile-nav" aria-label="Bottom navigation"><button class="active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Home</button><button data-page="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-5 3 2 5-7"/></svg>Insights</button><button data-page="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Journal</button><button data-page="toolkit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Toolkit</button></nav>
+  <nav class="mobile-nav" aria-label="Bottom navigation"><button class="active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Home</button><button data-page="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-5 3 2 5-7"/></svg>Insights</button><button data-page="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Journal</button><button data-page="toolkit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Toolkit</button><button data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Profile</button></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="breath-modal" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="breathTitle"><div class="modal-card"><div class="eyebrow">A MOMENT FOR YOU</div><h3 id="breathTitle">Let's slow things down.</h3><p>Follow the gentle rhythm. No need to force your breath.</p><div class="breath-orb" id="breathOrb"><strong id="breathCue">Ready?</strong></div><div style="font:700 12px Manrope" id="breathTimer">2:00</div><button class="primary-btn" id="beginBreath">Begin exercise</button><br><button class="modal-close" id="closeBreath">Close for now</button></div></div>
 </div>
@@ -472,6 +555,7 @@
 (() => {
   // const API = (window.MINDMETRIC_API_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api/auth';
   const API = (window.MINDMETRIC_API_URL || 'https://mindmetric-egrl.onrender.com').replace(/\/$/, '') + '/api/auth';
+  window.MINDMETRIC_API_ROOT = API.replace(/\/api\/auth$/, '');
   const gate = document.getElementById('authGate');
   const msg = document.getElementById('authMessage');
   const defaultView = document.getElementById('authDefault');
@@ -538,26 +622,15 @@
     if (user) sessionStorage.setItem('mindmetric_user', JSON.stringify(user));
     else sessionStorage.removeItem('mindmetric_user');
     gate.hidden = true;
-    const top = document.querySelector('.top-actions');
-    if (top) {
-      let account = document.getElementById('accountControls');
-      if (!account) {
-        account = document.createElement('div');
-        account.id = 'accountControls';
-        account.className = 'auth-account';
-        top.append(account);
-      }
-      account.replaceChildren();
-      const label = document.createElement('span');
-      label.className = guest ? 'guest-pill' : 'auth-account-name';
-      label.textContent = guest ? 'GUEST MODE' : (user?.name || 'MY ACCOUNT');
-      account.append(label);
-      const exit = document.createElement('button');
-      exit.className = 'auth-logout';
-      exit.textContent = guest ? 'Exit guest' : 'Log out';
-      exit.addEventListener('click', leaveApp);
-      account.append(exit);
+    const avatar = document.getElementById('topAvatar');
+    if (avatar) {
+      avatar.textContent = user?.name ? user.name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase() : 'G';
+      avatar.style.backgroundImage = user?.profilePhoto ? 'url("' + user.profilePhoto + '")' : '';
+      avatar.style.backgroundSize = 'cover';
+      avatar.style.backgroundPosition = 'center';
+      avatar.style.color = user?.profilePhoto ? 'transparent' : '';
     }
+    document.getElementById('accountTypeLabel').textContent = guest ? 'Guest session — this browser only' : 'Signed-in account';
     if (user) {
       const greeting = document.querySelector('.greeting h1');
       if (greeting) greeting.innerHTML = 'Hey, ' + escapeText(user.name) + ' <span aria-hidden="true">✳</span>';
@@ -567,6 +640,7 @@
       const greeting = document.querySelector('.greeting h1');
       if (greeting) greeting.innerHTML = 'Hey there, guest <span aria-hidden="true">✳</span>';
     }
+    window.dispatchEvent(new Event('mindmetric:session'));
   }
   function escapeText(value) {
     return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -647,6 +721,8 @@
     finally { button.disabled = false; }
   });
   document.getElementById('continueGuest').addEventListener('click', () => enterApp(null, true));
+  document.getElementById('openProfile').addEventListener('click', () => go('profile'));
+  document.getElementById('profileLogout').addEventListener('click', leaveApp);
 
   async function boot() {
     const hash = location.hash.startsWith('#reset=') ? location.hash.slice(7) : '';
@@ -680,45 +756,177 @@
 <script>
 (() => {
   const body = document.body;
-  const popover = document.getElementById('appearancePopover');
-  const themeSelect = document.getElementById('themeChoice');
-  const accentSelect = document.getElementById('accentChoice');
+  const root = document.documentElement;
   const accents = {
     blue: ['#245bce','#dce8ff'],
     green: ['#245b45','#dcebe1'],
     violet: ['#6653b8','#e9e3ff'],
     rose: ['#a84d70','#f8e2eb']
   };
-  function applyTheme(choice) {
+  const themeSelect = document.getElementById('profileThemeChoice');
+  const accentSelect = document.getElementById('profileAccentChoice');
+  const customAccent = document.getElementById('customAccent');
+  function applyTheme(choice, persist=true) {
     const dark = choice === 'dark' || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     body.classList.toggle('dark-theme', dark);
-    localStorage.setItem('mindmetric_theme', choice);
-    themeSelect.value = choice;
-    document.getElementById('themeToggle').textContent = dark ? '☀' : '☾';
-    document.getElementById('authThemeToggle').textContent = dark ? '☀' : '☾';
+    if (persist) localStorage.setItem('mindmetric_theme', choice);
+    if (themeSelect) themeSelect.value = choice;
+    const authToggle = document.getElementById('authThemeToggle');
+    if (authToggle) authToggle.textContent = dark ? '☀' : '☾';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? '#101727' : '#f6f7f2';
   }
-  function applyAccent(choice) {
-    const pair = accents[choice] || accents.blue;
-    document.documentElement.style.setProperty('--green', pair[0]);
-    document.documentElement.style.setProperty('--green2', pair[1]);
-    localStorage.setItem('mindmetric_accent', choice);
-    accentSelect.value = choice;
+  function applyAccent(choice, persist=true) {
+    const pair = accents[choice];
+    if (!pair) return;
+    root.style.setProperty('--green', pair[0]);
+    root.style.setProperty('--green2', pair[1]);
+    if (persist) {
+      localStorage.setItem('mindmetric_accent', choice);
+      localStorage.removeItem('mindmetric_custom_accent');
+    }
+    if (accentSelect) accentSelect.value = choice;
+    if (customAccent) customAccent.value = pair[0];
   }
-  function openSettings() { popover.hidden = false; }
-  document.getElementById('appearanceButton').addEventListener('click', openSettings);
-  document.getElementById('openAppearance').addEventListener('click', openSettings);
-  document.getElementById('closeAppearance').addEventListener('click', () => popover.hidden = true);
-  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark'));
-  document.getElementById('authThemeToggle').addEventListener('click', () => applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark'));
-  themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
-  accentSelect.addEventListener('change', () => applyAccent(accentSelect.value));
+  function applyCustomAccent(value, persist=true) {
+    if (!/^#[0-9a-f]{6}$/i.test(value)) return;
+    root.style.setProperty('--green', value);
+    root.style.setProperty('--green2', value + '22');
+    if (persist) {
+      localStorage.setItem('mindmetric_accent', 'custom');
+      localStorage.setItem('mindmetric_custom_accent', value);
+    }
+    if (accentSelect) accentSelect.value = 'custom';
+    if (customAccent) customAccent.value = value;
+  }
   const savedTheme = localStorage.getItem('mindmetric_theme') || 'light';
+  const savedCustom = localStorage.getItem('mindmetric_custom_accent');
   const savedAccent = localStorage.getItem('mindmetric_accent') || 'blue';
-  applyTheme(savedTheme);
-  applyAccent(savedAccent);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
-    if (localStorage.getItem('mindmetric_theme') === 'system') applyTheme('system');
+  applyTheme(savedTheme, false);
+  if (savedCustom) applyCustomAccent(savedCustom, false); else applyAccent(savedAccent, false);
+  themeSelect?.addEventListener('change', () => applyTheme(themeSelect.value));
+  accentSelect?.addEventListener('change', () => applyAccent(accentSelect.value));
+  customAccent?.addEventListener('input', () => applyCustomAccent(customAccent.value));
+  document.getElementById('profileThemeToggle')?.addEventListener('click', () => {
+    applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark');
   });
+  document.getElementById('authThemeToggle')?.addEventListener('click', () => {
+    applyTheme(body.classList.contains('dark-theme') ? 'light' : 'dark');
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    if (localStorage.getItem('mindmetric_theme') === 'system') applyTheme('system', false);
+  });
+})();
+</script>
+<script>
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const api = () => window.MINDMETRIC_API_ROOT || 'https://mindmetric-egrl.onrender.com';
+  const profileFields = ['profileName','profileAge','profileHeight','profileWeight','profileSleep','profileOccupation','profileActivity'];
+  let selectedPhoto = '';
+  let activeProfile = null;
+  const isGuest = () => sessionStorage.getItem('mindmetric_mode') === 'guest';
+  const initials = (name='') => name.trim().split(/\s+/).filter(Boolean).map(part=>part[0]).join('').slice(0,2).toUpperCase() || 'MM';
+  function setPhoto(data) {
+    const preview = $('#profilePhotoPreview');
+    preview.replaceChildren();
+    if (data) {
+      const img = document.createElement('img'); img.src = data; img.alt = 'Profile photo'; preview.append(img);
+    } else preview.textContent = initials($('#profileName').value || activeProfile?.name || '');
+    const top = $('#topAvatar');
+    if (top) {
+      top.textContent = data ? '' : initials($('#profileName').value || activeProfile?.name || '');
+      top.style.backgroundImage = data ? 'url("' + data + '")' : '';
+      top.style.backgroundSize = 'cover'; top.style.backgroundPosition = 'center';
+    }
+  }
+  function fillProfile(user={}) {
+    activeProfile = user;
+    $('#profileName').value = user.name || '';
+    $('#profileEmail').value = user.email || '';
+    $('#profileAge').value = user.age ?? '';
+    $('#profileHeight').value = user.heightCm ?? '';
+    $('#profileWeight').value = user.weightKg ?? '';
+    $('#profileSleep').value = user.averageSleepHours ?? '';
+    $('#profileOccupation').value = user.occupation || '';
+    $('#profileActivity').value = user.activityLevel || '';
+    $('#profileDisplayName').textContent = user.name || 'Guest profile';
+    $('#profileDisplayEmail').textContent = user.email || 'Guest mode · saved on this device';
+    selectedPhoto = user.profilePhoto || '';
+    setPhoto(selectedPhoto);
+  }
+  function readLocalProfile() {
+    try { return JSON.parse(localStorage.getItem('mindmetric_guest_profile') || '{}'); }
+    catch (_) { return {}; }
+  }
+  async function loadProfile() {
+    const cached = (() => { try { return JSON.parse(sessionStorage.getItem('mindmetric_user') || '{}'); } catch (_) { return {}; } })();
+    if (isGuest()) { fillProfile(readLocalProfile()); return; }
+    try {
+      const response = await fetch(api() + '/api/profile', { credentials: 'include' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || 'Could not load your profile.');
+      fillProfile(data.user || cached);
+      sessionStorage.setItem('mindmetric_user', JSON.stringify(data.user || cached));
+    } catch (error) {
+      fillProfile(cached);
+      $('#profileStatus').textContent = error.message + ' Your account details could not be refreshed.';
+    }
+  }
+  async function compressPhoto(file) {
+    if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Choose a JPG, PNG or WebP image.');
+    if (file.size > 8 * 1024 * 1024) throw new Error('Choose an image smaller than 8 MB.');
+    const source = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read this image.'));reader.readAsDataURL(file)});
+    const image = await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('This image could not be opened.'));img.src=source});
+    const scale = Math.min(1, 512 / Math.max(image.width,image.height));
+    const canvas = document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    let quality=.82, data=canvas.toDataURL('image/jpeg',quality);
+    while(data.length>700000 && quality>.42){quality-=.08;data=canvas.toDataURL('image/jpeg',quality)}
+    if(data.length>700000)throw new Error('This image is too large after resizing. Try another photo.');
+    return data;
+  }
+  $('#profilePhotoInput').addEventListener('change', async event => {
+    const file=event.target.files?.[0];if(!file)return;
+    $('#profileStatus').textContent='Preparing your photo…';
+    try {selectedPhoto=await compressPhoto(file);setPhoto(selectedPhoto);$('#profileStatus').textContent='Photo ready. Save your profile to keep it.'}
+    catch(error){$('#profileStatus').textContent=error.message}
+    event.target.value='';
+  });
+  $('#removeProfilePhoto').addEventListener('click',()=>{selectedPhoto='';setPhoto('');$('#profileStatus').textContent='Photo removed. Save your profile to confirm.'});
+  $('#profileName').addEventListener('input',()=>setPhoto(selectedPhoto));
+  $('#profileForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const button=$('#saveProfile');button.disabled=true;$('#profileStatus').textContent='Saving your profile…';
+    const payload={
+      name:$('#profileName').value.trim(),age:$('#profileAge').value,heightCm:$('#profileHeight').value,
+      weightKg:$('#profileWeight').value,averageSleepHours:$('#profileSleep').value,
+      occupation:$('#profileOccupation').value.trim(),activityLevel:$('#profileActivity').value,profilePhoto:selectedPhoto
+    };
+    try {
+      let saved;
+      if(isGuest()) {
+        saved={...payload,email:'',profilePhoto:selectedPhoto};
+        localStorage.setItem('mindmetric_guest_profile',JSON.stringify(saved));
+      } else {
+        const response=await fetch(api()+'/api/profile',{method:'PUT',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify(payload)});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.message||'Could not save your profile.');
+        saved=data.user;
+        sessionStorage.setItem('mindmetric_user',JSON.stringify(saved));
+      }
+      fillProfile(saved);
+      const greeting=document.querySelector('.greeting h1');
+      if(greeting)greeting.innerHTML='Hey, '+String(saved.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+' <span aria-hidden="true">✳</span>';
+      $('#profileStatus').textContent='Your profile has been saved.';
+      toast('Profile updated successfully.');
+    } catch(error) {$('#profileStatus').textContent=error.message}
+    finally {button.disabled=false}
+  });
+  window.addEventListener('mindmetric:session',loadProfile);
+  document.querySelectorAll('[data-page="profile"]').forEach(button=>button.addEventListener('click',loadProfile));
+  $('#openProfile')?.addEventListener('click',loadProfile);
+  loadProfile();
 })();
 </script>
 </body>
