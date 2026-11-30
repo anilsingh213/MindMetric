@@ -48,11 +48,25 @@ router.post('/', async (req, res, next) => {
       return res.status(400).json({ message: 'Note must be 500 characters or fewer.' });
     }
 
+    const optionalNumber = (value, min, max) => {
+      if (value === '' || value === null || value === undefined) return null;
+      const number = Number(value);
+      return Number.isFinite(number) && number >= min && number <= max ? number : NaN;
+    };
+    const sleepHours = optionalNumber(req.body.sleepHours, 0, 24);
+    const activityMinutes = optionalNumber(req.body.activityMinutes, 0, 1440);
+    const foodQuality = optionalNumber(req.body.foodQuality, 1, 5);
+    if ([sleepHours, activityMinutes, foodQuality].some(Number.isNaN)) {
+      return res.status(400).json({ message: 'Check sleep, activity and food values.' });
+    }
     const assessmentData = { mood, ...ratings };
     const assessment = await StressAssessment.create({
       user: req.user._id,
       ...assessmentData,
       mainStressor,
+      sleepHours,
+      activityMinutes,
+      foodQuality,
       note,
       reflectionScore: calculateReflectionScore(assessmentData)
     });
