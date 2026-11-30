@@ -15,6 +15,9 @@ const stressAssessmentSchema = new mongoose.Schema({
   workloadLevel: { type: Number, min: 1, max: 5, required: true },
   energyLevel: { type: Number, min: 1, max: 5, required: true },
   tensionLevel: { type: Number, min: 1, max: 5, required: true },
+  sleepHours: { type: Number, min: 0, max: 24, default: null },
+  activityMinutes: { type: Number, min: 0, max: 1440, default: null },
+  foodQuality: { type: Number, min: 1, max: 5, default: null },
   mainStressor: {
     type: String,
     enum: ['not-sure', 'work-study', 'relationships', 'money', 'health', 'future', 'other'],
