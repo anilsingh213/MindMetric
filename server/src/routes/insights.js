@@ -14,7 +14,7 @@ router.get('/weekly', async (req, res, next) => {
     const assessments = await StressAssessment.find({
       user: req.user._id,
       createdAt: { $gte: since }
-    }).sort({ createdAt: 1 }).select('mood reflectionScore sleepQuality workloadLevel energyLevel tensionLevel mainStressor createdAt');
+    }).sort({ createdAt: 1 }).select('mood reflectionScore sleepQuality workloadLevel energyLevel tensionLevel sleepHours activityMinutes foodQuality mainStressor createdAt');
 
     const averageReflectionScore = assessments.length
       ? Math.round(assessments.reduce((sum, item) => sum + item.reflectionScore, 0) / assessments.length)
