@@ -7,9 +7,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "check": "node --check src/server.js && node --check src/config/db.js && node --check src/middleware/auth.js && node --check src/models/User.js && node --check src/models/StressAssessment.js && node --check src/models/JournalEntry.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js"
+    "check": "node --check src/server.js && node --check src/config/db.js && node --check src/middleware/auth.js && node --check src/models/User.js && node --check src/models/StressAssessment.js && node --check src/models/JournalEntry.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js && node --check src/routes/profile.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",
@@ -21,5 +23,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.5"
   },
-  "devDependencies": { "nodemon": "^3.1.9" }
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
 }
