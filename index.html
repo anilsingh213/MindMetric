@@ -470,7 +470,8 @@
 
 <script>
 (() => {
-  const API = (window.MINDMETRIC_API_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api/auth';
+  // const API = (window.MINDMETRIC_API_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api/auth';
+  const API = (window.MINDMETRIC_API_URL || 'https://mindmetric-egrl.onrender.com').replace(/\/$/, '') + '/api/auth';
   const gate = document.getElementById('authGate');
   const msg = document.getElementById('authMessage');
   const defaultView = document.getElementById('authDefault');
