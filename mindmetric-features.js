@@ -1,5 +1,17 @@
 (() => {
 'use strict';
+/* Register Save Check-in before the rest of the dashboard initializes. */
+document.addEventListener('click',function(event){
+  const node=event.target;
+  const button=node && typeof node.closest==='function' ? node.closest('#saveCheckin') : null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  handleAssessmentSave(button).catch(function(error){
+    const el=document.querySelector('#toast');
+    if(el){el.textContent=error && error.message ? error.message : 'Could not save your check-in. Please try again.';el.classList.add('show');}
+  });
+},true);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const api=()=>window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com';
 const guest=()=>sessionStorage.getItem('mindmetric_mode')==='guest';
@@ -66,13 +78,7 @@ async function handleAssessmentSave(button){
     if(button.disabled && document.querySelector('.mood.selected')) button.disabled=false;
   }
 }
-document.addEventListener('click',event=>{
-  const button=event.target.closest?.('#saveCheckin');
-  if(!button)return;
-  event.preventDefault();
-  event.stopPropagation();
-  handleAssessmentSave(button);
-},true);
+
 function runTimer(n,el,done){if(timer)clearInterval(timer);let x=n;const tick=()=>{el.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');if(x--<=0){clearInterval(timer);timer=null;done?.();}};tick();timer=setInterval(tick,1000);}
 function quick(){open('1-minute stress check','A brief self-reflection, not a diagnostic test.','<form class="feature-form" id="quickForm"><label>How are you feeling?<select name="m"><option value="great">Great</option><option value="good">Good</option><option value="okay" selected>Okay</option><option value="low">Low</option><option value="rough">Rough</option></select></label><label>How pressured do you feel?<select name="w"><option value="1">Very little</option><option value="2">A little</option><option value="3" selected>Moderately</option><option value="4">A lot</option><option value="5">Overwhelmed</option></select></label><label>How rested do you feel?<select name="s"><option value="1">Very rested</option><option value="2">Rested</option><option value="3" selected>Okay</option><option value="4">Tired</option><option value="5">Exhausted</option></select></label><label>Main pressure<select name="r"><option value="not-sure">Not sure</option><option value="work-study">Work / studies</option><option value="relationships">Relationships</option><option value="money">Money</option><option value="health">Health / sleep</option><option value="future">Future</option><option value="other">Other</option></select></label><div class="timer-display" id="quickClock">01:00</div><div class="feature-actions"><button class="secondary-btn" type="button" id="quickStart">Start timer</button><button class="primary-btn">Save quick check</button></div></form>');$('#quickStart').onclick=()=>runTimer(60,$('#quickClock'),()=>toast('One minute complete. Save your reflection.'));$('#quickForm').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.currentTarget);const x=await saveCheckin(payload(d.get('m'),{workloadLevel:+d.get('w'),sleepQuality:+d.get('s'),mainStressor:d.get('r')}));dashboard();open('Reflection saved','A personal indicator, not a clinical score.','<div class="feature-result"><strong>'+((x&&score(x))||'Saved')+'/100</strong><br>'+esc(recommendation(x||checkins[0]))+'</div>');};}
 function moodTool(){open('Mood detector','Choose the emotion that best matches this moment.','<form class="feature-form" id="moodForm"><label>Current mood<select name="m"><option value="great">Calm / great</option><option value="good">Good</option><option value="okay" selected>Neutral / okay</option><option value="low">Low / worried</option><option value="rough">Overwhelmed / rough</option></select></label><label>Optional note<textarea name="n" maxlength="500"></textarea></label><div class="feature-actions"><button class="primary-btn">Save mood</button></div></form>');$('#moodForm').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.currentTarget);await saveCheckin(payload(d.get('m'),{note:d.get('n')}));dashboard();close();toast('Mood saved to your reflection history.');};}
