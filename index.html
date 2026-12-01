@@ -608,6 +608,39 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
 @media(max-width:850px){.toolkit-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.toolkit-section-nav{grid-template-columns:1fr 1fr;gap:8px}.toolkit-filter{min-height:68px;padding:9px}.toolkit-nav-icon{width:32px;height:32px;flex-basis:32px}.toolkit-filter b{font-size:9px}.toolkit-filter small{font-size:7px}.toolkit-group{padding:14px;border-radius:16px}.toolkit-grid{grid-template-columns:1fr}.feature-tool{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.toolkit-group,.toolkit-filter,.feature-tool{animation:none;transition:none}}
+
+/* Toolkit sidebar layout correction: reserve real grid space for the expanded rail. */
+#page-toolkit .toolkit-workspace{grid-template-columns:62px minmax(0,1fr);width:100%;max-width:100%;gap:16px}
+#page-toolkit .toolkit-workspace.sidebar-expanded{grid-template-columns:224px minmax(0,1fr)}
+#page-toolkit .toolkit-sidebar{box-sizing:border-box;width:62px;min-width:0;max-width:100%;overflow:hidden}
+#page-toolkit .toolkit-sidebar.expanded{width:224px;overflow:visible}
+#page-toolkit .toolkit-content{width:100%;min-width:0;max-width:100%;overflow:hidden}
+#page-toolkit .toolkit-view-label{min-width:0;overflow-wrap:anywhere}
+#page-toolkit .toolkit-section-nav{width:100%;min-width:0}
+#page-toolkit .toolkit-filter{box-sizing:border-box;min-width:0;max-width:100%;overflow:hidden}
+#page-toolkit .toolkit-sidebar.expanded .toolkit-filter>span:nth-child(2){display:grid;min-width:0;overflow-wrap:anywhere}
+#page-toolkit .toolkit-sidebar.expanded .toolkit-filter>i{flex:0 0 auto}
+@media(max-width:850px){
+ #page-toolkit .toolkit-workspace,#page-toolkit .toolkit-workspace.sidebar-expanded{grid-template-columns:minmax(0,1fr);gap:10px}
+ #page-toolkit .toolkit-sidebar,#page-toolkit .toolkit-sidebar.expanded{width:100%;max-width:100%;overflow:visible}
+ #page-toolkit .toolkit-content{overflow:visible}
+ #page-toolkit .toolkit-section-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-section-nav{grid-template-columns:minmax(0,1fr);gap:5px}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter{justify-content:flex-start;min-height:48px;padding:7px 10px}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter>span:nth-child(2){display:grid!important}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter>i{display:block!important}
+ #page-toolkit .toolkit-sidebar:not(.expanded) .toolkit-filter{justify-content:center;min-height:44px;padding:5px}
+ #page-toolkit .toolkit-sidebar:not(.expanded) .toolkit-filter>span:nth-child(2),
+ #page-toolkit .toolkit-sidebar:not(.expanded) .toolkit-filter>i{display:none!important}
+}
+@media(max-width:520px){
+ #page-toolkit .toolkit-section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-section-nav{grid-template-columns:minmax(0,1fr)}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter{min-height:46px}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter b{font-size:10px}
+ #page-toolkit .toolkit-sidebar.expanded .toolkit-filter small{font-size:8px}
+}
+
 </style>
 </head>
 <body>
