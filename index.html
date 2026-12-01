@@ -595,6 +595,15 @@ body.dark-theme .toolkit-filter.active{background:linear-gradient(135deg,#1b2d49
 body.dark-theme .toolkit-nav-icon{background:#202f49;color:#9dbdff}
 body.dark-theme .feature-tool{background:#142138}
 body.dark-theme .feature-tool .feature-icon{background:#20304a}
+
+.toolkit-workspace{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+.toolkit-sidebar{position:sticky;top:12px;width:62px;padding:9px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px rgba(25,47,75,.06);transition:width .22s;z-index:3}.toolkit-sidebar.expanded{width:224px}
+.toolkit-sidebar-toggle{width:100%;min-height:43px;display:flex;align-items:center;gap:10px;padding:8px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font:800 10px Manrope;text-align:left;cursor:pointer}
+.toolkit-sidebar-toggle-icon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;background:var(--green2);font-size:15px}.toolkit-sidebar-toggle-text{display:none;white-space:nowrap}.toolkit-sidebar.expanded .toolkit-sidebar-toggle-text{display:block}.toolkit-sidebar-chevron{display:none;margin-left:auto;color:var(--muted)}.toolkit-sidebar.expanded .toolkit-sidebar-chevron{display:block;transform:rotate(180deg)}
+.toolkit-section-nav{display:grid;gap:6px;margin-top:9px}.toolkit-filter{width:100%;min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:6px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;cursor:pointer}.toolkit-filter>span:nth-child(2),.toolkit-filter>i{display:none}.toolkit-sidebar.expanded .toolkit-filter>span:nth-child(2){display:grid;gap:3px}.toolkit-sidebar.expanded .toolkit-filter>i{display:block;margin-left:auto}.toolkit-filter .toolkit-nav-icon{width:36px;height:36px;flex-basis:36px;font-size:18px}.toolkit-filter.active{background:var(--green2);border-color:rgba(54,128,92,.18);color:var(--green);box-shadow:none}.toolkit-filter:hover{transform:translateX(2px);box-shadow:none}.toolkit-content{min-width:0}.toolkit-content>.toolkit-view-label{margin:0 0 15px}
+body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--line)}body.dark-theme .toolkit-sidebar-toggle{background:#202f49;color:var(--ink)}
+@media(max-width:760px){.toolkit-workspace{grid-template-columns:1fr;gap:12px}.toolkit-sidebar{position:relative;top:auto;width:100%;padding:8px}.toolkit-sidebar.expanded{width:100%}.toolkit-sidebar-toggle{width:auto;min-width:170px}.toolkit-section-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.toolkit-filter{justify-content:center;min-height:44px}.toolkit-filter>span:nth-child(2){display:none!important}.toolkit-filter>i{display:none!important}.toolkit-nav-icon{width:34px;height:34px;flex-basis:34px}}
+@media(max-width:520px){.toolkit-section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.toolkit-filter{padding:4px}.toolkit-workspace{gap:9px}}
 @keyframes toolkitFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:850px){.toolkit-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.toolkit-section-nav{grid-template-columns:1fr 1fr;gap:8px}.toolkit-filter{min-height:68px;padding:9px}.toolkit-nav-icon{width:32px;height:32px;flex-basis:32px}.toolkit-filter b{font-size:9px}.toolkit-filter small{font-size:7px}.toolkit-group{padding:14px;border-radius:16px}.toolkit-grid{grid-template-columns:1fr}.feature-tool{min-height:130px}}
@@ -726,15 +735,13 @@ body.dark-theme .feature-tool .feature-icon{background:#20304a}
       <section class="page" id="page-journal"><div class="page-heading"><div class="eyebrow">A LITTLE SPACE TO REFLECT</div><h1>What's on your mind?</h1><p>Write freely. This is your space, and you can keep it simple.</p></div><div class="panel"><label for="journalText" style="display:block;font:700 13px Manrope;margin-bottom:10px">A gentle prompt</label><p style="font-size:12px;color:var(--muted);margin:0 0 14px">What's one thing that's taking up space in your mind today?</p><textarea id="journalText" rows="7" placeholder="Start wherever you are..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px 'DM Sans';color:var(--ink);background:#fbfcf9;line-height:1.6"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:10px;color:var(--muted)">Saved privately to your account, or on this device in guest mode.</span><button class="primary-btn" id="saveJournal">Save reflection</button></div></div><div class="section-head"><h3>Your recent reflections</h3><span class="date">THIS SESSION</span></div><div id="journalHistory" class="journal-history"><div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Saved reflections will appear here until you close this browser session.</p></div></div></section>
       <section class="page" id="page-toolkit">
 <div class="page-heading"><div class="eyebrow">YOUR PERSONAL WELLNESS STUDIO</div><h1>Tools for every kind of day.</h1><p>Check in, understand patterns and choose a small action that feels manageable.</p></div>
-<div class="toolkit-section-nav" role="group" aria-label="Choose a wellness toolkit section">
-<button class="toolkit-filter active" data-filter="all" aria-pressed="true"><span class="toolkit-nav-icon">✦</span><span><b>All sections</b><small>Explore everything</small></span><i>↗</i></button>
-<button class="toolkit-filter" data-filter="detect" aria-pressed="false"><span class="toolkit-nav-icon">⌁</span><span><b>Detect & Check-in</b><small>Understand how you feel</small></span><i>↗</i></button>
-<button class="toolkit-filter" data-filter="analyze" aria-pressed="false"><span class="toolkit-nav-icon">◫</span><span><b>Analyze & Insights</b><small>Discover patterns</small></span><i>↗</i></button>
-<button class="toolkit-filter" data-filter="relax" aria-pressed="false"><span class="toolkit-nav-icon">☼</span><span><b>Relax & Reset</b><small>Find a calmer moment</small></span><i>↗</i></button>
-<button class="toolkit-filter" data-filter="assistant" aria-pressed="false"><span class="toolkit-nav-icon">✧</span><span><b>Assistant & Journal</b><small>Reflect and get support</small></span><i>↗</i></button>
-<button class="toolkit-filter" data-filter="track" aria-pressed="false"><span class="toolkit-nav-icon">⌁</span><span><b>Track & Progress</b><small>See your journey</small></span><i>↗</i></button>
-</div>
-<div class="toolkit-view-label" id="toolkitViewLabel"><span>YOUR TOOL COLLECTION</span><strong>Explore all wellness sections</strong><p>Each area has its own dedicated space. Select a section above to focus on it.</p></div>
+<div class="toolkit-workspace"><aside class="toolkit-sidebar" id="toolkitSidebar"><button type="button" class="toolkit-sidebar-toggle" id="toolkitSidebarToggle" aria-expanded="false" aria-controls="toolkitSectionNav"><span class="toolkit-sidebar-toggle-icon">☰</span><span class="toolkit-sidebar-toggle-text">Browse sections</span><span class="toolkit-sidebar-chevron">⌄</span></button><nav class="toolkit-section-nav" id="toolkitSectionNav" aria-label="Wellness toolkit sections">
+<button type="button" class="toolkit-filter active" data-filter="all" aria-pressed="true" title="All sections"><span class="toolkit-nav-icon">✦</span><span><b>All sections</b><small>Explore everything</small></span><i>›</i></button>
+<button type="button" class="toolkit-filter" data-filter="detect" aria-pressed="false" title="Detect and check-in"><span class="toolkit-nav-icon">⌁</span><span><b>Detect & Check-in</b><small>Understand how you feel</small></span><i>›</i></button>
+<button type="button" class="toolkit-filter" data-filter="analyze" aria-pressed="false" title="Analyze and insights"><span class="toolkit-nav-icon">◫</span><span><b>Analyze & Insights</b><small>Discover patterns</small></span><i>›</i></button>
+<button type="button" class="toolkit-filter" data-filter="relax" aria-pressed="false" title="Relax and reset"><span class="toolkit-nav-icon">☼</span><span><b>Relax & Reset</b><small>Find a calmer moment</small></span><i>›</i></button>
+<button type="button" class="toolkit-filter" data-filter="assistant" aria-pressed="false" title="Assistant and journal"><span class="toolkit-nav-icon">✧</span><span><b>Assistant & Journal</b><small>Reflect and get support</small></span><i>›</i></button>
+<button type="button" class="toolkit-filter" data-filter="track" aria-pressed="false" title="Track and progress"><span class="toolkit-nav-icon">⌁</span><span><b>Track & Progress</b><small>See your journey</small></span><i>›</i></button></nav></aside><div class="toolkit-content"><div class="toolkit-view-label" id="toolkitViewLabel"><span>YOUR TOOL COLLECTION</span><strong>Explore all wellness sections</strong><p>Each area has its own dedicated space. Select a section above to focus on it.</p></div>
 <div class="toolkit-group" data-group="detect"><div class="toolkit-group-heading"><span class="toolkit-group-index">01 / DETECT</span><h3>Detect & check in</h3><p>Capture your current mood, stress level, sleep and daily habits.</p></div><div class="toolkit-grid">
 <button class="feature-tool" data-tool="assessment"><div class="feature-icon">🧠</div><strong>Stress Assessment</strong><span>Question-based daily reflection.</span><em>Start assessment →</em></button>
 <button class="feature-tool" data-tool="mood"><div class="feature-icon">😊</div><strong>Mood Detector</strong><span>Identify and record how you feel.</span><em>Check mood →</em></button>
@@ -765,6 +772,7 @@ body.dark-theme .feature-tool .feature-icon{background:#20304a}
 <button class="feature-tool disabled" aria-disabled="true"><div class="feature-icon">🎙️</div><strong>Voice / Face Analysis</strong><span>Requires validated models and explicit biometric consent.</span><em>Research prototype</em></button>
 </div></div>
 <p class="footer-note">Assistant and emotion labels are rule-based reflections, not a generative AI model or clinical analysis. Voice and facial analysis are intentionally not activated.</p>
+</div></div>
 </section>
       <section class="page" id="page-profile">
         <div class="page-heading"><div class="eyebrow">YOUR ACCOUNT</div><h1>Your profile & preferences.</h1><p>Keep your personal details and app appearance in one place.</p></div>
@@ -861,9 +869,9 @@ body.dark-theme .feature-tool .feature-icon{background:#20304a}
   const modal=$('#breathModal'),orb=$('#breathOrb');let breathInterval=null,breathLeft=120,phase=0;
   function openBreath(){modal.classList.add('open');$('#breathCue').textContent='Ready?';$('#breathTimer').textContent='2:00';$('#beginBreath').style.display='inline-block';}
   function closeBreath(){modal.classList.remove('open');clearInterval(breathInterval);breathInterval=null;orb.classList.remove('inhale')}
-  $('#openBreath').addEventListener('click',openBreath);$('#toolBreath').addEventListener('click',openBreath);$('#toolBreath2').addEventListener('click',openBreath);$('#closeBreath').addEventListener('click',closeBreath);
-  $('#beginBreath').addEventListener('click',()=>{clearInterval(breathInterval);breathLeft=120;phase=0;$('#beginBreath').style.display='none';const cues=['Breathe in','Breathe out'];const tick=()=>{const mins=Math.floor(breathLeft/60),secs=String(breathLeft%60).padStart(2,'0');$('#breathTimer').textContent=mins+':'+secs;if(breathLeft%4===0){$('#breathCue').textContent=cues[phase%2];orb.classList.toggle('inhale',phase%2===0);phase++}if(breathLeft<=0){clearInterval(breathInterval);$('#breathCue').textContent='Well done';$('#breathTimer').textContent='2:00 complete';$('#beginBreath').textContent='Do it again';$('#beginBreath').style.display='inline-block';toast('You made time for yourself. Well done.');return}breathLeft--};tick();breathInterval=setInterval(tick,1000)});
-  modal.addEventListener('click',e=>{if(e.target===modal)closeBreath()});
+  $('#openBreath')?.addEventListener('click',openBreath);$('#toolBreath')?.addEventListener('click',openBreath);$('#toolBreath2')?.addEventListener('click',openBreath);$('#closeBreath')?.addEventListener('click',closeBreath);
+  $('#beginBreath')?.addEventListener('click',()=>{clearInterval(breathInterval);breathLeft=120;phase=0;$('#beginBreath').style.display='none';const cues=['Breathe in','Breathe out'];const tick=()=>{const mins=Math.floor(breathLeft/60),secs=String(breathLeft%60).padStart(2,'0');$('#breathTimer').textContent=mins+':'+secs;if(breathLeft%4===0){$('#breathCue').textContent=cues[phase%2];orb.classList.toggle('inhale',phase%2===0);phase++}if(breathLeft<=0){clearInterval(breathInterval);$('#breathCue').textContent='Well done';$('#breathTimer').textContent='2:00 complete';$('#beginBreath').textContent='Do it again';$('#beginBreath').style.display='inline-block';toast('You made time for yourself. Well done.');return}breathLeft--};tick();breathInterval=setInterval(tick,1000)});
+  modal?.addEventListener('click',e=>{if(e.target===modal)closeBreath()});
   const journalStoreKey='mindmetric_journal_entries';
   function renderJournalHistory(){
     const host=$('#journalHistory');if(!host)return;
@@ -879,7 +887,7 @@ body.dark-theme .feature-tool .feature-icon{background:#20304a}
       card.append(date,body,remove);host.append(card);
     });
   }
-  $('#saveJournal').addEventListener('click',()=>{
+  $('#saveJournal')?.addEventListener('click',()=>{
     const val=$('#journalText').value.trim();if(!val){toast('Add a thought before saving.');return}
     const entries=JSON.parse(sessionStorage.getItem(journalStoreKey)||'[]');entries.unshift({body:val,date:new Date().toISOString()});
     sessionStorage.setItem(journalStoreKey,JSON.stringify(entries.slice(0,50)));$('#journalText').value='';renderJournalHistory();toast('Reflection saved for this browser session.');
@@ -1252,16 +1260,16 @@ body.dark-theme .feature-tool .feature-icon{background:#20304a}
     if(data.length>700000)throw new Error('This image is too large after resizing. Try another photo.');
     return data;
   }
-  $('#profilePhotoInput').addEventListener('change', async event => {
+  $('#profilePhotoInput')?.addEventListener('change', async event => {
     const file=event.target.files?.[0];if(!file)return;
     $('#profileStatus').textContent='Preparing your photo…';
     try {selectedPhoto=await compressPhoto(file);setPhoto(selectedPhoto);$('#profileStatus').textContent='Photo ready. Save your profile to keep it.'}
     catch(error){$('#profileStatus').textContent=error.message}
     event.target.value='';
   });
-  $('#removeProfilePhoto').addEventListener('click',()=>{selectedPhoto='';setPhoto('');$('#profileStatus').textContent='Photo removed. Save your profile to confirm.'});
-  $('#profileName').addEventListener('input',()=>setPhoto(selectedPhoto));
-  $('#profileForm').addEventListener('submit',async event=>{
+  $('#removeProfilePhoto')?.addEventListener('click',()=>{selectedPhoto='';setPhoto('');$('#profileStatus').textContent='Photo removed. Save your profile to confirm.'});
+  $('#profileName')?.addEventListener('input',()=>setPhoto(selectedPhoto));
+  $('#profileForm')?.addEventListener('submit',async event=>{
     event.preventDefault();
     const button=$('#saveProfile');button.disabled=true;$('#profileStatus').textContent='Saving your profile…';
     const payload={
