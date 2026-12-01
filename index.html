@@ -747,24 +747,10 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   const panel=$('#checkinPanel');let selectedMood=null,checkins=0;
   function openCheckin(){go('home');panel.classList.add('open');window.scrollTo(0,0);}
   $('#startCheckin').addEventListener('click',openCheckin);$('#toolCheckin').addEventListener('click',openCheckin);
-  $('#cancelCheckin').addEventListener('click',()=>{panel.classList.remove('open');selectedMood=null;$$$('.mood').forEach(m=>m.classList.remove('selected'))});
-  $$$('.mood').forEach(m=>m.addEventListener('click',()=>{selectedMood=m.dataset.mood;$$$('.mood').forEach(x=>x.classList.toggle('selected',x===m));$('#saveCheckin').disabled=false;$('#saveCheckin').style.opacity='1';$('#saveCheckin').style.cursor='pointer'}));
+  $('#cancelCheckin').addEventListener('click',()=>{panel.classList.remove('open');selectedMood=null;$('.mood').forEach(m=>m.classList.remove('selected'))});
+  $('.mood').forEach(m=>m.addEventListener('click',()=>{selectedMood=m.dataset.mood;$('.mood').forEach(x=>x.classList.toggle('selected',x===m));$('#saveCheckin').disabled=false;$('#saveCheckin').style.opacity='1';$('#saveCheckin').style.cursor='pointer'}));
   // The reflection indicator combines user-reported context. It is intentionally not presented as a diagnosis.
-  $('#saveCheckin').addEventListener('click',(event)=>{
-    event.preventDefault();event.stopImmediatePropagation();
-    if(!selectedMood)return;
-    const factors={sleep:Number($('#sleepQuality').value),workload:Number($('#workloadLevel').value),energy:Number($('#energyLevel').value),tension:Number($('#tensionLevel').value)};
-    const moodFactor={great:1,good:2,okay:3,low:4,rough:5}[selectedMood];
-    const raw=(moodFactor*30+factors.sleep*20+factors.workload*20+(6-factors.energy)*15+factors.tension*15);
-    const score=Math.max(0,Math.min(100,Math.round((raw-100)/4)));
-    const record={date:new Date().toISOString(),mood:selectedMood,score,factors,stressor:$('#mainStressor').value};
-    const records=JSON.parse(sessionStorage.getItem('mindmetric_checkins')||'[]');records.unshift(record);sessionStorage.setItem('mindmetric_checkins',JSON.stringify(records.slice(0,100)));
-    $('#scoreValue').textContent=score;$('#scoreCaption').textContent='Reflection indicator · not a diagnosis';$('#gaugeProgress').style.strokeDashoffset=339-(339*score/100);
-    checkins=records.length;$('#checkinCount').textContent=checkins;$('#insightCount').textContent=checkins;
-    panel.classList.remove('open');toast('Check-in saved for this browser session. Thanks for checking in.');
-    selectedMood=null;$$('.mood').forEach(m=>m.classList.remove('selected'));$('#saveCheckin').disabled=true;$('#saveCheckin').style.opacity='.45';$('#saveCheckin').style.cursor='not-allowed';
-  },true);
-  $('#saveCheckin').addEventListener('click',()=>{if(!selectedMood)return;checkins++;const scores={great:15,good:25,okay:45,low:65,rough:82};const score=scores[selectedMood];$('#scoreValue').textContent=score;$('#scoreCaption').textContent='Your reflection today';$('#gaugeProgress').style.strokeDashoffset=339-(339*score/100);$('#checkinCount').textContent=checkins;$('#insightCount').textContent=checkins;panel.classList.remove('open');toast('Check-in saved. Thanks for making space for yourself.');selectedMood=null;$$$('.mood').forEach(m=>m.classList.remove('selected'));$('#saveCheckin').disabled=true;$('#saveCheckin').style.opacity='.45';$('#saveCheckin').style.cursor='not-allowed'});
+  
   $('#todayDate').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
   const modal=$('#breathModal'),orb=$('#breathOrb');let breathInterval=null,breathLeft=120,phase=0;
   function openBreath(){modal.classList.add('open');$('#breathCue').textContent='Ready?';$('#breathTimer').textContent='2:00';$('#beginBreath').style.display='inline-block';}
