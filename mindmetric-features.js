@@ -3,7 +3,19 @@
 /* Register Save Check-in before the rest of the dashboard initializes. */
 document.addEventListener('click',function(event){
   const node=event.target;
-  const button=node && typeof node.closest==='function' ? node.closest('#saveCheckin') : null;
+  const target=node && typeof node.closest==='function' ? node : null;
+  if(!target)return;
+  const moodButton=target.closest('.mood[data-mood]');
+  if(moodButton){
+    event.preventDefault();
+    document.querySelectorAll('.mood[data-mood]').forEach(function(item){
+      const chosen=item===moodButton;
+      item.classList.toggle('selected',chosen);
+      item.setAttribute('aria-pressed',chosen?'true':'false');
+    });
+    return;
+  }
+  const button=target.closest('#saveCheckin');
   if(!button)return;
   event.preventDefault();
   event.stopPropagation();
@@ -49,7 +61,7 @@ if($('#reportRecent'))$('#reportRecent').innerHTML=list.slice(0,4).map(x=>'<div 
 function payload(m,extra={}){const mf={great:1,good:2,okay:3,low:4,rough:5}[m]||3;const v={sleepQuality:Number(extra.sleepQuality??$('#sleepQuality')?.value??3),workloadLevel:Number(extra.workloadLevel??$('#workloadLevel')?.value??3),energyLevel:Number(extra.energyLevel??$('#energyLevel')?.value??3),tensionLevel:Number(extra.tensionLevel??$('#tensionLevel')?.value??3)};const raw=mf*30+v.sleepQuality*20+v.workloadLevel*20+(6-v.energyLevel)*15+v.tensionLevel*15;const sleepRaw=extra.sleepHours??$('#assessmentSleepHours')?.value;const foodRaw=extra.foodQuality??$('#assessmentFood')?.value;return{mood:m,...v,mainStressor:extra.mainStressor??$('#mainStressor')?.value??'not-sure',sleepHours:sleepRaw===''||sleepRaw==null?undefined:Number(sleepRaw),foodQuality:foodRaw===''||foodRaw==null?undefined:Number(foodRaw),note:extra.note||'',reflectionScore:Math.max(0,Math.min(100,Math.round((raw-100)/4)))};}
 async function handleAssessmentSave(button){
   if(button.dataset.saving==='true') return;
-  const selected=document.querySelector('.mood.selected');
+  const selected=document.querySelector('.mood.selected, .mood[aria-pressed="true"]');
   const selectedMood=selected?.dataset.mood;
   if(!selectedMood){toast('Please select a mood before saving.');return;}
   button.dataset.saving='true';
@@ -62,7 +74,7 @@ async function handleAssessmentSave(button){
     dashboard();
     const panel=document.querySelector('#checkinPanel');
     panel?.classList.remove('open');
-    document.querySelectorAll('.mood').forEach(item=>item.classList.remove('selected'));
+    document.querySelectorAll('.mood').forEach(item=>{item.classList.remove('selected');item.setAttribute('aria-pressed','false');});
     const n=Number(result.reflectionScore??result.score??0);
     const level=n<35?'Lower reflection range':n<65?'Moderate reflection range':'Elevated reflection range';
     const reason=stressor[result.mainStressor]||'No main reason selected';
