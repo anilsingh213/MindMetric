@@ -658,6 +658,15 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
 #page-toolkit .toolkit-view-label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:850px){#page-toolkit .toolkit-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#page-toolkit .toolkit-filter{min-height:58px}}
 @media(max-width:520px){#page-toolkit .toolkit-section-nav{grid-template-columns:minmax(0,1fr)}#page-toolkit .toolkit-filter{min-height:52px}}
+
+/* Profile photo crop and positioning editor */
+.photo-crop-modal{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,15,.68);backdrop-filter:blur(7px);overflow-y:auto}
+.photo-crop-modal.open{display:flex}
+.photo-crop-dialog{width:min(100%,470px);margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.photo-crop-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.photo-crop-head h2{font:800 21px Manrope;margin:5px 0}.photo-crop-head p{font-size:12px;color:var(--muted);margin:0 0 15px;line-height:1.5}.photo-crop-x{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:23px;cursor:pointer;flex:none}
+.photo-crop-stage{width:min(100%,340px);aspect-ratio:1;margin:4px auto 18px;position:relative;border-radius:18px;overflow:hidden;background:#18211d;touch-action:none;cursor:grab}.photo-crop-stage:active{cursor:grabbing}.photo-crop-stage canvas{width:100%;height:100%;display:block}.photo-crop-guide{position:absolute;inset:0;border:1px solid rgba(255,255,255,.75);border-radius:18px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.photo-zoom-control{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:11px;font-weight:700;color:var(--muted)}.photo-zoom-control input{width:100%;accent-color:var(--green)}.photo-zoom-control strong{text-align:right;color:var(--ink);font-size:11px}.photo-crop-help{font-size:10px;color:var(--muted);margin:13px 0 17px}.photo-crop-actions{display:flex;justify-content:flex-end;gap:9px}.photo-crop-actions button{border:0;border-radius:11px;padding:11px 16px;font-size:11px;font-weight:800;cursor:pointer}.photo-crop-cancel{background:var(--bg);color:var(--ink);border:1px solid var(--line)!important}.photo-crop-apply{background:var(--green);color:white}.photo-crop-apply:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.photo-crop-dialog{padding:17px;border-radius:20px}.photo-crop-stage{width:min(100%,300px)}.photo-crop-actions button{flex:1}}
 </style>
 </head>
 <body>
@@ -1238,6 +1247,16 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
   });
 })();
 </script>
+
+<div class="photo-crop-modal" id="photoCropModal" aria-hidden="true">
+  <div class="photo-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
+    <div class="photo-crop-head"><div><span class="eyebrow">PROFILE PHOTO</span><h2 id="photoCropTitle">Adjust your photo</h2><p>Drag to position your photo. Use the slider to zoom in or out.</p></div><button type="button" id="photoCropClose" class="photo-crop-x" aria-label="Close crop editor">×</button></div>
+    <div class="photo-crop-stage"><canvas id="photoCropCanvas" width="512" height="512" aria-label="Photo crop preview"></canvas><div class="photo-crop-guide" aria-hidden="true"></div></div>
+    <label class="photo-zoom-control" for="photoCropZoom"><span>Zoom</span><input id="photoCropZoom" type="range" min="1" max="3" step=".01" value="1"><strong id="photoCropZoomValue">100%</strong></label>
+    <div class="photo-crop-help">The square frame is how your profile picture will appear.</div>
+    <div class="photo-crop-actions"><button type="button" id="photoCropCancel" class="photo-crop-cancel">Cancel</button><button type="button" id="photoCropApply" class="photo-crop-apply">Use this photo</button></div>
+  </div>
+</div>
 <script>
 (() => {
   const $ = (selector) => document.querySelector(selector);
@@ -1297,25 +1316,30 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
       $('#profileStatus').textContent = error.message + ' Your account details could not be refreshed.';
     }
   }
-  async function compressPhoto(file) {
-    if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Choose a JPG, PNG or WebP image.');
-    if (file.size > 8 * 1024 * 1024) throw new Error('Choose an image smaller than 8 MB.');
-    const source = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read this image.'));reader.readAsDataURL(file)});
-    const image = await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('This image could not be opened.'));img.src=source});
-    const scale = Math.min(1, 512 / Math.max(image.width,image.height));
-    const canvas = document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
-    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-    let quality=.82, data=canvas.toDataURL('image/jpeg',quality);
-    while(data.length>700000 && quality>.42){quality-=.08;data=canvas.toDataURL('image/jpeg',quality)}
-    if(data.length>700000)throw new Error('This image is too large after resizing. Try another photo.');
-    return data;
-  }
+  let cropImage=null,cropZoom=1,cropX=0,cropY=0,cropBase=1,cropPointer=null;
+  const cropCanvas=$('#photoCropCanvas'),cropCtx=cropCanvas?.getContext('2d');
+  function clampCrop(){if(!cropImage)return;const size=512,w=cropImage.naturalWidth*cropBase*cropZoom,h=cropImage.naturalHeight*cropBase*cropZoom;cropX=Math.max(size-w,Math.min(0,cropX));cropY=Math.max(size-h,Math.min(0,cropY));}
+  function drawCrop(){if(!cropCtx||!cropImage)return;const size=512,w=cropImage.naturalWidth*cropBase*cropZoom,h=cropImage.naturalHeight*cropBase*cropZoom;clampCrop();cropCtx.clearRect(0,0,size,size);cropCtx.fillStyle='#18211d';cropCtx.fillRect(0,0,size,size);cropCtx.drawImage(cropImage,(size-w)/2+cropX,(size-h)/2+cropY,w,h);const zoom=$('#photoCropZoom');if(zoom)zoom.value=String(cropZoom);const label=$('#photoCropZoomValue');if(label)label.textContent=Math.round(cropZoom*100)+'%';}
+  function closeCrop(){const modal=$('#photoCropModal');modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');cropImage=null;cropPointer=null;$('#profilePhotoInput').value='';}
+  function openCrop(image){cropImage=image;cropZoom=1;cropX=0;cropY=0;cropBase=512/Math.min(image.naturalWidth,image.naturalHeight);const modal=$('#photoCropModal');modal?.classList.add('open');modal?.setAttribute('aria-hidden','false');drawCrop();$('#photoCropApply').disabled=false;}
+  $('#photoCropClose')?.addEventListener('click',closeCrop);
+  $('#photoCropCancel')?.addEventListener('click',closeCrop);
+  $('#photoCropModal')?.addEventListener('click',e=>{if(e.target.id==='photoCropModal')closeCrop();});
+  $('#photoCropZoom')?.addEventListener('input',e=>{const old=cropZoom;cropZoom=Number(e.target.value)||1;const ratio=cropZoom/old;cropX*=ratio;cropY*=ratio;drawCrop();});
+  cropCanvas?.addEventListener('pointerdown',e=>{cropPointer={id:e.pointerId,x:e.clientX,y:e.clientY,ox:cropX,oy:cropY};cropCanvas.setPointerCapture(e.pointerId);});
+  cropCanvas?.addEventListener('pointermove',e=>{if(!cropPointer||cropPointer.id!==e.pointerId)return;const rect=cropCanvas.getBoundingClientRect(),scale=512/rect.width;cropX=cropPointer.ox+(e.clientX-cropPointer.x)*scale;cropY=cropPointer.oy+(e.clientY-cropPointer.y)*scale;drawCrop();});
+  const endCrop=()=>{cropPointer=null;};cropCanvas?.addEventListener('pointerup',endCrop);cropCanvas?.addEventListener('pointercancel',endCrop);
+  $('#photoCropApply')?.addEventListener('click',()=>{try{const data=cropCanvas.toDataURL('image/jpeg',.86);if(data.length>700000)throw new Error('This crop is too large. Zoom in slightly and try again.');selectedPhoto=data;setPhoto(data);$('#profileStatus').textContent='Photo cropped and positioned. Save your profile to keep it.';closeCrop();}catch(error){$('#profileStatus').textContent=error.message;}});
   $('#profilePhotoInput')?.addEventListener('change', async event => {
     const file=event.target.files?.[0];if(!file)return;
-    $('#profileStatus').textContent='Preparing your photo…';
-    try {selectedPhoto=await compressPhoto(file);setPhoto(selectedPhoto);$('#profileStatus').textContent='Photo ready. Save your profile to keep it.'}
-    catch(error){$('#profileStatus').textContent=error.message}
-    event.target.value='';
+    $('#profileStatus').textContent='Opening photo editor…';
+    try {
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG or WebP image.');
+      if(file.size>8*1024*1024)throw new Error('Choose an image smaller than 8 MB.');
+      const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read this image.'));reader.readAsDataURL(file);});
+      const image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('This image could not be opened.'));img.src=source;});
+      openCrop(image);
+    } catch(error){$('#profileStatus').textContent=error.message;event.target.value='';}
   });
   $('#removeProfilePhoto')?.addEventListener('click',()=>{selectedPhoto='';setPhoto('');$('#profileStatus').textContent='Photo removed. Save your profile to confirm.'});
   $('#profileName')?.addEventListener('input',()=>setPhoto(selectedPhoto));
