@@ -76,9 +76,15 @@ router.post('/', async (req, res, next) => {
     const allowedMoodTriggers = ['Academic Pressure', 'Workload', 'Family Issues', 'Relationship Problems', 'Financial Problems', 'Lack of Sleep'];
     const moodTriggers = req.body.moodTriggers == null ? [] : req.body.moodTriggers;
     if (!Array.isArray(moodTriggers) || moodTriggers.some(x => !allowedMoodTriggers.includes(x))) return res.status(400).json({ message: 'Choose valid mood triggers.' });
+    const allowedMoodLabels = ['happy', 'relaxed', 'calm', 'neutral', 'sad', 'lonely', 'angry', 'anxious', 'stressed', 'tired', 'excited', 'confused'];
+    const moodLabel = req.body.moodLabel == null ? null : String(req.body.moodLabel);
+    if (moodLabel !== null && !allowedMoodLabels.includes(moodLabel)) return res.status(400).json({ message: 'Choose a valid mood label.' });
+    const moodSessionId = req.body.moodSessionId == null ? null : String(req.body.moodSessionId);
+    if (moodSessionId !== null && moodSessionId.length > 80) return res.status(400).json({ message: 'Invalid mood session identifier.' });
+    if (req.body.completedActivities != null && !Array.isArray(req.body.completedActivities)) return res.status(400).json({ message: 'Completed activities must be a list.' });
     const moodPhase = req.body.moodPhase == null ? null : String(req.body.moodPhase);
     if (moodPhase !== null && !['before', 'after'].includes(moodPhase)) return res.status(400).json({ message: 'Invalid mood check-in phase.' });
-    const assessmentData = { mood, ...ratings, moodIntensity, stressIntensity, dailyPeriod, currentActivity, thoughtText, nlpIndicators, moodEnergy, moodTriggers, moodLabel: req.body.moodLabel || null, moodSessionId: req.body.moodSessionId || null, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
+    const assessmentData = { mood, ...ratings, moodIntensity, stressIntensity, dailyPeriod, currentActivity, thoughtText, nlpIndicators, moodEnergy, moodTriggers, moodLabel, moodSessionId, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
     const assessment = await StressAssessment.create({
       user: req.user._id,
       ...assessmentData,
