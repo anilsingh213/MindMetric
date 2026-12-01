@@ -569,6 +569,37 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
 @media(max-width:700px){.detect-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.detect-panels{grid-template-columns:1fr}.detect-dashboard{padding:16px}.detect-dashboard-head h3{font-size:16px}}
 @media(max-width:390px){.detect-dashboard-head{display:block}.detect-refresh{margin-top:12px}.assessment-trigger-grid{grid-template-columns:1fr}}
 </style>
+<style id="toolkit-professional-layout">
+#page-toolkit .page-heading{margin-bottom:22px}#page-toolkit .page-heading .eyebrow{letter-spacing:1.5px}#page-toolkit .page-heading h1{max-width:650px}
+.toolkit-section-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 22px}
+.toolkit-filter{display:flex;align-items:center;gap:11px;text-align:left;min-width:0;min-height:72px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 4px 16px rgba(25,47,75,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.toolkit-filter:hover{transform:translateY(-2px);border-color:#9bb8e8;box-shadow:0 9px 22px rgba(25,47,75,.08)}
+.toolkit-filter.active{border-color:#8eafe9;background:linear-gradient(135deg,var(--surface),#edf4ff);box-shadow:inset 0 0 0 1px rgba(40,104,216,.12),0 8px 22px rgba(40,104,216,.08);color:#245bc2}
+.toolkit-nav-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:12px;background:var(--bg);font-size:20px;color:#2868d8}
+.toolkit-filter>span:nth-child(2){display:grid;gap:4px;min-width:0}.toolkit-filter b{font-size:10px;font-weight:800;line-height:1.3}.toolkit-filter small{font-size:8px;color:var(--muted);font-weight:500;line-height:1.3}.toolkit-filter i{font-style:normal;margin-left:auto;color:var(--muted);font-size:13px}
+.toolkit-view-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 13px;margin:0 0 12px;padding:0 2px}.toolkit-view-label span{font-size:8px;letter-spacing:1.5px;font-weight:900;color:var(--green)}.toolkit-view-label strong{font:800 14px Manrope;color:var(--ink)}.toolkit-view-label p{width:100%;margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.toolkit-group{margin:0 0 22px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 7px 24px rgba(25,47,75,.035);animation:toolkitFade .24s ease both}
+.toolkit-group[hidden]{display:none!important}
+.toolkit-group-heading{margin:0 0 16px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.toolkit-group-index{font-size:8px;letter-spacing:1.6px;font-weight:900;color:var(--green)}
+.toolkit-group-heading h3{font:800 17px Manrope;color:var(--ink);margin:6px 0 4px}
+.toolkit-group-heading p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+.toolkit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:154px;padding:16px;border:1px solid var(--line);background:var(--bg);border-radius:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.feature-tool:hover{transform:translateY(-3px);border-color:#9bb8e8;box-shadow:0 10px 24px rgba(25,47,75,.075)}
+.feature-tool .feature-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--surface);font-size:18px;margin-bottom:12px}
+.feature-tool strong{font:800 11px Manrope;color:var(--ink);margin-bottom:6px}
+.feature-tool span{font-size:9px;color:var(--muted);line-height:1.55;min-height:29px}
+.feature-tool em{margin-top:auto;padding-top:12px;font-size:9px;font-style:normal;font-weight:800;color:#2868d8}
+body.dark-theme .toolkit-filter.active{background:linear-gradient(135deg,#1b2d49,#203b65);color:#bcd3ff;border-color:#4269a8}
+body.dark-theme .toolkit-nav-icon{background:#202f49;color:#9dbdff}
+body.dark-theme .feature-tool{background:#142138}
+body.dark-theme .feature-tool .feature-icon{background:#20304a}
+@keyframes toolkitFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.toolkit-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.toolkit-section-nav{grid-template-columns:1fr 1fr;gap:8px}.toolkit-filter{min-height:68px;padding:9px}.toolkit-nav-icon{width:32px;height:32px;flex-basis:32px}.toolkit-filter b{font-size:9px}.toolkit-filter small{font-size:7px}.toolkit-group{padding:14px;border-radius:16px}.toolkit-grid{grid-template-columns:1fr}.feature-tool{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.toolkit-group,.toolkit-filter,.feature-tool{animation:none;transition:none}}
+</style>
 </head>
 <body>
 
@@ -695,15 +726,23 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
       <section class="page" id="page-journal"><div class="page-heading"><div class="eyebrow">A LITTLE SPACE TO REFLECT</div><h1>What's on your mind?</h1><p>Write freely. This is your space, and you can keep it simple.</p></div><div class="panel"><label for="journalText" style="display:block;font:700 13px Manrope;margin-bottom:10px">A gentle prompt</label><p style="font-size:12px;color:var(--muted);margin:0 0 14px">What's one thing that's taking up space in your mind today?</p><textarea id="journalText" rows="7" placeholder="Start wherever you are..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px 'DM Sans';color:var(--ink);background:#fbfcf9;line-height:1.6"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:10px;color:var(--muted)">Saved privately to your account, or on this device in guest mode.</span><button class="primary-btn" id="saveJournal">Save reflection</button></div></div><div class="section-head"><h3>Your recent reflections</h3><span class="date">THIS SESSION</span></div><div id="journalHistory" class="journal-history"><div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Saved reflections will appear here until you close this browser session.</p></div></div></section>
       <section class="page" id="page-toolkit">
 <div class="page-heading"><div class="eyebrow">YOUR PERSONAL WELLNESS STUDIO</div><h1>Tools for every kind of day.</h1><p>Check in, understand patterns and choose a small action that feels manageable.</p></div>
-<div class="toolkit-toolbar"><button class="toolkit-filter active" data-filter="all">All tools</button><button class="toolkit-filter" data-filter="detect">Detect</button><button class="toolkit-filter" data-filter="analyze">Analyze</button><button class="toolkit-filter" data-filter="relax">Relax</button><button class="toolkit-filter" data-filter="assistant">Assistant</button><button class="toolkit-filter" data-filter="track">Track</button></div>
-<div class="toolkit-group" data-group="detect"><h3>① Detect & check in</h3><div class="toolkit-grid">
+<div class="toolkit-section-nav" role="group" aria-label="Choose a wellness toolkit section">
+<button class="toolkit-filter active" data-filter="all" aria-pressed="true"><span class="toolkit-nav-icon">✦</span><span><b>All sections</b><small>Explore everything</small></span><i>↗</i></button>
+<button class="toolkit-filter" data-filter="detect" aria-pressed="false"><span class="toolkit-nav-icon">⌁</span><span><b>Detect & Check-in</b><small>Understand how you feel</small></span><i>↗</i></button>
+<button class="toolkit-filter" data-filter="analyze" aria-pressed="false"><span class="toolkit-nav-icon">◫</span><span><b>Analyze & Insights</b><small>Discover patterns</small></span><i>↗</i></button>
+<button class="toolkit-filter" data-filter="relax" aria-pressed="false"><span class="toolkit-nav-icon">☼</span><span><b>Relax & Reset</b><small>Find a calmer moment</small></span><i>↗</i></button>
+<button class="toolkit-filter" data-filter="assistant" aria-pressed="false"><span class="toolkit-nav-icon">✧</span><span><b>Assistant & Journal</b><small>Reflect and get support</small></span><i>↗</i></button>
+<button class="toolkit-filter" data-filter="track" aria-pressed="false"><span class="toolkit-nav-icon">⌁</span><span><b>Track & Progress</b><small>See your journey</small></span><i>↗</i></button>
+</div>
+<div class="toolkit-view-label" id="toolkitViewLabel"><span>YOUR TOOL COLLECTION</span><strong>Explore all wellness sections</strong><p>Each area has its own dedicated space. Select a section above to focus on it.</p></div>
+<div class="toolkit-group" data-group="detect"><div class="toolkit-group-heading"><span class="toolkit-group-index">01 / DETECT</span><h3>Detect & check in</h3><p>Capture your current mood, stress level, sleep and daily habits.</p></div><div class="toolkit-grid">
 <button class="feature-tool" data-tool="assessment"><div class="feature-icon">🧠</div><strong>Stress Assessment</strong><span>Question-based daily reflection.</span><em>Start assessment →</em></button>
 <button class="feature-tool" data-tool="mood"><div class="feature-icon">😊</div><strong>Mood Detector</strong><span>Identify and record how you feel.</span><em>Check mood →</em></button>
 <button class="feature-tool" data-tool="sleep"><div class="feature-icon">😴</div><strong>Sleep Analyzer</strong><span>Review sleep duration and quality.</span><em>Analyze sleep →</em></button>
 <button class="feature-tool" data-tool="lifestyle"><div class="feature-icon">❤️</div><strong>Lifestyle Analyzer</strong><span>Food, activity, sleep and routine.</span><em>Review habits →</em></button>
 <button class="feature-tool" data-tool="quick"><div class="feature-icon">⚡</div><strong>Quick Stress Check</strong><span>A short 1-minute check-in.</span><em>Start 1-minute check →</em></button>
 </div></div>
-<div class="toolkit-group" data-group="analyze"><h3>② Analyze & understand</h3><div class="toolkit-grid">
+<div class="toolkit-group" data-group="analyze"><div class="toolkit-group-heading"><span class="toolkit-group-index">02 / UNDERSTAND</span><h3>Analyze & insights</h3><p>Turn your check-ins into useful patterns and practical insights.</p></div><div class="toolkit-grid">
 <button class="feature-tool" data-tool="score"><div class="feature-icon">📊</div><strong>Stress Score</strong><span>Your 0–100 reflection indicator.</span><em>View score →</em></button>
 <button class="feature-tool" data-tool="reasons"><div class="feature-icon">🔍</div><strong>Stress Reason Detector</strong><span>Explore recurring self-reported triggers.</span><em>Explore reasons →</em></button>
 <button class="feature-tool" data-tool="emotion"><div class="feature-icon">💬</div><strong>Emotion Analysis</strong><span>Keyword-based journal reflection.</span><em>Analyze journal →</em></button>
@@ -712,12 +751,12 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
 <button class="feature-tool" data-tool="insights"><div class="feature-icon">✨</div><strong>Wellness Insights</strong><span>Summaries from recorded data.</span><em>View insights →</em></button>
 </div></div>
 <div class="toolkit-group" data-group="relax" aria-label="Relax and reset wellness studio"><div class="relax-loading">Preparing your personal relaxation studio…</div></div>
-<div class="toolkit-group" data-group="assistant"><h3>④ Assistant & reflection</h3><div class="toolkit-grid">
+<div class="toolkit-group" data-group="assistant"><div class="toolkit-group-heading"><span class="toolkit-group-index">04 / REFLECT</span><h3>Assistant & journal</h3><p>Make space for reflection and find a helpful next step.</p></div><div class="toolkit-grid">
 <button class="feature-tool" data-tool="assistant"><div class="feature-icon">🤖</div><strong>MindMetric Assistant</strong><span>Rule-based wellness guide using your entries.</span><em>Ask a question →</em></button>
 <button class="feature-tool" data-tool="journal"><div class="feature-icon">✍️</div><strong>Personal Journal</strong><span>Write, save and review reflections.</span><em>Open journal →</em></button>
 <button class="feature-tool" data-tool="recommend"><div class="feature-icon">🎯</div><strong>Personal Recommendations</strong><span>Suggestions matched to your check-ins.</span><em>Get a plan →</em></button>
 </div></div>
-<div class="toolkit-group" data-group="track"><h3>⑤ Track & progress</h3><div class="toolkit-grid">
+<div class="toolkit-group" data-group="track"><div class="toolkit-group-heading"><span class="toolkit-group-index">05 / PROGRESS</span><h3>Track & progress</h3><p>Review your history, build habits and celebrate consistency.</p></div><div class="toolkit-grid">
 <button class="feature-tool" data-tool="history"><div class="feature-icon">📈</div><strong>Stress History</strong><span>Daily, weekly and monthly reports.</span><em>Open history →</em></button>
 <button class="feature-tool" data-tool="calendar"><div class="feature-icon">🗓️</div><strong>Stress Calendar</strong><span>See the days you checked in.</span><em>Open calendar →</em></button>
 <button class="feature-tool" data-tool="goals"><div class="feature-icon">🏁</div><strong>Goal Tracking</strong><span>Sleep, movement and mindful goals.</span><em>Track goals →</em></button>
