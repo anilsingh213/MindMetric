@@ -11,6 +11,7 @@ const checkInRoutes = require('./routes/checkins');
 const journalRoutes = require('./routes/journal');
 const insightRoutes = require('./routes/insights');
 const profileRoutes = require('./routes/profile');
+const relaxationRoutes = require('./routes/relaxation');
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -46,6 +47,7 @@ app.use('/api/checkins', checkInRoutes);
 app.use('/api/journal', journalRoutes);
 app.use('/api/insights', insightRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/relaxation', relaxationRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));
 
