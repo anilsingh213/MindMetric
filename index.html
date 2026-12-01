@@ -742,7 +742,7 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
     requestAnimationFrame(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);});
     target.scrollTop=0;
 };
-  $$$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+  $('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
   $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
   const panel=$('#checkinPanel');let selectedMood=null,checkins=0;
   function openCheckin(){go('home');panel.classList.add('open');window.scrollTo(0,0);}
