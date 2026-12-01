@@ -1318,7 +1318,7 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
   }
   let cropImage=null,cropZoom=1,cropX=0,cropY=0,cropBase=1,cropPointer=null;
   const cropCanvas=$('#photoCropCanvas'),cropCtx=cropCanvas?.getContext('2d');
-  function clampCrop(){if(!cropImage)return;const size=512,w=cropImage.naturalWidth*cropBase*cropZoom,h=cropImage.naturalHeight*cropBase*cropZoom;cropX=Math.max(size-w,Math.min(0,cropX));cropY=Math.max(size-h,Math.min(0,cropY));}
+  function clampCrop(){if(!cropImage)return;const size=512,w=cropImage.naturalWidth*cropBase*cropZoom,h=cropImage.naturalHeight*cropBase*cropZoom;cropX=Math.max(-(w-size)/2,Math.min((w-size)/2,cropX));cropY=Math.max(-(h-size)/2,Math.min((h-size)/2,cropY));}
   function drawCrop(){if(!cropCtx||!cropImage)return;const size=512,w=cropImage.naturalWidth*cropBase*cropZoom,h=cropImage.naturalHeight*cropBase*cropZoom;clampCrop();cropCtx.clearRect(0,0,size,size);cropCtx.fillStyle='#18211d';cropCtx.fillRect(0,0,size,size);cropCtx.drawImage(cropImage,(size-w)/2+cropX,(size-h)/2+cropY,w,h);const zoom=$('#photoCropZoom');if(zoom)zoom.value=String(cropZoom);const label=$('#photoCropZoomValue');if(label)label.textContent=Math.round(cropZoom*100)+'%';}
   function closeCrop(){const modal=$('#photoCropModal');modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');cropImage=null;cropPointer=null;$('#profilePhotoInput').value='';}
   function openCrop(image){cropImage=image;cropZoom=1;cropX=0;cropY=0;cropBase=512/Math.min(image.naturalWidth,image.naturalHeight);const modal=$('#photoCropModal');modal?.classList.add('open');modal?.setAttribute('aria-hidden','false');drawCrop();$('#photoCropApply').disabled=false;}
