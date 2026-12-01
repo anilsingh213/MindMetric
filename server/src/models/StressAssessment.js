@@ -8,9 +8,16 @@ const stressAssessmentSchema = new mongoose.Schema({
   },
   mood: {
     type: String,
-    enum: ['great', 'good', 'okay', 'low', 'rough'],
+    enum: ['great', 'good', 'okay', 'low', 'rough', 'happy', 'relaxed', 'calm', 'neutral', 'sad', 'lonely', 'angry', 'anxious', 'stressed', 'tired', 'excited', 'confused'],
     required: true
   },
+  moodLabel: { type: String, default: null },
+  moodIntensity: { type: Number, min: 1, max: 10, default: null },
+  moodEnergy: { type: String, enum: ['Low', 'Medium', 'High', null], default: null },
+  moodTriggers: { type: [String], default: [] },
+  moodSessionId: { type: String, default: null },
+  moodPhase: { type: String, enum: ['before', 'after', null], default: null },
+  completedActivities: { type: [String], default: [] },
   sleepQuality: { type: Number, min: 1, max: 5, required: true },
   workloadLevel: { type: Number, min: 1, max: 5, required: true },
   energyLevel: { type: Number, min: 1, max: 5, required: true },
