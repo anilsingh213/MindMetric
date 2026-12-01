@@ -79,7 +79,7 @@ async function handleAssessmentSave(button){
     const n=Number(result.reflectionScore??result.score??0);
     const level=n<35?'Lower reflection range':n<65?'Moderate reflection range':'Elevated reflection range';
     const reason=stressor[result.mainStressor]||'No main reason selected';
-    const factors=[['Mood',mood[result.mood]||result.mood],['Sleep quality',(result.sleepQuality??'—')+'/5'],['Daily pressure',(result.workloadLevel??'—')+'/5'],['Energy',(result.energyLevel??'—')+'/5'],['Body tension',(result.tensionLevel??'—')+'/5']];
+    const factors=[['Mood',mood[result.mood]||result.mood],['Sleep quality',(result.sleepQuality??'—')+'/5'],['Daily pressure',(result.workloadLevel??'—')+'/5'],['Energy',(result.energyLevel??'—')+'/5'],['Body tension',(result.tensionLevel??'—')+'/5'],['Stress intensity',result.stressIntensity==null?'Not recorded':result.stressIntensity+'/10'],['Reported triggers',(result.moodTriggers||[]).join(', ')||'Not specified']];
     const local=result.offline?'<p class="feature-result">Saved on this device. It will sync to your account when the server is available.</p>':'';
     open('Your stress reflection','A personal pattern indicator based on your answers — not a medical diagnosis.','<div class="feature-result"><strong style="font-size:34px">'+n+'/100</strong><br><b>'+level+'</b><p>Main pressure noted: '+esc(reason)+'</p><hr>'+factors.map(item=>'<p><b>'+esc(item[0])+':</b> '+esc(item[1])+'</p>').join('')+'<p>'+esc(recommendation(result))+'</p>'+local+'<small>Use this score to notice changes over time, not to label yourself. If stress is persistent or affecting daily life, consider speaking with a qualified professional.</small></div>');
   }catch(error){
