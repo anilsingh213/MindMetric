@@ -55,8 +55,16 @@ router.post('/', async (req, res, next) => {
     };
     const sleepHours = optionalNumber(req.body.sleepHours, 0, 24);
     const activityMinutes = optionalNumber(req.body.activityMinutes, 0, 1440);
+    const screenTimeMinutes = optionalNumber(req.body.screenTimeMinutes, 0, 1440);
+    const hydrationMl = optionalNumber(req.body.hydrationMl, 0, 10000);
     const foodQuality = optionalNumber(req.body.foodQuality, 1, 5);
-    if ([sleepHours, activityMinutes, foodQuality].some(Number.isNaN)) {
+    const workLifeBalance = optionalNumber(req.body.workLifeBalance, 1, 5);
+    const dailyRoutine = optionalNumber(req.body.dailyRoutine, 1, 5);
+    const bedtime = req.body.bedtime == null || req.body.bedtime === '' ? null : String(req.body.bedtime);
+    const wakeTime = req.body.wakeTime == null || req.body.wakeTime === '' ? null : String(req.body.wakeTime);
+    const validTime = value => value === null || /^([01]\\d|2[0-3]):[0-5]\\d$/.test(value);
+    if (!validTime(bedtime) || !validTime(wakeTime)) return res.status(400).json({ message: 'Bedtime and wake-up time must use HH:MM.' });
+    if ([sleepHours, activityMinutes, screenTimeMinutes, hydrationMl, foodQuality, workLifeBalance, dailyRoutine].some(Number.isNaN)) {
       return res.status(400).json({ message: 'Check sleep, activity and food values.' });
     }
     const moodIntensity = req.body.moodIntensity == null ? null : Number(req.body.moodIntensity);
@@ -90,7 +98,13 @@ router.post('/', async (req, res, next) => {
       ...assessmentData,
       mainStressor,
       sleepHours,
+      bedtime,
+      wakeTime,
       activityMinutes,
+      screenTimeMinutes,
+      hydrationMl,
+      workLifeBalance,
+      dailyRoutine,
       foodQuality,
       note,
       reflectionScore: calculateReflectionScore(assessmentData)
