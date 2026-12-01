@@ -507,7 +507,7 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
 \n<style id="mindmetric-remove-greeting-divider">\n  /* The entire duplicate greeting block shown in the mobile dashboard must stay hidden. */\n  .greeting,#overviewDateLabel{display:none!important}\n  .topbar{border-bottom:0!important;padding-bottom:0!important;margin-bottom:22px!important}\n</style>\n<!-- greeting section removed; mobile refresh version 3 -->\n</head>
 <body>
 
-<div class="auth-gate" id="authGate">
+<div class="auth-gate" id="authGate" hidden>
   <div class="auth-theme-actions"><button type="button" id="authThemeToggle" aria-label="Toggle night mode">☾</button></div>
   <section class="auth-card" aria-label="MindMetric account">
     <div class="auth-story">
@@ -727,9 +727,9 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   const go=(page)=>{
     const target=$('#page-'+page);
     if(!target)return;
-    $$('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
-    $$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
-    // Always reset the document scroll position when changing sections.
+    $('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
+    $('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+    try{sessionStorage.setItem('mindmetric_active_page',page);}catch(_){}
     document.documentElement.style.scrollBehavior='auto';
     document.documentElement.scrollTop=0;
     document.body.scrollTop=0;
@@ -861,6 +861,19 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
     if (user) sessionStorage.setItem('mindmetric_user', JSON.stringify(user));
     else sessionStorage.removeItem('mindmetric_user');
     gate.hidden = true;
+    const rememberedPage = sessionStorage.getItem('mindmetric_active_page') || 'home';
+    const restoredPage = document.getElementById('page-' + rememberedPage) ? rememberedPage : 'home';
+    document.querySelectorAll('.page').forEach(page => {
+      const active = page.id === 'page-' + restoredPage;
+      page.classList.toggle('active', active);
+      page.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    document.querySelectorAll('[data-page]').forEach(button => {
+      const active = button.dataset.page === restoredPage;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+    sessionStorage.setItem('mindmetric_active_page', restoredPage);
     const avatar = document.getElementById('topAvatar');
     if (avatar) {
       avatar.textContent = user?.name ? user.name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase() : 'G';
@@ -964,12 +977,14 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   document.getElementById('profileLogout').addEventListener('click', leaveApp);
 
   async function boot() {
+    gate.hidden = true;
     const hash = location.hash.startsWith('#reset=') ? location.hash.slice(7) : '';
     if (hash) {
       const params = new URLSearchParams(hash);
       resetToken = params.get('reset') || '';
       resetEmail = params.get('email') || '';
       history.replaceState(null, '', location.pathname + location.search);
+      gate.hidden = false;
       showView('reset');
       if (!resetToken || !resetEmail) showMessage('This reset link looks incomplete. Request a new one.');
       return;
@@ -981,7 +996,17 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
         enterApp(data.user);
         return;
       }
-    } catch (_) { /* Guest access remains available while the API is offline. */ }
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem('mindmetric_mode');
+        sessionStorage.removeItem('mindmetric_user');
+      }
+    } catch (_) {
+      if (sessionStorage.getItem('mindmetric_mode') === 'account') {
+        let cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem('mindmetric_user') || 'null'); } catch (_) {}
+        if (cached) { enterApp(cached); return; }
+      }
+    }
     if (sessionStorage.getItem('mindmetric_mode') === 'guest') {
       enterApp(null, true);
       return;
