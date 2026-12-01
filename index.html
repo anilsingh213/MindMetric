@@ -1025,8 +1025,10 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
     if (user) sessionStorage.setItem('mindmetric_user', JSON.stringify(user));
     else sessionStorage.removeItem('mindmetric_user');
     gate.hidden = true;
-    const rememberedPage = sessionStorage.getItem('mindmetric_active_page') || 'home';
-    const restoredPage = document.getElementById('page-' + rememberedPage) ? rememberedPage : 'home';
+    // Every successful sign-in or guest entry starts at the main dashboard.
+    // Do not restore the last page from the previous session.
+    const restoredPage = 'home';
+    sessionStorage.setItem('mindmetric_active_page', 'home');
     document.querySelectorAll('.page').forEach(page => {
       const active = page.id === 'page-' + restoredPage;
       page.classList.toggle('active', active);
@@ -1067,9 +1069,13 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
     }
     sessionStorage.removeItem('mindmetric_mode');
     sessionStorage.removeItem('mindmetric_user');
+    // Clear the previous in-app destination so the next login starts cleanly.
+    sessionStorage.setItem('mindmetric_active_page', 'home');
     currentUser = null;
     gate.hidden = false;
     mode('login');
+    showView('default');
+    window.scrollTo({ top: 0, behavior: 'instant' });
     showView('default');
   }
 
