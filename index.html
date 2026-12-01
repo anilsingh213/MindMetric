@@ -800,12 +800,12 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
     if(save){save.disabled=false;save.style.opacity='1';save.style.cursor='pointer';}
   };
   function openCheckin(){go('home');panel.classList.add('open');window.scrollTo(0,0);}
-  $('#startCheckin').addEventListener('click',openCheckin);$('#toolCheckin').addEventListener('click',openCheckin);
-  $('#cancelCheckin').addEventListener('click',()=>{panel.classList.remove('open');selectedMood=null;delete panel.dataset.selectedMood;panel.querySelectorAll('.mood').forEach(m=>{m.classList.remove('selected');m.setAttribute('aria-pressed','false')})});
+  $('#startCheckin')?.addEventListener('click',openCheckin);$('#toolCheckin')?.addEventListener('click',openCheckin);
+  $('#cancelCheckin')?.addEventListener('click',()=>{if(!panel)return;panel.classList.remove('open');selectedMood=null;delete panel.dataset.selectedMood;panel.querySelectorAll('.mood').forEach(m=>{m.classList.remove('selected');m.setAttribute('aria-pressed','false')})});
   $('.mood[data-mood]').forEach(m=>m.addEventListener('click',()=>window.selectMindMetricMood(m)));
   // The reflection indicator combines user-reported context. It is intentionally not presented as a diagnosis.
   
-  $('#todayDate').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
+  const todayDate=$('#todayDate');if(todayDate)todayDate.textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
   const modal=$('#breathModal'),orb=$('#breathOrb');let breathInterval=null,breathLeft=120,phase=0;
   function openBreath(){modal.classList.add('open');$('#breathCue').textContent='Ready?';$('#breathTimer').textContent='2:00';$('#beginBreath').style.display='inline-block';}
   function closeBreath(){modal.classList.remove('open');clearInterval(breathInterval);breathInterval=null;orb.classList.remove('inhale')}
