@@ -1019,16 +1019,17 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
     if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.');
     return data;
   }
-  function enterApp(user, guest=false) {
+  function enterApp(user, guest=false, startAtHome=false) {
     currentUser = user || null;
     sessionStorage.setItem('mindmetric_mode', guest ? 'guest' : 'account');
     if (user) sessionStorage.setItem('mindmetric_user', JSON.stringify(user));
     else sessionStorage.removeItem('mindmetric_user');
     gate.hidden = true;
-    // Every successful sign-in or guest entry starts at the main dashboard.
-    // Do not restore the last page from the previous session.
-    const restoredPage = 'home';
-    sessionStorage.setItem('mindmetric_active_page', 'home');
+    // Fresh login/register starts at Home; a normal refresh restores the page
+    // the user was viewing in this tab.
+    const savedPage = sessionStorage.getItem('mindmetric_active_page') || 'home';
+    const restoredPage = startAtHome || !document.getElementById('page-' + savedPage) ? 'home' : savedPage;
+    sessionStorage.setItem('mindmetric_active_page', restoredPage);
     document.querySelectorAll('.page').forEach(page => {
       const active = page.id === 'page-' + restoredPage;
       page.classList.toggle('active', active);
@@ -1099,7 +1100,7 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
     button.disabled = true; showMessage('Signing you in…');
     try {
       const data = await request('/login', { email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value, remember: document.getElementById('rememberMe').checked });
-      enterApp(data.user);
+      enterApp(data.user, false, true);
     } catch (error) { showMessage(error.message); }
     finally { button.disabled = false; }
   });
@@ -1142,7 +1143,7 @@ body.dark-theme .toolkit-sidebar{background:var(--surface);border-color:var(--li
     } catch (error) { showMessage(error.message); }
     finally { button.disabled = false; }
   });
-  document.getElementById('continueGuest').addEventListener('click', () => enterApp(null, true));
+  document.getElementById('continueGuest').addEventListener('click', () => enterApp(null, true, true));
   document.getElementById('openProfile').addEventListener('click', () => go('profile'));
   document.getElementById('profileLogout').addEventListener('click', leaveApp);
 
