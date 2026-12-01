@@ -802,7 +802,7 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   function openCheckin(){go('home');panel.classList.add('open');window.scrollTo(0,0);}
   $('#startCheckin')?.addEventListener('click',openCheckin);$('#toolCheckin')?.addEventListener('click',openCheckin);
   $('#cancelCheckin')?.addEventListener('click',()=>{if(!panel)return;panel.classList.remove('open');selectedMood=null;delete panel.dataset.selectedMood;panel.querySelectorAll('.mood').forEach(m=>{m.classList.remove('selected');m.setAttribute('aria-pressed','false')})});
-  $('.mood[data-mood]').forEach(m=>m.addEventListener('click',()=>window.selectMindMetricMood(m)));
+  $$('.mood[data-mood]').forEach(m=>m.addEventListener('click',()=>window.selectMindMetricMood(m)));
   // The reflection indicator combines user-reported context. It is intentionally not presented as a diagnosis.
   
   const todayDate=$('#todayDate');if(todayDate)todayDate.textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
