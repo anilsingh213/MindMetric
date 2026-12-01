@@ -787,8 +787,8 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
   const go=(page)=>{
     const target=$('#page-'+page);
     if(!target)return;
-    $$$('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
-    $$$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+    $$('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
+    $$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
     try{sessionStorage.setItem('mindmetric_active_page',page);}catch(_){}
     document.documentElement.style.scrollBehavior='auto';
     document.documentElement.scrollTop=0;
@@ -797,8 +797,8 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
     requestAnimationFrame(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);});
     target.scrollTop=0;
 };
-  $$$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-  $$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+  $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+  $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
   const panel=$('#checkinPanel');let selectedMood=null,checkins=0;
   window.selectMindMetricMood=function(button){
     if(!button||!button.dataset.mood)return;
@@ -815,7 +815,7 @@ body.dark-theme .detect-dashboard,body.dark-theme .detect-panel{background:var(-
   function openCheckin(){go('home');panel.classList.add('open');window.scrollTo(0,0);}
   $('#startCheckin')?.addEventListener('click',openCheckin);$('#toolCheckin')?.addEventListener('click',openCheckin);
   $('#cancelCheckin')?.addEventListener('click',()=>{if(!panel)return;panel.classList.remove('open');selectedMood=null;delete panel.dataset.selectedMood;panel.querySelectorAll('.mood').forEach(m=>{m.classList.remove('selected');m.setAttribute('aria-pressed','false')})});
-  $$$('.mood[data-mood]').forEach(m=>m.addEventListener('click',()=>window.selectMindMetricMood(m)));
+  $$('.mood[data-mood]').forEach(m=>m.addEventListener('click',()=>window.selectMindMetricMood(m)));
   // The reflection indicator combines user-reported context. It is intentionally not presented as a diagnosis.
   
   const todayDate=$('#todayDate');if(todayDate)todayDate.textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
