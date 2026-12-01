@@ -509,41 +509,42 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   .greeting,#overviewDateLabel{display:none!important}
   .topbar{border-bottom:0!important;padding-bottom:0!important;margin-bottom:22px!important}
 
-/* Professional desktop app layout: fixed navigation, independently scrolling workspace */
-@media (min-width: 851px){
-  html,body{height:100%;min-height:100%;overflow:hidden!important}
+/* Desktop app layout: viewport-locked sidebar + independently scrolling content */
+@media (min-width:851px){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   body{overscroll-behavior:none}
-  .app{height:100dvh;min-height:0;overflow:hidden}
+  .app{position:relative;width:100%;height:100dvh;min-height:0;overflow:hidden}
   .shell{
-    height:100dvh;min-height:0;max-height:100dvh;
-    width:min(1440px,100%);margin:0 auto;
-    grid-template-columns:240px minmax(0,1fr);
-    gap:32px;padding:24px 30px;
-    overflow:hidden;align-items:stretch;
+    display:grid;width:min(1500px,100%);height:100dvh;min-height:0;max-height:100dvh;
+    margin:0 auto;padding:30px 38px;gap:34px;
+    grid-template-columns:248px minmax(0,1fr);align-items:stretch;
+    overflow:visible;
   }
   .sidebar{
-    position:sticky;top:0;align-self:stretch;
-    height:calc(100dvh - 48px);min-height:0;
-    overflow-y:auto;overflow-x:hidden;
-    scrollbar-width:thin;overscroll-behavior:contain;
+    position:fixed!important;
+    top:30px;left:max(20px,calc((100vw - 1500px)/2 + 38px));
+    width:248px;height:calc(100dvh - 60px);min-height:0;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    z-index:30;align-self:auto;
   }
   .main{
-    height:calc(100dvh - 48px);min-height:0;max-height:calc(100dvh - 48px);
-    align-self:stretch;overflow-y:auto;overflow-x:hidden;
+    grid-column:2;grid-row:1;
+    width:100%;max-width:none;height:calc(100dvh - 60px);
+    min-height:0;max-height:calc(100dvh - 60px);
+    overflow-y:auto!important;overflow-x:hidden!important;
     overscroll-behavior:contain;scrollbar-gutter:stable;
-    padding:2px 8px 36px 0;
+    align-self:stretch;padding:2px 8px 40px 0;
   }
   .main::-webkit-scrollbar,.sidebar::-webkit-scrollbar{width:7px}
-  .main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb{background:rgba(120,140,125,.25);border-radius:10px}
+  .main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb{background:rgba(120,140,125,.28);border-radius:10px}
 }
 @media (max-width:850px){
   html,body{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
-  .app,.shell,.main{height:auto;min-height:0;max-height:none;overflow:visible}
-  .shell{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-  .sidebar{display:none}
-  .main{max-width:760px;margin:0 auto}
+  .app,.shell,.main{height:auto;min-height:0;max-height:none;overflow:visible!important}
+  .shell{display:block;width:100%;padding:20px 22px calc(112px + env(safe-area-inset-bottom))}
+  .sidebar{display:none!important}
+  .main{display:block;width:100%;max-width:760px;margin:0 auto}
 }
-
 </style>
 <!-- greeting section removed; mobile refresh version 3 --></head>
 <body>
