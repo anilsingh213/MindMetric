@@ -733,7 +733,7 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
     const target=$('#page-'+page);
     if(!target)return;
     $$('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
-    $$$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+    $$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
     try{sessionStorage.setItem('mindmetric_active_page',page);}catch(_){}
     document.documentElement.style.scrollBehavior='auto';
     document.documentElement.scrollTop=0;
