@@ -73,7 +73,7 @@ router.post('/', async (req, res, next) => {
     if (!Array.isArray(nlpIndicators) || nlpIndicators.length > 8 || nlpIndicators.some(x => !allowedIndicators.includes(x))) return res.status(400).json({ message: 'Invalid text-analysis indicators.' });
     const moodEnergy = req.body.moodEnergy == null ? null : String(req.body.moodEnergy);
     if (moodEnergy !== null && !['Low', 'Medium', 'High'].includes(moodEnergy)) return res.status(400).json({ message: 'Choose a valid mood energy level.' });
-    const allowedMoodTriggers = ['Academic Pressure', 'Workload', 'Family Issues', 'Relationship Problems', 'Financial Problems', 'Lack of Sleep'];
+    const allowedMoodTriggers = ['Academic Pressure', 'Workload', 'Family Issues', 'Relationship Problems', 'Financial Problems', 'Lack of Sleep', 'Personal Problems'];
     const moodTriggers = req.body.moodTriggers == null ? [] : req.body.moodTriggers;
     if (!Array.isArray(moodTriggers) || moodTriggers.some(x => !allowedMoodTriggers.includes(x))) return res.status(400).json({ message: 'Choose valid mood triggers.' });
     const allowedMoodLabels = ['happy', 'relaxed', 'calm', 'neutral', 'sad', 'lonely', 'angry', 'anxious', 'stressed', 'tired', 'excited', 'confused'];
