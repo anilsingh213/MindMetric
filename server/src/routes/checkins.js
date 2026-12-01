@@ -61,6 +61,16 @@ router.post('/', async (req, res, next) => {
     }
     const moodIntensity = req.body.moodIntensity == null ? null : Number(req.body.moodIntensity);
     if (moodIntensity !== null && (!Number.isInteger(moodIntensity) || moodIntensity < 1 || moodIntensity > 10)) return res.status(400).json({ message: 'Mood intensity must be a whole number from 1 to 10.' });
+    const stressIntensity = req.body.stressIntensity == null ? null : Number(req.body.stressIntensity);
+    if (stressIntensity !== null && (!Number.isInteger(stressIntensity) || stressIntensity < 1 || stressIntensity > 10)) return res.status(400).json({ message: 'Stress intensity must be a whole number from 1 to 10.' });
+    const dailyPeriod = req.body.dailyPeriod == null ? null : String(req.body.dailyPeriod);
+    if (dailyPeriod !== null && !['Morning', 'Afternoon', 'Evening'].includes(dailyPeriod)) return res.status(400).json({ message: 'Choose a valid check-in period.' });
+    const currentActivity = typeof req.body.currentActivity === 'string' ? req.body.currentActivity.trim() : '';
+    const thoughtText = typeof req.body.thoughtText === 'string' ? req.body.thoughtText.trim() : '';
+    if (currentActivity.length > 100 || thoughtText.length > 1000) return res.status(400).json({ message: 'Activity or thoughts exceed the allowed length.' });
+    const allowedIndicators = ['anxious', 'sad', 'angry', 'stressed', 'lonely', 'tired', 'happy', 'excited'];
+    const nlpIndicators = req.body.nlpIndicators == null ? [] : req.body.nlpIndicators;
+    if (!Array.isArray(nlpIndicators) || nlpIndicators.length > 8 || nlpIndicators.some(x => !allowedIndicators.includes(x))) return res.status(400).json({ message: 'Invalid text-analysis indicators.' });
     const moodEnergy = req.body.moodEnergy == null ? null : String(req.body.moodEnergy);
     if (moodEnergy !== null && !['Low', 'Medium', 'High'].includes(moodEnergy)) return res.status(400).json({ message: 'Choose a valid mood energy level.' });
     const allowedMoodTriggers = ['Academic Pressure', 'Workload', 'Family Issues', 'Relationship Problems', 'Financial Problems', 'Lack of Sleep'];
@@ -68,7 +78,7 @@ router.post('/', async (req, res, next) => {
     if (!Array.isArray(moodTriggers) || moodTriggers.some(x => !allowedMoodTriggers.includes(x))) return res.status(400).json({ message: 'Choose valid mood triggers.' });
     const moodPhase = req.body.moodPhase == null ? null : String(req.body.moodPhase);
     if (moodPhase !== null && !['before', 'after'].includes(moodPhase)) return res.status(400).json({ message: 'Invalid mood check-in phase.' });
-    const assessmentData = { mood, ...ratings, moodIntensity, moodEnergy, moodTriggers, moodLabel: req.body.moodLabel || null, moodSessionId: req.body.moodSessionId || null, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
+    const assessmentData = { mood, ...ratings, moodIntensity, stressIntensity, dailyPeriod, currentActivity, thoughtText, nlpIndicators, moodEnergy, moodTriggers, moodLabel: req.body.moodLabel || null, moodSessionId: req.body.moodSessionId || null, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
     const assessment = await StressAssessment.create({
       user: req.user._id,
       ...assessmentData,
