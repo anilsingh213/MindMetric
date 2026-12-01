@@ -508,6 +508,42 @@ body.dark-theme .side-note{background:#1c304b;color:#d9e7fa}
   /* The entire duplicate greeting block shown in the mobile dashboard must stay hidden. */
   .greeting,#overviewDateLabel{display:none!important}
   .topbar{border-bottom:0!important;padding-bottom:0!important;margin-bottom:22px!important}
+
+/* Professional desktop app layout: fixed navigation, independently scrolling workspace */
+@media (min-width: 851px){
+  html,body{height:100%;min-height:100%;overflow:hidden!important}
+  body{overscroll-behavior:none}
+  .app{height:100dvh;min-height:0;overflow:hidden}
+  .shell{
+    height:100dvh;min-height:0;max-height:100dvh;
+    width:min(1440px,100%);margin:0 auto;
+    grid-template-columns:240px minmax(0,1fr);
+    gap:32px;padding:24px 30px;
+    overflow:hidden;align-items:stretch;
+  }
+  .sidebar{
+    position:sticky;top:0;align-self:stretch;
+    height:calc(100dvh - 48px);min-height:0;
+    overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:thin;overscroll-behavior:contain;
+  }
+  .main{
+    height:calc(100dvh - 48px);min-height:0;max-height:calc(100dvh - 48px);
+    align-self:stretch;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;scrollbar-gutter:stable;
+    padding:2px 8px 36px 0;
+  }
+  .main::-webkit-scrollbar,.sidebar::-webkit-scrollbar{width:7px}
+  .main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb{background:rgba(120,140,125,.25);border-radius:10px}
+}
+@media (max-width:850px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+  .app,.shell,.main{height:auto;min-height:0;max-height:none;overflow:visible}
+  .shell{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .sidebar{display:none}
+  .main{max-width:760px;margin:0 auto}
+}
+
 </style>
 <!-- greeting section removed; mobile refresh version 3 --></head>
 <body>
