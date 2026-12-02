@@ -389,7 +389,36 @@ $('#toolkitBackHome')?.addEventListener('click',()=>setToolkitSection('all'));
 $$('[data-page="toolkit"]').forEach(b=>b.addEventListener('click',()=>setToolkitSection('all')));
 setToolkitSection(sessionStorage.getItem('mindmetric_toolkit_section')||'all',false);
 relaxToolkit();
-function renderJournal(){const host=$('#journalHistory');if(!host)return;if(!journals.length){host.innerHTML='<div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Your saved reflections will appear here.</p></div>';return;}host.innerHTML='';journals.slice(0,30).forEach(x=>{const c=document.createElement('article');c.className='panel';c.style.marginBottom='10px';const d=document.createElement('div');d.className='date';d.textContent=dt(x).toLocaleString();const p=document.createElement('p');p.style.cssText='font-size:12px;line-height:1.7;white-space:pre-wrap';p.textContent=x.body;const small=document.createElement('small');small.textContent='Possible journal themes: '+emotion(x.body);c.append(d,p,small);host.append(c);});}
+function journalSentiment(text){
+ const words=(String(text||'').toLowerCase().match(/[a-z']+/g)||[]);
+ const negative=['sad','anxious','anxiety','worried','worry','angry','stress','stressed','overwhelmed','hopeless','lonely','tired','exhausted','afraid','panic','frustrated','upset','fear'];
+ const positive=['happy','grateful','excited','proud','hopeful','peaceful','calm','good','joy','confident','relieved','content'];
+ const count=list=>words.reduce((n,w)=>n+(list.includes(w)?1:0),0);
+ const neg=count(negative),pos=count(positive),first=words.filter(w=>['i','me','my','mine','myself'].includes(w)).length;
+ return {negative:neg,positive:pos,first,rate:words.length?Math.round(neg/words.length*100):0,label:neg>pos?'More negative terms':pos>neg?'More positive terms':'Mixed / neutral wording'};
+}
+function renderJournal(){
+ const host=$('#journalHistory');if(!host)return;
+ if(!journals.length){host.innerHTML='<div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Your saved reflections will appear here.</p></div>';return;}
+ const ordered=[...journals].sort((a,b)=>dt(b)-dt(a));
+ const signals=ordered.map(x=>journalSentiment(x.body));
+ const recent=signals.slice(0,5),older=signals.slice(5,10);
+ const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x.rate,0)/a.length):null;
+ const recentRate=avg(recent),olderRate=avg(older);
+ const delta=recentRate==null||olderRate==null?null:recentRate-olderRate;
+ host.innerHTML='';
+ const summary=document.createElement('section');summary.className='panel';summary.style.marginBottom='12px';
+ const trend=delta==null?'Save at least 6 entries to compare recent and earlier writing.':delta>0?'Negative-word rate is higher in your 5 most recent entries.':delta<0?'Negative-word rate is lower in your 5 most recent entries.':'Negative-word rate is similar across both groups.';
+ summary.innerHTML='<h3 style="margin:0 0 8px">Journal pattern reflection</h3><p style="font-size:12px;color:var(--muted);line-height:1.6">Recent negative-word rate: <b>'+(recentRate==null?'—':recentRate+'%')+'</b> · First-person words in recent entries: <b>'+recent.reduce((n,x)=>n+x.first,0)+'</b></p><p style="font-size:12px;color:var(--muted);line-height:1.6">'+esc(trend)+'</p><small>Simple word-count signals only. They cannot reliably interpret context, sarcasm, culture or emotional meaning.</small>';
+ host.append(summary);
+ ordered.slice(0,30).forEach(x=>{
+  const s=journalSentiment(x.body),c=document.createElement('article');c.className='panel';c.style.marginBottom='10px';
+  const d=document.createElement('div');d.className='date';d.textContent=dt(x).toLocaleString();
+  const p=document.createElement('p');p.style.cssText='font-size:12px;line-height:1.7;white-space:pre-wrap';p.textContent=x.body;
+  const small=document.createElement('small');small.textContent='Themes: '+emotion(x.body)+' · '+s.label+' · negative terms '+s.negative+' · first-person words '+s.first;
+  c.append(d,p,small);host.append(c);
+ });
+}
 document.addEventListener('click',async e=>{if(!e.target.closest('#saveJournal'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const field=$('#journalText'),body=field.value.trim();if(!body)return toast('Add a thought before saving.');try{let x={body,date:new Date().toISOString()};if(account()){const d=await request('/api/journal',{method:'POST',body:JSON.stringify({body,prompt:'Daily reflection'})});x=d.entry;}else{const s=read();s.journals.unshift(x);s.journals=s.journals.slice(0,100);write(s);}journals.unshift(x);trackActivity('Journal reflection saved');field.value='';renderJournal();toast('Reflection saved.');}catch(err){toast(err.message);}},true);
 let lastReminder='';setInterval(()=>{if(localStorage.getItem('mindmetric_reminder_enabled')!=='true'||!('Notification'in window)||Notification.permission!=='granted')return;const t=localStorage.getItem('mindmetric_reminder_time')||'20:00',n=new Date(),k=n.toDateString()+t;if(n.getHours()===+t.slice(0,2)&&n.getMinutes()===+t.slice(3,5)&&lastReminder!==k){lastReminder=k;new Notification('A gentle MindMetric reminder',{body:'Take a moment to check in with yourself.'});}},30000);
 const pc=$('#page-profile .profile-layout>div:last-child');if(pc&&!$('#privacyTool')){const sec=document.createElement('section');sec.className='profile-card';sec.id='privacyTool';sec.innerHTML='<h3>Privacy controls</h3><p>Delete your check-ins and journal reflections, or permanently delete your account.</p><button class="logout-button" type="button" id="deleteWellnessData">Delete my wellness history</button><button class="logout-button" style="margin-top:8px" type="button" id="deleteMindMetricAccount">Permanently delete my account</button>';pc.append(sec);$('#deleteWellnessData').onclick=()=>privacy();
