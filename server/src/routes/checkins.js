@@ -92,7 +92,24 @@ router.post('/', async (req, res, next) => {
     if (req.body.completedActivities != null && !Array.isArray(req.body.completedActivities)) return res.status(400).json({ message: 'Completed activities must be a list.' });
     const moodPhase = req.body.moodPhase == null ? null : String(req.body.moodPhase);
     if (moodPhase !== null && !['before', 'after'].includes(moodPhase)) return res.status(400).json({ message: 'Invalid mood check-in phase.' });
-    const assessmentData = { mood, ...ratings, moodIntensity, stressIntensity, dailyPeriod, currentActivity, thoughtText, nlpIndicators, moodEnergy, moodTriggers, moodLabel, moodSessionId, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
+    const pss4Answers = req.body.pss4Answers == null ? [] : req.body.pss4Answers;
+    if (!Array.isArray(pss4Answers) || (pss4Answers.length && (pss4Answers.length !== 4 || pss4Answers.some(x => !Number.isInteger(x) || x < 0 || x > 4)))) {
+      return res.status(400).json({ message: 'PSS-4 answers must contain four whole-number responses from 0 to 4.' });
+    }
+    // PSS-4 items 2 and 3 are positively worded and reverse-scored.
+    const pss4Score = pss4Answers.length === 4
+      ? pss4Answers[0] + (4 - pss4Answers[1]) + (4 - pss4Answers[2]) + pss4Answers[3]
+      : null;
+    const stressSignal = stressIntensity == null ? null : stressIntensity * 10;
+    const weightedParts = [
+      [stressSignal, 0.40],
+      [((ratings.workloadLevel - 1) / 4) * 100, 0.20],
+      [((ratings.tensionLevel - 1) / 4) * 100, 0.15],
+      [((5 - ratings.sleepQuality) / 4) * 100, 0.15],
+      [((5 - ratings.energyLevel) / 4) * 100, 0.10]
+    ].filter(([value]) => value !== null);
+    const weightedStressIndex = Math.round(weightedParts.reduce((sum, [value, weight]) => sum + value * weight, 0) / weightedParts.reduce((sum, [, weight]) => sum + weight, 0));
+    const assessmentData = { mood, ...ratings, moodIntensity, stressIntensity, pss4Answers, pss4Score, weightedStressIndex, dailyPeriod, currentActivity, thoughtText, nlpIndicators, moodEnergy, moodTriggers, moodLabel, moodSessionId, moodPhase, completedActivities: Array.isArray(req.body.completedActivities) ? req.body.completedActivities.slice(0, 10).map(x => String(x).slice(0, 160)) : [] };
     const assessment = await StressAssessment.create({
       user: req.user._id,
       ...assessmentData,
