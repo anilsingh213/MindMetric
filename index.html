@@ -700,6 +700,9 @@ body.dark-theme .toolkit-hub-intro{background:linear-gradient(125deg,var(--surfa
 body.dark-theme .toolkit-hub-card{box-shadow:none}
 @media(max-width:650px){.toolkit-hub-grid{grid-template-columns:1fr}.toolkit-hub-intro{padding:20px}.toolkit-hub-card{min-height:166px;padding:17px}#page-toolkit .toolkit-group{padding:15px}}
 @media(prefers-reduced-motion:reduce){.toolkit-hub-card,.toolkit-hub,.toolkit-group{transition:none;animation:none}}
+
+/* Keep the redundant page-level heading hidden on the Wellness Toolkit hub. */
+#page-toolkit > .page-heading{display:none!important;}
 </style>
 </head>
 <body>
