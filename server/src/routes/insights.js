@@ -39,7 +39,7 @@ router.get('/weekly', async (req, res, next) => {
     const journalSignals = journalEntries.map(entry=>{
       const text=entry.body.toLowerCase(), words=text.match(/[a-z']+/g)||[];
       const hits=negativeWords.reduce((n,w)=>n+(text.match(new RegExp('\\b'+w+'\\b','g'))||[]).length,0);
-      const firstPerson=(text.match(/\\b(i|me|my|mine|myself)\\b/g)||[]).length;
+      const firstPerson=(text.match(/\b(i|me|my|mine|myself)\b/g)||[]).length;
       return {createdAt:entry.createdAt,negativeTermCount:hits,negativeTermRate:words.length?Number((hits/words.length*100).toFixed(1)):0,firstPersonCount:firstPerson};
     });
     res.json({
