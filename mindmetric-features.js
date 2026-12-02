@@ -361,7 +361,7 @@ function renderDetectDashboard(){
 const tools={assessment:()=>{close();$('#startCheckin').click();},quick,mood:moodTool,sleep:sleepTool,lifestyle:lifeTool,score:toolScore,reasons:toolReasons,emotion:toolEmotion,patterns:toolPatterns,insights:toolPatterns,tips,recommend:tips,meditation:()=>timerTool('Meditation','A short mindful pause.',180,['Notice your breath.','Relax your shoulders.','Let thoughts pass gently.','Notice a sound around you.']),breathing,music,mindfulness:()=>open('Mindfulness grounding','Try the 5–4–3–2–1 senses exercise.','<div class="feature-result"><ol><li>Name 5 things you see.</li><li>Notice 4 things you feel.</li><li>Listen for 3 sounds.</li><li>Notice 2 smells.</li><li>Notice 1 taste or slow breath.</li></ol></div>'),motivation,assistant,journal:journalPage,history,calendar,goals:goalTool,reminders,report,privacy};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b&&tools[b.dataset.tool])tools[b.dataset.tool]();});
 const toolkitHome=$('#toolkitHome'),toolkitSubpageNav=$('#toolkitSubpageNav'),toolkitBreadcrumb=$('#toolkitBreadcrumb');
-const toolkitNames={detect:'DETECT & CHECK-IN',analyze:'ANALYZE & INSIGHTS',relax:'RELAX & RESET',assistant:'ASSISTANT & JOURNAL',track:'TRACK & PROGRESS'};
+const toolkitNames={detect:'DETECT & CHECK-IN',analyze:'ANALYZE & INSIGHTS',relax:'RELAX & RESET',assistant:'ASSISTANT & JOURNAL',track:'TRACK & PROCESS'};
 function setToolkitSection(section='all',persist=true){
  const valid=Object.prototype.hasOwnProperty.call(toolkitNames,section)?section:'all';
  const isHome=valid==='all';
