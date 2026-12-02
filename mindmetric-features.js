@@ -360,16 +360,23 @@ function renderDetectDashboard(){
 }
 const tools={assessment:()=>{close();$('#startCheckin').click();},quick,mood:moodTool,sleep:sleepTool,lifestyle:lifeTool,score:toolScore,reasons:toolReasons,emotion:toolEmotion,patterns:toolPatterns,insights:toolPatterns,tips,recommend:tips,meditation:()=>timerTool('Meditation','A short mindful pause.',180,['Notice your breath.','Relax your shoulders.','Let thoughts pass gently.','Notice a sound around you.']),breathing,music,mindfulness:()=>open('Mindfulness grounding','Try the 5–4–3–2–1 senses exercise.','<div class="feature-result"><ol><li>Name 5 things you see.</li><li>Notice 4 things you feel.</li><li>Listen for 3 sounds.</li><li>Notice 2 smells.</li><li>Notice 1 taste or slow breath.</li></ol></div>'),motivation,assistant,journal:journalPage,history,calendar,goals:goalTool,reminders,report,privacy};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b&&tools[b.dataset.tool])tools[b.dataset.tool]();});
-const toolkitSidebar=$('#toolkitSidebar'),toolkitToggle=$('#toolkitSidebarToggle');
-const toolkitWorkspace=$('#page-toolkit .toolkit-workspace');
-const setToolkitExpanded=expanded=>{toolkitSidebar?.classList.toggle('expanded',!!expanded);toolkitWorkspace?.classList.toggle('sidebar-expanded',!!expanded);toolkitToggle?.setAttribute('aria-expanded',String(!!expanded));};
-toolkitToggle?.addEventListener('click',()=>setToolkitExpanded(!toolkitSidebar?.classList.contains('expanded')));
-document.addEventListener('click',e=>{const b=e.target.closest('.toolkit-filter[data-filter]');if(!b)return;const selected=b.dataset.filter;
-$$('.toolkit-filter[data-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});
-$$('.toolkit-group[data-group]').forEach(g=>{g.hidden=selected!=='all'&&g.dataset.group!==selected;});
-const label=$('#toolkitViewLabel');if(label){const names={all:['YOUR TOOL COLLECTION','Explore all wellness sections','Choose a section from the sidebar to open its tools.'],detect:['01 / DETECT','Detect & check in','Understand your current mood, stress, sleep and daily habits.'],analyze:['02 / UNDERSTAND','Analyze & insights','Explore recurring patterns and meaningful trends in your check-ins.'],relax:['03 / RESET','Relax & reset','Choose a guided activity that supports a calmer moment.'],assistant:['04 / REFLECT','Assistant & journal','Reflect on your thoughts and find a practical next step.'],track:['05 / PROGRESS','Track & progress','Review your history and build steady wellness habits.']};const n=names[selected]||names.all;label.innerHTML='<span>'+n[0]+'</span><strong>'+n[1]+'</strong><p>'+n[2]+'</p>';}
-if(selected==='relax')relaxToolkit();});
-$$('[data-page="toolkit"]').forEach(b=>b.addEventListener('click',()=>setToolkitExpanded(false)));
+const toolkitHome=$('#toolkitHome'),toolkitSubpageNav=$('#toolkitSubpageNav'),toolkitBreadcrumb=$('#toolkitBreadcrumb');
+const toolkitNames={detect:'DETECT & CHECK-IN',analyze:'ANALYZE & INSIGHTS',relax:'RELAX & RESET',assistant:'ASSISTANT & JOURNAL',track:'TRACK & PROGRESS'};
+function setToolkitSection(section='all',persist=true){
+ const valid=Object.prototype.hasOwnProperty.call(toolkitNames,section)?section:'all';
+ const isHome=valid==='all';
+ if(toolkitHome)toolkitHome.hidden=!isHome;
+ if(toolkitSubpageNav)toolkitSubpageNav.hidden=isHome;
+ $$('[data-group]').forEach(group=>{group.hidden=isHome||group.dataset.group!==valid;});
+ if(toolkitBreadcrumb)toolkitBreadcrumb.textContent=toolkitNames[valid]||'WELLNESS TOOLKIT';
+ if(persist){if(isHome)sessionStorage.removeItem('mindmetric_toolkit_section');else sessionStorage.setItem('mindmetric_toolkit_section',valid);}
+ if(valid==='relax')relaxToolkit();
+ if(!isHome){const page=$('#page-toolkit');if(page)page.scrollTop=0;window.scrollTo({top:0,behavior:'auto'});}
+}
+document.addEventListener('click',e=>{const card=e.target.closest('[data-open-toolkit-section]');if(card)setToolkitSection(card.dataset.openToolkitSection);});
+$('#toolkitBackHome')?.addEventListener('click',()=>setToolkitSection('all'));
+$$('[data-page="toolkit"]').forEach(b=>b.addEventListener('click',()=>setToolkitSection('all')));
+setToolkitSection(sessionStorage.getItem('mindmetric_toolkit_section')||'all',false);
 relaxToolkit();
 function renderJournal(){const host=$('#journalHistory');if(!host)return;if(!journals.length){host.innerHTML='<div class="empty-state"><div class="empty-icon">✎</div><h3>Your space is ready</h3><p>Your saved reflections will appear here.</p></div>';return;}host.innerHTML='';journals.slice(0,30).forEach(x=>{const c=document.createElement('article');c.className='panel';c.style.marginBottom='10px';const d=document.createElement('div');d.className='date';d.textContent=dt(x).toLocaleString();const p=document.createElement('p');p.style.cssText='font-size:12px;line-height:1.7;white-space:pre-wrap';p.textContent=x.body;const small=document.createElement('small');small.textContent='Possible journal themes: '+emotion(x.body);c.append(d,p,small);host.append(c);});}
 document.addEventListener('click',async e=>{if(!e.target.closest('#saveJournal'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const field=$('#journalText'),body=field.value.trim();if(!body)return toast('Add a thought before saving.');try{let x={body,date:new Date().toISOString()};if(account()){const d=await request('/api/journal',{method:'POST',body:JSON.stringify({body,prompt:'Daily reflection'})});x=d.entry;}else{const s=read();s.journals.unshift(x);s.journals=s.journals.slice(0,100);write(s);}journals.unshift(x);trackActivity('Journal reflection saved');field.value='';renderJournal();toast('Reflection saved.');}catch(err){toast(err.message);}},true);
