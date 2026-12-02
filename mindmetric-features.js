@@ -38,6 +38,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=s=>{const e=$('#toast');if(!e)return;e.textContent=s;e.classList.add('show');clearTimeout(window.mmToast);window.mmToast=setTimeout(()=>e.classList.remove('show'),2800)};
 const close=()=>{$('#featureModal').classList.remove('open');if(timer){clearInterval(timer);timer=null;}if(relaxTimer){clearInterval(relaxTimer);relaxTimer=null;}relaxStopAudio?.();stopSound();};
 function open(title,desc,body){$('#featureTitle').textContent=title;$('#featureDescription').textContent=desc;$('#featureBody').innerHTML=body;$('#featureModal').classList.add('open');}
+function confirmAction(title,message,actionLabel='Remove'){
+ return new Promise(resolve=>{
+  const body='<div class="mm-confirm-dialog"><span class="mm-confirm-icon" aria-hidden="true">!</span><h3>'+esc(title)+'</h3><p>'+esc(message)+'</p><div class="mm-confirm-actions"><button type="button" class="secondary-btn" id="mmConfirmCancel">Cancel</button><button type="button" class="mm-confirm-danger" id="mmConfirmAccept">'+esc(actionLabel)+'</button></div></div>';
+  open('Please confirm','This action cannot be undone.',body);
+  const finish=value=>{close();resolve(value);};
+  $('#mmConfirmCancel').addEventListener('click',()=>finish(false),{once:true});
+  $('#mmConfirmAccept').addEventListener('click',()=>finish(true),{once:true});
+  const modal=$('#featureModal');
+  const onBackdrop=e=>{if(e.target===modal){modal.removeEventListener('click',onBackdrop);finish(false);}};
+  modal.addEventListener('click',onBackdrop);
+ });
+}
 $('#featureClose')?.addEventListener('click',close);
 $('#featureModal')?.addEventListener('click',e=>{if(e.target.id==='featureModal')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -358,11 +370,11 @@ function assistant(){open('MindMetric assistant','A rule-based reflection helper
 function journalPage(){close();document.querySelector('[data-page="journal"]')?.click();}
 document.addEventListener('click',async e=>{
  const check=e.target.closest('[data-delete-checkin]');
- if(check){const id=check.dataset.deleteCheckin;if(!confirm('Remove this check-in permanently?'))return;try{if(account()&&id&&!id.startsWith('local-'))await request('/api/checkins/'+encodeURIComponent(id),{method:'DELETE'});checkins=checkins.filter(x=>String(x._id||x._localId||'')!==id);const data=read();data.checkins=(data.checkins||[]).filter(x=>String(x._id||x._localId||'')!==id);write(data);dashboard();renderRecentHistory();toast('Check-in removed.');}catch(err){toast(err.message);}return;}
+ if(check){const id=check.dataset.deleteCheckin;if(!await confirmAction('Remove check-in?','This check-in will be permanently removed from your history.'))return;try{if(account()&&id&&!id.startsWith('local-'))await request('/api/checkins/'+encodeURIComponent(id),{method:'DELETE'});checkins=checkins.filter(x=>String(x._id||x._localId||'')!==id);const data=read();data.checkins=(data.checkins||[]).filter(x=>String(x._id||x._localId||'')!==id);write(data);dashboard();renderRecentHistory();toast('Check-in removed.');}catch(err){toast(err.message);}return;}
  const journal=e.target.closest('[data-delete-journal]');
- if(journal){const id=journal.dataset.deleteJournal;if(!confirm('Remove this journal entry permanently?'))return;const entry=journals.find(x=>String(x._id||x.id||x.date||'')===id);try{if(account()&&entry?._id)await request('/api/journal/'+encodeURIComponent(entry._id),{method:'DELETE'});journals=journals.filter(x=>String(x._id||x.id||x.date||'')!==id);const data=read();data.journals=(data.journals||[]).filter(x=>String(x._id||x.id||x.date||'')!==id);write(data);renderJournal();toast('Journal entry removed.');}catch(err){toast(err.message);}return;}
+ if(journal){const id=journal.dataset.deleteJournal;if(!await confirmAction('Remove journal entry?','This journal entry will be permanently deleted.'))return;const entry=journals.find(x=>String(x._id||x.id||x.date||'')===id);try{if(account()&&entry?._id)await request('/api/journal/'+encodeURIComponent(entry._id),{method:'DELETE'});journals=journals.filter(x=>String(x._id||x.id||x.date||'')!==id);const data=read();data.journals=(data.journals||[]).filter(x=>String(x._id||x.id||x.date||'')!==id);write(data);renderJournal();toast('Journal entry removed.');}catch(err){toast(err.message);}return;}
  const relax=e.target.closest('[data-delete-relax]');
- if(relax){const id=relax.dataset.deleteRelax;if(!confirm('Remove this completed session?'))return;try{if(account()&&/^[a-f0-9]{24}$/i.test(id))await request('/api/relaxation/session/'+encodeURIComponent(id),{method:'DELETE'});const data=relaxRead();data.sessions=data.sessions.filter(x=>String(x.id)!==id);relaxWrite(data);relaxHistory();toast('Session removed.');}catch(err){toast(err.message);}}
+ if(relax){const id=relax.dataset.deleteRelax;if(!await confirmAction('Remove completed session?','This session will be removed from your relaxation history.'))return;try{if(account()&&/^[a-f0-9]{24}$/i.test(id))await request('/api/relaxation/session/'+encodeURIComponent(id),{method:'DELETE'});const data=relaxRead();data.sessions=data.sessions.filter(x=>String(x.id)!==id);relaxWrite(data);relaxHistory();toast('Session removed.');}catch(err){toast(err.message);}}
 },true);
 function renderRecentHistory(){
  const host=$('#historyRecords'),overview=$('#historyOverview');if(!host||!overview)return;
