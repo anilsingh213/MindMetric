@@ -12,6 +12,9 @@ const stressAssessmentSchema = new mongoose.Schema({
     required: true
   },
   moodLabel: { type: String, default: null },
+  pss4Answers: { type: [Number], default: [] },
+  pss4Score: { type: Number, min: 0, max: 16, default: null },
+  weightedStressIndex: { type: Number, min: 0, max: 100, default: null },
   moodIntensity: { type: Number, min: 1, max: 10, default: null },
   stressIntensity: { type: Number, min: 1, max: 10, default: null },
   dailyPeriod: { type: String, enum: ['Morning', 'Afternoon', 'Evening', null], default: null },
