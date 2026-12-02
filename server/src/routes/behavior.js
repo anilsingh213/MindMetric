@@ -14,7 +14,7 @@ router.post('/event', async (req, res, next) => {
     if (typeof label !== 'string' || label.length > 80) {
       return res.status(400).json({ message: 'Event label must be 80 characters or fewer.' });
     }
-    if (typeof localDate !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(localDate) || Number.isNaN(Date.parse(localDate + 'T00:00:00Z'))) {
+    if (typeof localDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(localDate) || Number.isNaN(Date.parse(localDate + 'T00:00:00Z'))) {
       return res.status(400).json({ message: 'A valid local date is required.' });
     }
     if (!Number.isInteger(localHour) || localHour < 0 || localHour > 23) {
@@ -23,10 +23,8 @@ router.post('/event', async (req, res, next) => {
     const event = await BehaviorEvent.create({
       user: req.user._id, eventType, label: label.trim(), localDate, localHour
     });
-    await BehaviorEvent.deleteMany({
-      user: req.user._id,
-      _id: { $nin: await BehaviorEvent.find({ user: req.user._id }).sort({ createdAt: -1 }).limit(1000).distinct('_id') }
-    });
+    const overflow = await BehaviorEvent.find({ user: req.user._id }).sort({ createdAt: -1 }).skip(1000).select('_id').lean();
+    if (overflow.length) await BehaviorEvent.deleteMany({ user: req.user._id, _id: { $in: overflow.map(x => x._id) } });
     res.status(201).json({ eventId: event._id });
   } catch (error) { next(error); }
 });
