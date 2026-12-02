@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const RelaxationActivity = require('../models/RelaxationActivity');
 const requireAuth = require('../middleware/auth');
 
@@ -27,6 +28,19 @@ router.post('/session', async (req, res, next) => {
       { new: true, upsert: true, setDefaultsOnInsert: true }
     ).select('sessions');
     res.status(201).json({ session: data.sessions[0] });
+  } catch (error) { next(error); }
+});
+
+router.delete('/session/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid session identifier.' });
+    const data = await RelaxationActivity.findOne({ user: req.user._id });
+    if (!data) return res.status(404).json({ message: 'Session not found.' });
+    const before = data.sessions.length;
+    data.sessions = data.sessions.filter(item => String(item._id) !== req.params.id);
+    if (data.sessions.length === before) return res.status(404).json({ message: 'Session not found.' });
+    await data.save();
+    res.status(204).end();
   } catch (error) { next(error); }
 });
 
