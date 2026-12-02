@@ -3,6 +3,7 @@ const requireAuth = require('../middleware/auth');
 const StressAssessment = require('../models/StressAssessment');
 const JournalEntry = require('../models/JournalEntry');
 const RelaxationActivity = require('../models/RelaxationActivity');
+const BehaviorEvent = require('../models/BehaviorEvent');
 const User = require('../models/User');
 
 const router = express.Router();
@@ -83,7 +84,9 @@ router.delete('/account', async (req, res, next) => {
   try {
     await Promise.all([
       StressAssessment.deleteMany({ user: req.user._id }),
-      JournalEntry.deleteMany({ user: req.user._id })
+      JournalEntry.deleteMany({ user: req.user._id }),
+      RelaxationActivity.deleteMany({ user: req.user._id }),
+      BehaviorEvent.deleteMany({ user: req.user._id })
     ]);
     await User.deleteOne({ _id: req.user._id });
     res.clearCookie('mindmetric_token', {
@@ -98,8 +101,8 @@ router.delete('/account', async (req, res, next) => {
 
 router.delete('/data', async (req, res, next) => {
   try {
-    await Promise.all([StressAssessment.deleteMany({ user: req.user._id }), JournalEntry.deleteMany({ user: req.user._id }), RelaxationActivity.updateOne({ user: req.user._id }, { $set: { sessions: [] } })]);
-    res.json({ message: 'Your check-ins, journal entries and relaxation session history have been deleted.' });
+    await Promise.all([StressAssessment.deleteMany({ user: req.user._id }), JournalEntry.deleteMany({ user: req.user._id }), RelaxationActivity.updateOne({ user: req.user._id }, { $set: { sessions: [] } }), BehaviorEvent.deleteMany({ user: req.user._id })]);
+    res.json({ message: 'Your check-ins, journal entries, relaxation session history and app-usage history have been deleted.' });
   } catch (error) { next(error); }
 });
 
