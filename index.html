@@ -1317,6 +1317,20 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     showView('default');
   }
 
+  window.addEventListener('mindmetric:auth-expired', () => {
+    sessionStorage.removeItem('mindmetric_mode');
+    sessionStorage.removeItem('mindmetric_user');
+    sessionStorage.setItem('mindmetric_active_page','home');
+    document.body.classList.remove('mm-app-active');
+    currentUser = null;
+    gate.hidden = false;
+    const landing = document.getElementById('landingPage');
+    if (landing) landing.hidden = true;
+    mode('login');
+    showView('default');
+    showMessage('Your sign-in session has expired. Please log in again to access your account.');
+    window.scrollTo({top:0,behavior:'instant'});
+  });
   document.getElementById('authReturnHome').addEventListener('click', () => {
     gate.hidden = true;
     const landing = document.getElementById('landingPage');
@@ -1573,6 +1587,10 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     if (isGuest()) { fillProfile(readLocalProfile()); return; }
     try {
       const response = await fetch(api() + '/api/profile', { credentials: 'include' });
+      if (response.status === 401) {
+        window.dispatchEvent(new Event('mindmetric:auth-expired'));
+        return;
+      }
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Could not load your profile.');
       fillProfile(data.user || cached);
@@ -1641,7 +1659,8 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   window.addEventListener('mindmetric:session',loadProfile);
   document.querySelectorAll('[data-page="profile"]').forEach(button=>button.addEventListener('click',loadProfile));
   $('#openProfile')?.addEventListener('click',loadProfile);
-  loadProfile();
+  // Profile data is loaded only after a successful session event or opening Profile.
+
 })();
 </script>
 
