@@ -1644,5 +1644,49 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   loadProfile();
 })();
 </script>
+
+<script id="mindmetric-navigation-polish">
+(function(){
+  const pageIds=()=>Array.from(document.querySelectorAll('.page[id^="page-"]')).map(x=>x.id.replace('page-',''));
+  function addBackControls(){
+    document.querySelectorAll('.page[id^="page-"]').forEach(page=>{
+      if(page.querySelector(':scope > .mm-page-back')) return;
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='mm-page-back';btn.innerHTML='<span aria-hidden="true">←</span> Back';
+      btn.setAttribute('aria-label','Go back to the previous section');
+      btn.addEventListener('click',()=>{
+        const current=page.id.replace('page-','');
+        let previous=sessionStorage.getItem('mindmetric_previous_page');
+        if(!previous||previous===current||!document.getElementById('page-'+previous)) previous='home';
+        if(current==='home') previous='home';
+        const target=document.querySelector('[data-page="'+previous+'"]');
+        if(target) target.click();
+        else { const home=document.querySelector('[data-page="home"]'); if(home)home.click(); }
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+      page.insertBefore(btn,page.firstChild);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-page]');
+    if(nav){
+      const next=nav.dataset.page, current=sessionStorage.getItem('mindmetric_active_page')||'home';
+      if(next!==current) sessionStorage.setItem('mindmetric_previous_page',current);
+      sessionStorage.setItem('mindmetric_active_page',next);
+      requestAnimationFrame(()=>{addBackControls();window.scrollTo({top:0,behavior:'instant'});});
+    }
+  },true);
+  document.addEventListener('DOMContentLoaded',addBackControls);
+  addBackControls();
+  const landing=document.getElementById('landingPage');
+  if(landing){
+    landing.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
+      const target=document.querySelector(link.getAttribute('href'));
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+    }));
+  }
+  window.addEventListener('pageshow',()=>{document.documentElement.style.overflowY='auto';document.body.style.overflowY='auto';});
+})();
+</script>
 </body>
 </html>
