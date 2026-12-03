@@ -55,7 +55,7 @@ $('#featureModal')?.addEventListener('click',e=>{if(e.target.id==='featureModal'
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const dt=x=>new Date(x.createdAt||x.date||Date.now()), score=x=>Number(x.reflectionScore??x.score??0);
 const average=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
-async function request(path,options={}){const r=await fetch(api()+path,{credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||'Request failed.');return d;}
+async function request(path,options={}){const r=await fetch(api()+path,{credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});if(r.status===401){window.dispatchEvent(new Event('mindmetric:auth-expired'));throw Error('Your sign-in session has expired. Please log in again.');}const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||'Request failed.');return d;}
 function localCheckin(x){const s=read();s.checkins.unshift(x);s.checkins=s.checkins.slice(0,300);write(s);}
 let behaviorSessionRecorded=false;
 function sendBehaviorEvent(eventType,label=''){
