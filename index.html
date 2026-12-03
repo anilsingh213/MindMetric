@@ -1016,6 +1016,26 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
         margin-left: 0 !important;
       }
     }
+
+    /* Profile account/session controls */
+    .profile-account-card{margin-top:20px;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:22px}
+    .profile-account-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+    .profile-account-heading h3{margin:5px 0 4px;font-size:18px;color:var(--ink)}
+    .profile-account-heading p{margin:0;color:var(--muted);font-size:12px}
+    .profile-session-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;background:#eaf8f1;color:#217653;font-size:10px;font-weight:800;white-space:nowrap}
+    .profile-session-badge span{width:7px;height:7px;border-radius:50%;background:#2db77b}
+    .profile-account-details{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+    .profile-account-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--soft-purple,#eee9ff);color:#7041d8;font-size:20px}
+    .profile-account-details strong,.profile-account-details span{display:block}
+    .profile-account-details strong{font-size:12px;color:var(--ink)}
+    .profile-account-details span{font-size:11px;color:var(--muted);margin-top:3px}
+    .profile-logout-button{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:14px;padding:13px 16px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .profile-logout-button:hover{background:#ffe9e8;border-color:#e5a5a5;transform:translateY(-1px)}
+    .profile-logout-button:disabled{opacity:.65;cursor:wait;transform:none}
+    body.dark-theme .profile-session-badge{background:#173b32;color:#9ce3c3}
+    body.dark-theme .profile-account-icon{background:#30264c;color:#c9b5ff}
+    body.dark-theme .profile-logout-button:hover{background:#4b2b34;border-color:#80505b}
+    @media(max-width:560px){.profile-account-heading{flex-direction:column}.profile-account-card{padding:17px}}
   </style>
 </head>
 <body>
@@ -1240,6 +1260,19 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
               <div class="profile-actions"><button class="profile-save" id="saveProfile" type="submit">Save profile</button></div>
               <p class="profile-privacy">Your profile is private to your account. Age, height and weight are optional and are not used to diagnose stress or any medical condition. Profile photos are resized before saving.</p>
             </form>
+
+            <section class="profile-card profile-account-card" aria-labelledby="profileAccountHeading">
+              <div class="profile-account-heading">
+                <div><span class="eyebrow">ACCOUNT CONTROL</span><h3 id="profileAccountHeading">Account & session</h3><p>Manage how you access your MindMetric space.</p></div>
+                <span class="profile-session-badge"><span></span> Session active</span>
+              </div>
+              <div class="profile-account-details">
+                <div class="profile-account-icon" aria-hidden="true">♙</div>
+                <div><strong>Current access</strong><span id="accountTypeLabel">Signed-in account</span></div>
+              </div>
+              <button class="logout-button profile-logout-button" type="button" id="profileLogout"><span aria-hidden="true">↪</span> Log out of MindMetric</button>
+              <p class="profile-privacy">Logging out ends this session on this device. Your saved account data remains associated with your account.</p>
+            </section>
           </div>
         </div>
       </section>
@@ -1252,13 +1285,6 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
               <div class="settings-row"><div><strong>Customize your light</strong><small>Pick your own accent colour.</small></div><input type="color" id="customAccent" value="#245bce" aria-label="Choose custom accent colour"></div>
               <div class="settings-row"><div><strong>Quick mode</strong><small>Toggle light and night mode.</small></div><button class="secondary-btn" type="button" id="profileThemeToggle">Switch mode</button></div>
             </section>
-            <section class="profile-card">
-              <h3>Account & privacy</h3><p>Manage your current session.</p>
-              <div class="settings-row"><div><strong>Account type</strong><small id="accountTypeLabel">Signed-in account</small></div></div>
-              <button class="logout-button" type="button" id="profileLogout">Log out of MindMetric</button>
-              <p class="profile-privacy">If you are using guest mode, your profile details stay in this browser only. Sign in to sync profile details to your account.</p>
-            </section>
-
             <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">◐</span><div><h3>Accessibility & comfort</h3><p>Adjust the interface to suit your reading and viewing preferences.</p></div></div>
               <div class="settings-row"><div><strong>Text size</strong><small>Change reading size across the app.</small></div><select id="mmFontSize"><option value="normal">Default</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
               <div class="settings-row"><div><strong>Reduce animations</strong><small>Limit transitions and motion effects.</small></div><label class="mm-switch"><input id="mmReduceMotion" type="checkbox"><span></span></label></div>
