@@ -850,6 +850,43 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
 
 </style>
   <link rel="stylesheet" href="./mindmetric-premium.css?v=1">
+  <style id="mindmetric-landing-scroll-fix">
+    /* The public landing page uses document scrolling. The signed-in app keeps
+       its own scrollable content panel on desktop. */
+    @media (min-width: 851px) {
+      html, body {
+        min-height: 100% !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+      }
+      body:not(.mm-app-active) {
+        min-height: 100vh !important;
+        height: auto !important;
+        overflow-y: auto !important;
+        overscroll-behavior-y: auto !important;
+      }
+      body:not(.mm-app-active) #landingPage {
+        display: block;
+        min-height: 100vh;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body:not(.mm-app-active) #landingPage main {
+        overflow: visible !important;
+      }
+      body.mm-app-active {
+        height: 100% !important;
+        overflow: hidden !important;
+      }
+    }
+    #landingFeatures, #landingHow {
+      scroll-margin-top: 100px;
+    }
+    .landing-nav-links a {
+      cursor: pointer;
+      scroll-margin-top: 100px;
+    }
+  </style>
 </head>
 <body>
 
