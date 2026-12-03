@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check Game Zone JavaScript syntax
+        run: node --check game-zone.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
