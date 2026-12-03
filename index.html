@@ -887,6 +887,91 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
       scroll-margin-top: 100px;
     }
   </style>
+  <style id="mindmetric-app-document-scroll-fix">
+    /*
+      Keep the signed-in workspace in normal document flow on desktop.
+      Earlier viewport-locked rules combined with the premium stylesheet's
+      visible-overflow rules, leaving neither body nor .main scrollable.
+    */
+    @media (min-width: 851px) {
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior-y: auto !important;
+      }
+      body.mm-app-active {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+      body.mm-app-active .app {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      body.mm-app-active .shell {
+        width: min(1500px, 100%) !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+        overflow: visible !important;
+        align-items: start !important;
+      }
+      body.mm-app-active .sidebar {
+        position: sticky !important;
+        top: 26px !important;
+        left: auto !important;
+        height: calc(100vh - 52px) !important;
+        max-height: calc(100vh - 52px) !important;
+        overflow-y: auto !important;
+        align-self: start !important;
+      }
+      body.mm-app-active .main {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        align-self: start !important;
+        padding-bottom: 48px !important;
+      }
+      body.mm-app-active .page,
+      body.mm-app-active .page.active {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+    @media (max-width: 850px) {
+      html, body, body.mm-app-active {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+      body.mm-app-active .app,
+      body.mm-app-active .shell,
+      body.mm-app-active .main,
+      body.mm-app-active .page,
+      body.mm-app-active .page.active {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
