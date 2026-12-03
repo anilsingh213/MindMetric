@@ -378,10 +378,35 @@ document.addEventListener('click',async e=>{
 },true);
 function renderRecentHistory(){
  const host=$('#historyRecords'),overview=$('#historyOverview');if(!host||!overview)return;
- const rows=[...checkins].filter(x=>Number.isFinite(dt(x).getTime())).sort((a,b)=>dt(b)-dt(a)),avg=rows.length?average(rows.map(score)):'—',week=rows.filter(x=>Date.now()-dt(x).getTime()<=7*86400000).length;
- overview.innerHTML='<article class="history-stat"><small>Total check-ins</small><strong>'+rows.length+'</strong><span>Saved wellness records</span></article><article class="history-stat"><small>7-day activity</small><strong>'+week+'</strong><span>Check-ins in the last week</span></article><article class="history-stat"><small>Average indicator</small><strong>'+avg+(avg==='—'?'':'/100')+'</strong><span>Across available records</span></article>';
- const draw=()=>{const term=($('#historySearch')?.value||'').trim().toLowerCase(),period=$('#historyPeriod')?.value||'all',filtered=rows.filter(x=>(period==='all'||Date.now()-dt(x).getTime()<=Number(period)*86400000)&&[mood[x.mood]||x.mood,x.moodLabel,x.mainStressor,x.stressor,...(x.moodTriggers||[])].join(' ').toLowerCase().includes(term));host.innerHTML=filtered.length?filtered.slice(0,100).map(x=>{const label=x.moodLabel||mood[x.mood]||x.mood||'Check-in',key=String(x.moodLabel||x.mood||'').toLowerCase(),icon=({'happy':'😊','relaxed':'😌','calm':'😌','neutral':'😐','sad':'😔','lonely':'🫂','angry':'😠','anxious':'😟','stressed':'😣','tired':'😴','excited':'🤩','confused':'😕'})[key]||'🌿',triggers=(x.moodTriggers||[]).join(', ')||stressor[x.mainStressor||x.stressor]||'No trigger added';return '<article class="history-record"><div class="history-record-main"><div class="history-mood-icon">'+icon+'</div><div><h3>'+esc(label)+'</h3><p>'+esc(dt(x).toLocaleString())+'<br>'+esc(triggers)+'</p></div></div><div class="history-score"><strong>'+score(x)+'/100</strong><span>Reflection indicator</span><button type="button" class="record-delete-btn" data-delete-checkin="'+esc(x._id||x._localId||'')+'">Remove</button></div></article>';}).join(''):'<div class="history-empty"><div style="font-size:28px;margin-bottom:10px">🗂️</div><b>No matching history found</b><p>Try another filter or save a new check-in to build your history.</p></div>';};
- $('#historySearch')?.addEventListener('input',draw);$('#historyPeriod')?.addEventListener('change',draw);draw();
+ const rows=[...checkins].filter(x=>Number.isFinite(dt(x).getTime())).sort((a,b)=>dt(b)-dt(a));
+ const week=rows.filter(x=>Date.now()-dt(x).getTime()>=0&&Date.now()-dt(x).getTime()<=7*86400000).length;
+ const scores=rows.map(score).filter(n=>Number.isFinite(n)&&n>0),avg=scores.length?average(scores):'—';
+ const moods=new Set(rows.map(x=>String(x.moodLabel||mood[x.mood]||x.mood||'').trim().toLowerCase()).filter(Boolean)).size;
+ const stat=(icon,label,value,note,kind)=>'<article class="history-stat '+kind+'"><span class="history-stat-icon" aria-hidden="true">'+icon+'</span><div class="history-stat-copy"><small>'+label+'</small><strong>'+value+'</strong><span>'+note+'</span></div></article>';
+ overview.innerHTML=stat('▤','Total check-ins',rows.length,'Records saved','history-stat-blue')+stat('↗','Last 7 days',week,'Check-ins this week','history-stat-green')+stat('◌','Average indicator',avg==='—'?'—':avg+'/100',scores.length?'Across scored check-ins':'No scored records yet','history-stat-violet')+stat('☺','Moods explored',moods,'Different moods recorded','history-stat-amber');
+ const search=$('#historySearch'),period=$('#historyPeriod'),count=$('#historyCount');
+ const draw=()=>{
+  const term=(search?.value||'').trim().toLowerCase(),range=period?.value||'all',now=Date.now();
+  const filtered=rows.filter(x=>{
+   const age=now-dt(x).getTime(),label=x.moodLabel||mood[x.mood]||x.mood||'Check-in';
+   const triggerText=[...(x.moodTriggers||[]),stressor[x.mainStressor||x.stressor]||x.mainStressor||x.stressor||''].join(' ');
+   const note=x.note||x.reflection||x.notes||'';
+   return (range==='all'||(age>=0&&age<=Number(range)*86400000))&&[label,triggerText,note,x.moodEnergy||'',x.moodPhase||''].join(' ').toLowerCase().includes(term);
+  });
+  if(count)count.textContent=filtered.length+' '+(filtered.length===1?'record':'records');
+  host.innerHTML=filtered.length?filtered.slice(0,100).map(x=>{
+   const label=x.moodLabel||mood[x.mood]||x.mood||'Check-in',key=String(x.moodLabel||x.mood||'').toLowerCase();
+   const icon=({'happy':'😊','relaxed':'😌','calm':'😌','neutral':'😐','sad':'😔','lonely':'🫂','angry':'😠','anxious':'😟','stressed':'😣','tired':'😴','excited':'🤩','confused':'😕'})[key]||'🌿';
+   const triggers=(x.moodTriggers||[]).filter(Boolean),fallback=stressor[x.mainStressor||x.stressor]||x.mainStressor||x.stressor;
+   const indicator=score(x),intensity=Number(x.moodIntensity),energy=x.moodEnergy||'',phase=x.moodPhase||'';
+   const chips=triggers.length?triggers.slice(0,4).map(t=>'<span class="history-chip">'+esc(t)+'</span>').join(''):(fallback?'<span class="history-chip">'+esc(fallback)+'</span>':'<span class="history-chip muted">No triggers added</span>');
+   const meta=[dt(x).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}),dt(x).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})].join(' · ');
+   const details=[Number.isFinite(intensity)&&intensity>=1&&intensity<=10?'Intensity '+intensity+'/10':'',energy?'Energy '+energy:'',phase?phase+' check-in':''].filter(Boolean);
+   const id=x._id||x._localId||'';
+   return '<article class="history-record"><div class="history-record-main"><div class="history-mood-icon">'+icon+'</div><div class="history-record-content"><div class="history-record-title"><h3>'+esc(label)+'</h3><span class="history-record-date">'+esc(meta)+'</span></div><div class="history-record-chips">'+chips+'</div>'+(details.length?'<div class="history-record-details">'+details.map(d=>'<span>'+esc(d)+'</span>').join('<i>·</i>')+'</div>':'')+'</div></div><div class="history-score">'+(indicator>0?'<strong>'+indicator+'<small>/100</small></strong><span>Reflection score</span>':'<span class="history-no-score">No score</span>')+'<button type="button" class="record-delete-btn" data-delete-checkin="'+esc(id)+'" '+(!id?'disabled title="This record cannot be individually identified for removal"':'')+'>Remove</button></div></article>';
+  }).join(''):'<div class="history-empty"><div class="history-empty-icon">⌕</div><h3>No check-ins found</h3><p>'+(rows.length?'Try a different search term or date range.':'Your saved check-ins will appear here. Start with a quick mood check-in to begin your wellness timeline.')+'</p></div>';
+ };
+ if(search)search.oninput=draw;if(period)period.onchange=draw;draw();
 }
 function history(){document.querySelector('[data-page="history"]')?.click();renderRecentHistory();}
 function calendar(){const n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),offset=new Date(n.getFullYear(),n.getMonth(),1).getDay(),active=new Set(checkins.map(x=>dt(x).toDateString()));let c='';for(let i=0;i<offset;i++)c+='<div></div>';for(let d=1;d<=days;d++){const z=new Date(n.getFullYear(),n.getMonth(),d);c+='<div class="calendar-cell '+(active.has(z.toDateString())?'has-entry':'')+'">'+d+'</div>';}open('Stress calendar',n.toLocaleDateString('en',{month:'long',year:'numeric'}),'<div class="calendar-grid">'+['S','M','T','W','T','F','S'].map(x=>'<div class="calendar-cell">'+x+'</div>').join('')+c+'</div><div class="feature-result">A dot marks a day when you saved a check-in.</div>');}
