@@ -1428,7 +1428,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
       return;
     }
     gate.hidden = true;
-    const landing = document.getElementById('landingPage'); if (landing) landing.hidden = false;
+    if (landing) landing.hidden = false;
   }
   boot();
 })();
