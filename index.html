@@ -724,6 +724,71 @@ body.dark-theme .mm-confirm-dialog h3{color:var(--text)}
 .relax-history-row .record-delete-btn{flex-shrink:0;margin:0}
 .history-score{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 @media(max-width:600px){.history-record{gap:10px}.history-score{align-items:flex-start}.relax-history-row{align-items:flex-start}}
+
+/* Recent History — polished page layout */
+.history-page{max-width:1160px;margin:0 auto;padding-bottom:34px}
+.history-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:205px;padding:30px 36px;border:1px solid rgba(91,132,195,.18);border-radius:24px;background:linear-gradient(115deg,rgba(231,241,255,.96),rgba(241,246,255,.88) 58%,rgba(230,239,255,.96));box-shadow:0 12px 35px rgba(47,86,145,.07)}
+.history-hero-copy{position:relative;z-index:1;max-width:660px}
+.history-hero .eyebrow,.history-section-heading .eyebrow,.history-list-heading .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#5276a8}
+.history-hero h1{margin:9px 0 8px;font:800 clamp(27px,3vw,36px) Manrope,sans-serif;letter-spacing:-1.2px;color:#1d3454}
+.history-hero p{margin:0;color:#5e718c;font-size:13px;line-height:1.7;max-width:540px}
+.history-hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:7px 11px;border:1px solid rgba(82,118,168,.16);border-radius:30px;background:rgba(255,255,255,.58);color:#46668e;font-size:10px;font-weight:700}
+.history-live-dot{width:7px;height:7px;border-radius:50%;background:#43a77c;box-shadow:0 0 0 4px rgba(67,167,124,.12)}
+.history-hero-art{position:relative;display:grid;place-items:center;width:145px;height:145px;margin-right:28px;flex:none;border:1px solid rgba(91,132,195,.18);border-radius:42px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(214,230,252,.72));box-shadow:inset 0 1px 0 #fff,0 18px 35px rgba(67,103,160,.1);transform:rotate(5deg)}
+.history-hero-art div{font-size:66px;color:#6c91c6;font-weight:300;line-height:1}
+.history-hero-art>span{position:absolute;top:19px;left:22px;color:#d69a43;font-size:20px}
+.history-hero-art i{position:absolute;right:19px;bottom:20px;color:#55a789;font-size:18px}
+.history-section-heading,.history-list-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.history-section-heading{margin:29px 2px 14px}
+.history-section-heading h2,.history-list-heading h2{margin:5px 0 0;font:800 19px Manrope,sans-serif;color:var(--ink);letter-spacing:-.4px}
+.history-private-label{font-size:10px;color:var(--muted);font-weight:700}
+.history-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 24px}
+.history-stat{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 15px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 7px 22px rgba(22,43,75,.035);transition:transform .18s,box-shadow .18s}
+.history-stat:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,43,75,.07)}
+.history-stat-icon{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:14px;font-size:20px;font-weight:800}
+.history-stat-blue .history-stat-icon{background:#eaf1ff;color:#5279bb}.history-stat-green .history-stat-icon{background:#e8f6ef;color:#39946e}.history-stat-violet .history-stat-icon{background:#f0ecff;color:#8066c5}.history-stat-amber .history-stat-icon{background:#fff3df;color:#bd8735}
+.history-stat-copy{min-width:0}.history-stat small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}.history-stat strong{display:block;margin:5px 0 2px;color:var(--ink);font:800 23px Manrope,sans-serif;letter-spacing:-.7px}.history-stat-copy>span{font-size:9px;color:var(--muted)}
+.history-list-panel{padding:23px;border:1px solid var(--line);border-radius:21px;background:var(--surface);box-shadow:0 9px 30px rgba(22,43,75,.035)}
+.history-list-heading{margin-bottom:17px}.history-list-heading p{margin:6px 0 0;color:var(--muted);font-size:11px}
+.history-count{padding:7px 11px;border:1px solid var(--line);border-radius:30px;background:var(--bg);color:var(--muted);font-size:10px;font-weight:800;white-space:nowrap}
+.history-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 17px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.history-search{display:flex;align-items:center;gap:10px;min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;color:var(--muted);font-size:20px}
+.history-search input{min-width:0;padding:11px 0;font-size:11px}
+.history-filter-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
+.history-toolbar select{padding:11px 30px 11px 12px;border-radius:10px;font-size:10px}
+.history-records{display:grid;gap:10px}
+.history-record{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 17px;border:1px solid var(--line);border-radius:15px;background:var(--surface);transition:border-color .18s,transform .18s,box-shadow .18s}
+.history-record:hover{border-color:rgba(87,130,190,.34);transform:translateY(-1px);box-shadow:0 7px 18px rgba(22,43,75,.045)}
+.history-record-main{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.history-mood-icon{display:grid;place-items:center;width:49px;height:49px;flex:none;border:1px solid rgba(90,130,190,.12);border-radius:15px;background:var(--green2);font-size:23px}
+.history-record-content{min-width:0;flex:1}
+.history-record-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.history-record h3{margin:0;color:var(--ink);font:800 13px Manrope,sans-serif}
+.history-record-date{color:var(--muted);font-size:10px}
+.history-record-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.history-chip{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid rgba(93,131,183,.15);border-radius:20px;background:rgba(104,145,201,.08);color:var(--muted);font-size:9px;font-weight:650}
+.history-chip.muted{background:var(--bg);border-color:var(--line)}
+.history-record-details{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:9px}
+.history-record-details i{font-style:normal;opacity:.55}
+.history-score{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:100px;padding-left:15px;border-left:1px solid var(--line);text-align:right}
+.history-score strong{color:var(--green);font:800 21px Manrope,sans-serif;letter-spacing:-.6px}
+.history-score strong small{font-size:10px;color:var(--muted);font-weight:700}
+.history-score>span{font-size:9px;color:var(--muted)}
+.history-score .history-no-score{margin:5px 0 2px}
+.history-score .record-delete-btn{margin-top:6px;padding:6px 10px;font-size:10px}
+.history-empty{padding:48px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:var(--bg);color:var(--muted)}
+.history-empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:var(--surface);font-size:26px}
+.history-empty h3{margin:0 0 6px;color:var(--ink);font:800 14px Manrope,sans-serif}
+.history-empty p{max-width:410px;margin:0 auto;font-size:11px;line-height:1.7}
+.history-footnote{margin:13px 3px 0;color:var(--muted);font-size:9px;line-height:1.6}
+body.dark-theme .history-hero{background:linear-gradient(115deg,#1b2c45,#202d43 58%,#1b2940);border-color:rgba(130,165,220,.18)}
+body.dark-theme .history-hero h1{color:#edf3ff}body.dark-theme .history-hero p{color:#b8c6dc}body.dark-theme .history-hero-note{background:rgba(255,255,255,.06);color:#c6d6ef;border-color:rgba(180,200,230,.14)}
+body.dark-theme .history-hero-art{background:linear-gradient(145deg,#293b58,#1c2b42);border-color:rgba(180,200,230,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+body.dark-theme .history-stat-blue .history-stat-icon{background:#263b5c;color:#9bbaff}body.dark-theme .history-stat-green .history-stat-icon{background:#203e37;color:#82c9a8}body.dark-theme .history-stat-violet .history-stat-icon{background:#352e50;color:#b9a7ff}body.dark-theme .history-stat-amber .history-stat-icon{background:#493b29;color:#e7bc79}
+@media(max-width:900px){.history-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.history-hero-art{margin-right:4px}}
+@media(max-width:620px){.history-hero{min-height:0;padding:24px 20px;border-radius:19px}.history-hero-art{width:85px;height:85px;margin:0;border-radius:27px}.history-hero-art div{font-size:42px}.history-hero-art>span{top:9px;left:12px}.history-hero-art i{right:10px;bottom:10px}.history-hero p{font-size:11px}.history-section-heading{align-items:flex-start;flex-direction:column;gap:8px}.history-private-label{font-size:9px}.history-overview{gap:9px}.history-stat{padding:13px 10px;gap:9px}.history-stat-icon{width:36px;height:36px;border-radius:11px;font-size:17px}.history-stat strong{font-size:20px}.history-stat-copy>span{font-size:8px}.history-list-panel{padding:15px;border-radius:17px}.history-list-heading{align-items:flex-start}.history-list-heading h2{font-size:17px}.history-toolbar{align-items:stretch;flex-direction:column;padding:9px}.history-filter-label{justify-content:space-between}.history-record{align-items:flex-start;padding:13px;gap:10px}.history-record-main{gap:10px}.history-mood-icon{width:39px;height:39px;border-radius:12px;font-size:20px}.history-record-title{display:block}.history-record-date{display:block;margin-top:4px;font-size:9px}.history-score{min-width:74px;padding-left:9px}.history-score strong{font-size:18px}.history-score .record-delete-btn{padding:6px 8px}.history-record-chips{gap:4px}.history-chip{font-size:8px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.history-stat,.history-record{transition:none}}
+
 </style>
 </head>
 <body>
@@ -899,7 +964,7 @@ body.dark-theme .mm-confirm-dialog h3{color:var(--text)}
   <p class="footer-note">Assistant and emotion labels are rule-based reflections, not a generative AI model or clinical analysis. Voice and facial analysis are intentionally not activated.</p>
 </div></div>
 </section>
-      <section class="page" id="page-history" aria-label="Recent history"><div class="page-heading"><span class="eyebrow">YOUR WELLNESS RECORDS</span><h1>Recent History</h1><p>Review your check-ins and follow how your wellbeing has changed over time.</p></div><div class="history-overview" id="historyOverview"></div><div class="history-toolbar"><label class="history-search">⌕ <input type="search" id="historySearch" placeholder="Search mood or trigger…" aria-label="Search recent history"></label><select id="historyPeriod" aria-label="Filter history"><option value="all">All records</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="history-records" id="historyRecords"></div></section>
+      <section class="page history-page" id="page-history" aria-label="Recent history"><div class="history-hero"><div class="history-hero-copy"><span class="eyebrow">YOUR WELLNESS JOURNEY</span><h1>Recent History</h1><p>A clear view of your check-ins, moods and reflections — all in one place.</p><div class="history-hero-note"><span class="history-live-dot"></span> Your personal wellness timeline</div></div><div class="history-hero-art" aria-hidden="true"><span>✦</span><div>◷</div><i>●</i></div></div><div class="history-section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Your activity summary</h2></div><span class="history-private-label">🔒 Private to your account</span></div><div class="history-overview" id="historyOverview"></div><div class="history-list-panel"><div class="history-list-heading"><div><span class="eyebrow">YOUR TIMELINE</span><h2>Wellness check-ins</h2><p>Search, filter or remove an individual record.</p></div><span class="history-count" id="historyCount">0 records</span></div><div class="history-toolbar"><label class="history-search"><span aria-hidden="true">⌕</span><input type="search" id="historySearch" placeholder="Search moods, notes or triggers…" aria-label="Search recent history"></label><label class="history-filter-label"><span>Show</span><select id="historyPeriod" aria-label="Filter history"><option value="all">All records</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label></div><div class="history-records" id="historyRecords" aria-live="polite"></div></div><p class="history-footnote">Your check-ins are self-reflections, not a medical assessment or diagnosis.</p></section>
       <section class="page" id="page-profile">
         <div class="page-heading"><div class="eyebrow">YOUR ACCOUNT</div><h1>Your profile & preferences.</h1><p>Keep your personal details and app appearance in one place.</p></div>
         <div class="profile-layout">
