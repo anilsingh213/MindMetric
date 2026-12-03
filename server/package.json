@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "check": "node --check src/server.js && node --check src/config/db.js && node --check src/middleware/auth.js && node --check src/models/User.js && node --check src/models/StressAssessment.js && node --check src/models/JournalEntry.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js && node --check src/routes/profile.js && node --check src/models/RelaxationActivity.js && node --check src/routes/relaxation.js"
+    "check": "node --check src/server.js && node --check src/config/db.js && node --check src/middleware/auth.js && node --check src/models/User.js && node --check src/models/StressAssessment.js && node --check src/models/JournalEntry.js && node --check src/routes/auth.js && node --check src/routes/checkins.js && node --check src/routes/journal.js && node --check src/routes/insights.js && node --check src/routes/profile.js && node --check src/models/RelaxationActivity.js && node --check src/routes/relaxation.js && node --check src/models/GamePlay.js && node --check src/routes/games.js"
   },
   "engines": {
     "node": ">=20"
