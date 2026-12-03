@@ -167,7 +167,28 @@ router.post('/reset-password', resetLimiter, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-router.get('/me', requireAuth, (req, res) => res.json({ user: publicUser(req.user) }));
+// Session discovery is a normal public check: an anonymous visitor is not an API error.
+router.get('/me', async (req, res, next) => {
+  try {
+    const token = req.cookies?.mindmetric_token;
+    if (!token) return res.json({ user: null, authenticated: false });
+
+    let payload;
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (_) {
+      return res.json({ user: null, authenticated: false });
+    }
+
+    const user = await User.findById(payload.sub).select('_id name email +sessionVersion');
+    if (!user || (payload.ver || 0) !== (user.sessionVersion || 0)) {
+      return res.json({ user: null, authenticated: false });
+    }
+    return res.json({ user: publicUser(user), authenticated: true });
+  } catch (error) {
+    next(error);
+  }
+});
 
 router.post('/logout', (req, res) => {
   const options = cookieOptions();
