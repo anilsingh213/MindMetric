@@ -116,6 +116,8 @@ function initPuzzle(){const a=[1,2,3,4,5,6,7,8,0],difficulty=host().querySelecto
 document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;const pageNav=target?.closest('[data-page]');if(pageNav&&pageNav.dataset.page!=='gamezone'&&current&&started){finish(false,false);current=null;}const nav=target?.closest('[data-page="gamezone"]');if(nav){setTimeout(()=>{if(!host())return;renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())},0)}},{capture:true});
 const gamePage=document.getElementById('page-gamezone');
 if(gamePage&&'MutationObserver'in window){const gamePageObserver=new MutationObserver(()=>{if(gamePage.classList.contains('active')&&host()?.querySelector('.gz-loading')){renderHome();loadHistory().then(()=>{if(gamePage.classList.contains('active'))renderHome()}).catch(()=>renderHome())}});gamePageObserver.observe(gamePage,{attributes:true,attributeFilter:['class']});}
-if(gamePage?.classList.contains('active')){renderHome();loadHistory().then(()=>{if(gamePage.classList.contains('active'))renderHome()}).catch(()=>renderHome())}
+// Render the game catalogue immediately, even when this page is initially hidden.
+try{renderHome()}catch(error){console.error('Game Zone render failed:',error);const root=host();if(root)root.innerHTML='<div class="gz-empty">Games could not be displayed. Please refresh this page.</div>'}
+loadHistory().then(()=>{if(gamePage?.classList.contains('active'))renderHome()}).catch(()=>{if(gamePage?.classList.contains('active'))renderHome()})
 window.addEventListener('mindmetric:session',()=>{if(document.getElementById('page-gamezone')?.classList.contains('active')){renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())}});
 })();
