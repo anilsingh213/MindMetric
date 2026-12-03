@@ -1090,6 +1090,28 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
               <button class="logout-button" type="button" id="profileLogout">Log out of MindMetric</button>
               <p class="profile-privacy">If you are using guest mode, your profile details stay in this browser only. Sign in to sync profile details to your account.</p>
             </section>
+
+            <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">◐</span><div><h3>Accessibility & comfort</h3><p>Adjust the interface to suit your reading and viewing preferences.</p></div></div>
+              <div class="settings-row"><div><strong>Text size</strong><small>Change reading size across the app.</small></div><select id="mmFontSize"><option value="normal">Default</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
+              <div class="settings-row"><div><strong>Reduce animations</strong><small>Limit transitions and motion effects.</small></div><label class="mm-switch"><input id="mmReduceMotion" type="checkbox"><span></span></label></div>
+              <div class="settings-row"><div><strong>Compact layout</strong><small>Show more content with tighter spacing.</small></div><label class="mm-switch"><input id="mmCompact" type="checkbox"><span></span></label></div>
+              <div class="settings-row"><div><strong>High contrast</strong><small>Strengthen borders and text contrast.</small></div><label class="mm-switch"><input id="mmHighContrast" type="checkbox"><span></span></label></div>
+            </section>
+            <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">♧</span><div><h3>Gentle reminders</h3><p>Optional daily check-in reminders on this device.</p></div></div>
+              <div class="settings-row"><div><strong>Daily reminder</strong><small>Works while MindMetric is open and notifications are allowed.</small></div><label class="mm-switch"><input id="mmReminderEnabled" type="checkbox"><span></span></label></div>
+              <div class="settings-row"><div><strong>Reminder time</strong><small>Choose a time that suits your routine.</small></div><input id="mmReminderTime" type="time" value="20:00"></div>
+              <div class="settings-actions"><button class="primary-btn" id="mmSaveReminder" type="button">Save reminder</button><button class="secondary-btn" id="mmTestNotification" type="button">Send test</button></div><p class="settings-feedback" id="mmReminderStatus" role="status" aria-live="polite">Notifications are optional. You can turn them off at any time.</p>
+            </section>
+            <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">⇩</span><div><h3>Your data & privacy</h3><p>Keep a copy of the information currently available to your account or this device.</p></div></div>
+              <div class="settings-row"><div><strong>Export my data</strong><small>Download available profile, check-in, journal and relaxation records.</small></div><button class="secondary-btn" id="mmExportData" type="button">Export data</button></div>
+              <div class="settings-row"><div><strong>Reset appearance</strong><small>Restore default theme and accessibility preferences. Records stay untouched.</small></div><button class="secondary-btn" id="mmResetAppearance" type="button">Reset</button></div>
+              <p class="settings-feedback">Export creates a JSON file on your device. It does not share your information with anyone.</p>
+            </section>
+            <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">✦</span><div><h3>MindMetric experience</h3><p>Your personal reflection space, designed around privacy and everyday wellbeing.</p></div></div>
+              <div class="settings-info-row"><span>App</span><strong>MindMetric</strong></div><div class="settings-info-row"><span>Storage</span><strong id="mmStorageLabel">Checking…</strong></div><div class="settings-info-row"><span>Notifications</span><strong id="mmNotificationLabel">Checking…</strong></div>
+              <p class="settings-feedback">MindMetric offers self-reflection tools, not medical diagnosis or emergency support.</p>
+            </section>
+
 </div></section>
     </main>
   </div>
@@ -1413,6 +1435,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
 </script>
 
 <script src="./mindmetric-features.js?v=22"></script>
+<script src="./mindmetric-settings.js?v=1"></script>
 <script>
 (() => {
   const body = document.body;
