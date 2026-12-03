@@ -378,6 +378,7 @@ document.addEventListener('click',async e=>{
 },true);
 function renderRecentHistory(){
  const host=$('#historyRecords'),overview=$('#historyOverview');if(!host||!overview)return;
+ if(!account()){let changed=false;checkins.forEach((x,i)=>{if(!x._id&&!x._localId){x._localId='legacy-'+dt(x).getTime()+'-'+i;changed=true;}});if(changed){const stored=read();stored.checkins=checkins;write(stored);}}
  const rows=[...checkins].filter(x=>Number.isFinite(dt(x).getTime())).sort((a,b)=>dt(b)-dt(a));
  const week=rows.filter(x=>Date.now()-dt(x).getTime()>=0&&Date.now()-dt(x).getTime()<=7*86400000).length;
  const scores=rows.map(score).filter(n=>Number.isFinite(n)&&n>0),avg=scores.length?average(scores):'—';
