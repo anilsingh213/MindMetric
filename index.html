@@ -993,6 +993,29 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
         min-width: 0 !important;
       }
     }
+    /* Final desktop sidebar lock: viewport-fixed and deliberately non-scrollable. */
+    @media (min-width: 851px) {
+      html body.mm-app-active .app .shell > .sidebar {
+        position: fixed !important;
+        inset: 26px auto 26px max(34px, calc((100vw - 1600px) / 2 + 34px)) !important;
+        width: 260px !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: hidden !important;
+        overflow-y: hidden !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: none !important;
+        align-self: auto !important;
+        z-index: 100 !important;
+      }
+      html body.mm-app-active .app .shell > .sidebar * {
+        overscroll-behavior: none !important;
+      }
+      html body.mm-app-active .app .shell > .main {
+        grid-column: 2 !important;
+        margin-left: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
