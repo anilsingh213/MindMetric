@@ -1433,15 +1433,14 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     }
     try {
       const response = await fetch(API + '/me', { credentials: 'include' });
-      if (response.ok) {
-        const data = await response.json();
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.user) {
         enterApp(data.user);
         return;
       }
-      if (response.status === 401 || response.status === 403) {
-        sessionStorage.removeItem('mindmetric_mode');
-        sessionStorage.removeItem('mindmetric_user');
-      }
+      // No saved session is the normal state for a visitor, not an authentication error.
+      sessionStorage.removeItem('mindmetric_mode');
+      sessionStorage.removeItem('mindmetric_user');
     } catch (_) {
       if (sessionStorage.getItem('mindmetric_mode') === 'account') {
         let cached = null;
