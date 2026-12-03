@@ -113,7 +113,9 @@ function initPuzzle(){const a=[1,2,3,4,5,6,7,8,0],difficulty=host().querySelecto
   };
  });
 }
-document.addEventListener('click',e=>{const pageNav=e.target.closest('[data-page]');if(pageNav&&pageNav.dataset.page!=='gamezone'&&current&&started){finish(false,false);current=null;}const nav=e.target.closest('[data-page="gamezone"]');if(nav)setTimeout(async()=>{if(!host())return;await loadHistory();renderHome()},0)},{capture:true});
-const gamePage=document.getElementById('page-gamezone');if(gamePage&&'MutationObserver'in window){const gamePageObserver=new MutationObserver(()=>{if(gamePage.classList.contains('active')&&host()?.querySelector('.gz-loading'))loadHistory().then(renderHome).catch(()=>renderHome())});gamePageObserver.observe(gamePage,{attributes:true,attributeFilter:['class']});}if(gamePage?.classList.contains('active'))loadHistory().then(renderHome).catch(()=>renderHome());
-window.addEventListener('mindmetric:session',()=>{if(document.getElementById('page-gamezone')?.classList.contains('active')){loadHistory().then(renderHome)}});
+document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;const pageNav=target?.closest('[data-page]');if(pageNav&&pageNav.dataset.page!=='gamezone'&&current&&started){finish(false,false);current=null;}const nav=target?.closest('[data-page="gamezone"]');if(nav){setTimeout(()=>{if(!host())return;renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())},0)}},{capture:true});
+const gamePage=document.getElementById('page-gamezone');
+if(gamePage&&'MutationObserver'in window){const gamePageObserver=new MutationObserver(()=>{if(gamePage.classList.contains('active')&&host()?.querySelector('.gz-loading')){renderHome();loadHistory().then(()=>{if(gamePage.classList.contains('active'))renderHome()}).catch(()=>renderHome())}});gamePageObserver.observe(gamePage,{attributes:true,attributeFilter:['class']});}
+if(gamePage?.classList.contains('active')){renderHome();loadHistory().then(()=>{if(gamePage.classList.contains('active'))renderHome()}).catch(()=>renderHome())}
+window.addEventListener('mindmetric:session',()=>{if(document.getElementById('page-gamezone')?.classList.contains('active')){renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())}});
 })();
