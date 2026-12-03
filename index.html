@@ -1431,22 +1431,19 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
       if (!resetToken || !resetEmail) showMessage('This reset link looks incomplete. Request a new one.');
       return;
     }
-    try {
-      const response = await fetch(API + '/me', { credentials: 'include' });
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && data.user) {
-        enterApp(data.user);
+    // Restore the signed-in view from this tab's session cache.
+    // Do not call /api/auth/me on every page load: anonymous visitors have no
+    // session cookie, and older Render deployments respond with a noisy 401.
+    const savedMode = sessionStorage.getItem('mindmetric_mode');
+    if (savedMode === 'account') {
+      let cached = null;
+      try { cached = JSON.parse(sessionStorage.getItem('mindmetric_user') || 'null'); } catch (_) {}
+      if (cached && cached.id) {
+        enterApp(cached);
         return;
       }
-      // No saved session is the normal state for a visitor, not an authentication error.
       sessionStorage.removeItem('mindmetric_mode');
       sessionStorage.removeItem('mindmetric_user');
-    } catch (_) {
-      if (sessionStorage.getItem('mindmetric_mode') === 'account') {
-        let cached = null;
-        try { cached = JSON.parse(sessionStorage.getItem('mindmetric_user') || 'null'); } catch (_) {}
-        if (cached) { enterApp(cached); return; }
-      }
     }
     if (sessionStorage.getItem('mindmetric_mode') === 'guest') {
       enterApp(null, true);
@@ -1655,7 +1652,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     } catch(error) {$('#profileStatus').textContent=error.message}
     finally {button.disabled=false}
   });
-  window.addEventListener('mindmetric:session',loadProfile);
+  window.addEventListener('mindmetric:session',()=>{if(document.getElementById('page-profile')?.classList.contains('active'))loadProfile();});
   document.querySelectorAll('[data-page="profile"]').forEach(button=>button.addEventListener('click',loadProfile));
   $('#openProfile')?.addEventListener('click',loadProfile);
   // Profile data is loaded only after a successful session event or opening Profile.
