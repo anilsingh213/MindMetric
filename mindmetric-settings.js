@@ -8,7 +8,7 @@ function apply(p){document.body.classList.toggle('mm-large-text',p.fontSize==='l
 function update(k,v){const p={...read(),[k]:v};save(p);apply(p);}
 const guest=()=>sessionStorage.getItem('mindmetric_mode')==='guest', api=()=>(window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com').replace(/\/$/,'');
 const status=m=>{if($('#mmReminderStatus'))$('#mmReminderStatus').textContent=m;};
-function state(){if($('#mmStorageLabel'))$('#mmStorageLabel').textContent=guest()?'Guest · this browser':sessionStorage.getItem('mindmetric_mode')==='account'?'Signed-in account':'Local preferences';if($('#mmNotificationLabel'))$('#mmNotificationLabel).textContent=!('Notification'in window)?'Not supported':Notification.permission==='granted'?'Allowed':Notification.permission==='denied'?'Blocked in browser':'Not enabled';}
+function state(){if($('#mmStorageLabel'))$('#mmStorageLabel').textContent=guest()?'Guest · this browser':sessionStorage.getItem('mindmetric_mode')==='account'?'Signed-in account':'Local preferences';if($('#mmNotificationLabel'))$('#mmNotificationLabel').textContent=!('Notification'in window)?'Not supported':Notification.permission==='granted'?'Allowed':Notification.permission==='denied'?'Blocked in browser':'Not enabled';}
 apply(read());
 $('#mmFontSize')?.addEventListener('change',e=>update('fontSize',e.target.value));
 $('#mmReduceMotion')?.addEventListener('change',e=>update('reduceMotion',e.target.checked));
