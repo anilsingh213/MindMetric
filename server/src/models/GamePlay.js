@@ -2,6 +2,8 @@ const mongoose = require('mongoose');
 const gameSessionSchema = new mongoose.Schema({
   gameId:{type:String,required:true,enum:['bubble-pop','water-ripple','breathing-bubble','color-sorting','memory-match','puzzle-challenge','connecting-dots']},
   gameName:{type:String,required:true,maxlength:80},
+  mode:{type:String,enum:['easy','medium','hard'],default:'easy'},
+  level:{type:Number,min:1,max:10,default:1},
   durationSeconds:{type:Number,required:true,min:0,max:86400},
   score:{type:Number,default:null,min:0},
   completed:{type:Boolean,default:false},
