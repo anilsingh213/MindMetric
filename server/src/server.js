@@ -16,6 +16,7 @@ const behaviorRoutes = require('./routes/behavior');
 const gameRoutes = require('./routes/games');
 const dashboardRoutes = require('./routes/dashboard');
 const settingsRoutes = require('./routes/settings');
+const apiInfoRoutes = require('./routes/apiInfo');
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -48,14 +49,21 @@ app.use('/api', rateLimit({
 }));
 app.use('/api/auth', authRoutes);
 app.use('/api/checkins', checkInRoutes);
+// Domain-friendly aliases keep the same validated assessment schema and user-owned records.
+app.use('/api/assessments', checkInRoutes);
+app.use('/api/mood', checkInRoutes);
+app.use('/api/sleep', checkInRoutes);
+app.use('/api/lifestyle', checkInRoutes);
 app.use('/api/journal', journalRoutes);
 app.use('/api/insights', insightRoutes);
+app.use('/api/progress', insightRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/relaxation', relaxationRoutes);
 app.use('/api/behavior', behaviorRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api', apiInfoRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));
 
