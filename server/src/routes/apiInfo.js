@@ -26,7 +26,7 @@ const endpoints = [
   ]},
   { module: 'Insights and progress', basePath: '/api/insights', access: 'Authenticated', routes: [
     ['GET', '/api/insights/weekly', 'Load weekly insights and correlations'],
-    ['GET', '/api/progress', 'Load the weekly progress/insights resource'],
+    ['GET', '/api/progress/weekly', 'Load the weekly progress/insights resource'],
     ['GET', '/api/behavior/summary', 'Load 30-day app activity summary'],
     ['POST', '/api/behavior/event', 'Record an in-app activity event']
   ]},
@@ -97,7 +97,7 @@ router.get('/openapi.json', (req, res) => {
       '/api/sleep': { get: { tags: ['Mood, sleep and lifestyle'], summary: 'List sleep-related check-ins', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Assessment list' } } }, post: { tags: ['Mood, sleep and lifestyle'], summary: 'Create sleep-related check-in', security: [{ sessionCookie: [] }], responses: { '201': { description: 'Check-in created' } } } },
       '/api/lifestyle': { get: { tags: ['Mood, sleep and lifestyle'], summary: 'List lifestyle check-ins', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Assessment list' } } }, post: { tags: ['Mood, sleep and lifestyle'], summary: 'Create lifestyle check-in', security: [{ sessionCookie: [] }], responses: { '201': { description: 'Check-in created' } } } },
       '/api/insights/weekly': { get: { tags: ['Insights and progress'], summary: 'Get weekly insights', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Weekly insights' } } } },
-      '/api/progress': { get: { tags: ['Insights and progress'], summary: 'Get weekly progress', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Weekly progress' } } } },
+      '/api/progress/weekly': { get: { tags: ['Insights and progress'], summary: 'Get weekly progress', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Weekly progress' } } } },
       '/api/journal': {
         get: { tags: ['Journal'], summary: 'List journal entries', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Journal entries' } } },
         post: { tags: ['Journal'], summary: 'Create journal entry', security: [{ sessionCookie: [] }], responses: { '201': { description: 'Journal entry created' }, '400': { description: 'Invalid input' } } }
