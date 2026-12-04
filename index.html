@@ -1345,17 +1345,28 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   const toast=(message)=>{const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)};
   const go=(page)=>{
     const target=$('#page-'+page);
-    if(!target)return;
-    $$('.page').forEach(p=>{p.classList.toggle('active',p===target);p.setAttribute('aria-hidden',p===target?'false':'true');});
-    $$('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+    if(!target){console.warn('MindMetric: page not found:',page);return false;}
+    $('.page').forEach(p=>{
+      const active=p===target;
+      p.classList.toggle('active',active);
+      p.setAttribute('aria-hidden',active?'false':'true');
+      p.inert=!active;
+    });
+    $('[data-page]').forEach(b=>{
+      const active=b.dataset.page===page;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-current',active?'page':'false');
+    });
     try{sessionStorage.setItem('mindmetric_active_page',page);}catch(_){}
     document.documentElement.style.scrollBehavior='auto';
-    document.documentElement.scrollTop=0;
-    document.body.scrollTop=0;
-    window.scrollTo(0,0);
-    requestAnimationFrame(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);});
+    window.scrollTo({top:0,left:0,behavior:'instant'});
     target.scrollTop=0;
-};
+    requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
+    if(page==='insights')document.dispatchEvent(new CustomEvent('mindmetric:page-open',{detail:{page:'insights'}}));
+    if(page==='history')document.dispatchEvent(new CustomEvent('mindmetric:page-open',{detail:{page:'history'}}));
+    return true;
+  };
+  window.mindmetricNavigate=go;
   $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
   $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
   const panel=$('#checkinPanel');let selectedMood=null,checkins=0;
