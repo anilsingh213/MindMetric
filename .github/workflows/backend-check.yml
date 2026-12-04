@@ -6,10 +6,14 @@ on:
     paths:
       - 'server/**'
       - 'index.html'
+      - 'game-zone.js'
+      - 'mindmetric-arcade.css'
       - '.github/workflows/backend-check.yml'
   pull_request:
     paths:
       - 'server/**'
+      - 'game-zone.js'
+      - 'mindmetric-arcade.css'
       - '.github/workflows/backend-check.yml'
   workflow_dispatch:
 
@@ -30,6 +34,8 @@ jobs:
         run: npm install --ignore-scripts
       - name: Check backend JavaScript syntax
         run: npm run check
+      - name: Check arcade JavaScript syntax
+        run: node --check ../game-zone.js
       - name: Check frontend JavaScript syntax
         run: |
           python - <<'PY'
