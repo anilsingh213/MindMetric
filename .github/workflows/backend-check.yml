@@ -6,10 +6,14 @@ on:
     paths:
       - 'server/**'
       - 'index.html'
+      - 'game-zone.js'
+      - 'mindmetric-arcade.css'
       - '.github/workflows/backend-check.yml'
   pull_request:
     paths:
       - 'server/**'
+      - 'game-zone.js'
+      - 'mindmetric-arcade.css'
       - '.github/workflows/backend-check.yml'
   workflow_dispatch:
 
