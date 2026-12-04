@@ -11,3 +11,8 @@
 @media(max-width:900px){.mm-arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-game-layout{grid-template-columns:1fr}.mm-game-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mm-game-board{min-height:390px}}
 @media(max-width:600px){.mm-arcade-head{display:block}.mm-arcade-exit{margin-top:18px}.mm-arcade-stats{grid-template-columns:repeat(2,1fr);gap:9px}.mm-arcade-stats article{padding:14px}.mm-arcade-stats b{font-size:24px}.mm-arcade-grid{grid-template-columns:1fr}.mm-game-art{height:115px}.mm-mode-grid{grid-template-columns:1fr}.mm-level-grid{grid-template-columns:repeat(5,1fr)}.mm-setup-foot{align-items:flex-start;flex-direction:column}.mm-game-screen{padding:12px}.mm-game-board{min-height:420px}.mm-game-side{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-audio-panel{grid-column:1/-1}.mm-game-controls .mm-control{flex:1}.mm-game-title h1{font-size:22px}.mm-water-surface{height:230px}.mm-game-header{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){#mmArcade *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+#mmArcade[hidden]{display:none!important}
+.mm-bubble-board.mode-easy{background:radial-gradient(circle at 50% 20%,#315b75,#15263d 75%)}
+.mm-bubble-board.mode-medium{background:radial-gradient(circle at 50% 20%,#3c326f,#191b3e 75%)}
+.mm-bubble-board.mode-hard{background:radial-gradient(circle at 50% 20%,#74365e,#24152f 75%)}
