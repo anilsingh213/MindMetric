@@ -98,7 +98,7 @@ function endBubble(won,exit=false){
  const field=bpRoot().querySelector('.bp-screen');if(!field)return;
  field.innerHTML='<div class="bp-result"><div class="bp-celebrate">'+(won?'✨ 🫧 ✨':'🌿')+'</div><small>'+(won?'LEVEL COMPLETE':'TIME IS UP')+'</small><h2>'+(won?'Beautifully done!':'Nice try. Take a breath.')+'</h2><p>'+(won?'You popped '+bp.hits+' bubbles and reached your target.':'You popped '+bp.hits+' of '+target+' bubbles. Every little break counts.')+'</p><div class="bp-result-score">Score <b>'+bp.score+'</b></div><div class="bp-result-actions">'+(won&&bp.level<10?'<button class="gz-play" id="bpNext">Next Level →</button>':'')+'<button class="gz-control" id="bpAgain">Play Again</button><button class="gz-control" id="bpReturn">Game Zone</button></div></div>';
  bpRoot().querySelector('#bpAgain').onclick=()=>startBubbleLevel(bp.mode,bp.level);
- bpRoot().querySelector('#bpReturn').onclick=()=>{current=null;renderHome()};
+ bpRoot().querySelector('#bpReturn').onclick=()=>{bpRoot().remove();current=null;renderHome()};
  bpRoot().querySelector('#bpNext')?.addEventListener('click',()=>startBubbleLevel(bp.mode,next));
 }
 function renderGame(){const g=current;host().innerHTML='<div class="gz-game-shell">'+controls(g)+'<div class="gz-playfield" id="gzField">'+gameMarkup(g.id)+'</div><div class="gz-game-footer"><span id="gzScore">Score: 0</span><span id="gzLevel">Level 1</span></div><p class="gz-status" id="gzStatus">Enjoy the moment.</p></div><div class="gz-status-toast" role="status" hidden></div>';bindControls();bindGame(g.id);updateClock()}
