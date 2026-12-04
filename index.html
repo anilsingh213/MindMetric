@@ -1885,18 +1885,16 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   const pageIds=()=>Array.from(document.querySelectorAll('.page[id^="page-"]')).map(x=>x.id.replace('page-',''));
   function addBackControls(){
     document.querySelectorAll('.page[id^="page-"]').forEach(page=>{
-      // Game Zone has its own in-game Exit/Back controls. A page-level Back
-      // here incorrectly navigates away to Home while a game is open.
-      if(page.id==='page-gamezone'){
-        page.querySelectorAll(':scope > .mm-page-back').forEach(button=>button.remove());
-        return;
-      }
       if(page.querySelector(':scope > .mm-page-back')) return;
       const btn=document.createElement('button');
       btn.type='button';btn.className='mm-page-back';btn.innerHTML='<span aria-hidden="true">←</span> Back';
       btn.setAttribute('aria-label','Go back to the previous section');
       btn.addEventListener('click',()=>{
         const current=page.id.replace('page-','');
+        if(current==='gamezone' && typeof window.mindmetricGameZoneBack==='function' && window.mindmetricGameZoneBack()){
+          window.scrollTo({top:0,behavior:'smooth'});
+          return;
+        }
         let previous=sessionStorage.getItem('mindmetric_previous_page');
         if(!previous||previous===current||!document.getElementById('page-'+previous)) previous='home';
         if(current==='home') previous='home';
