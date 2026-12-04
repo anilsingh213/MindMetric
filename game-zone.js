@@ -59,23 +59,24 @@ function startBubbleLevel(mode,level){
  bp={...bp,mode,level,score:0,hits:0,remaining:Math.max(25,bpConfig[mode].time-(level-1)*2),paused:false,finished:false,raf:0,clock:0,last:0,lastSpawn:0,combo:0,bubbles:[]};
  gameState={score:0,level};renderBubbleScreen();bp.clock=setInterval(()=>{if(bp.paused||bp.finished)return;bp.remaining--;elapsed++;const t=host().querySelector('#bpTimer');if(t)t.textContent=bp.remaining+'s';const bar=host().querySelector('#bpTimeFill');if(bar)bar.style.width=(bp.remaining/Math.max(1,bpConfig[mode].time-(level-1)*2)*100)+'%';if(bp.remaining<=0)endBubble(false)},1000);bp.last=performance.now();bp.raf=requestAnimationFrame(bubbleFrame);playTone(620,.08);
 }
+function bpRoot(){let el=document.getElementById('bpOverlay');if(!el){el=document.createElement('div');el.id='bpOverlay';document.body.appendChild(el)}return el}
 function renderBubbleScreen(){
  const cfg=bpConfig[bp.mode];
- host().innerHTML='<div class="bp-screen"><header><button class="gz-control" id="bpExit">← Exit</button><div><small>MINDMETRIC ARCADE</small><b>🫧 Bubble Pop</b></div><button class="gz-control" id="bpFull">⛶ Fullscreen</button></header><div class="bp-hud"><div><small>DIFFICULTY</small><b>'+bp.mode.toUpperCase()+'</b></div><div><small>LEVEL</small><b>'+bp.level+' / 10</b></div><div><small>SCORE</small><b id="bpScore">0</b></div><div><small>BEST</small><b>'+(bpMode(bp.mode).best||0)+'</b></div><div><small>TIME</small><b id="bpTimer">'+bp.remaining+'s</b></div></div><div class="bp-progress"><i id="bpTimeFill" style="width:100%"></i></div><div class="bp-stage" id="bpStage"><div class="bp-stage-label"><b>POP THE BUBBLES</b><span id="bpCombo">Combo ×0</span></div><div class="bp-target">Target: <b>'+Math.max(8,cfg.goal+(bp.level-1)*2)+'</b> bubbles</div></div><div class="bp-controls"><button class="gz-control primary" id="bpPause">Ⅱ Pause</button><button class="gz-control" id="bpRestart">↻ Restart</button><button class="gz-control" id="bpSound">'+(bp.audioOn?'♫ Sound ON':'♫ Sound OFF')+'</button></div><p class="bp-tip">Tap the floating bubbles · golden bubbles give bonus points · avoid red hazards in Expert mode.</p></div>';
- host().querySelector('#bpPause').onclick=toggleBubblePause;
- host().querySelector('#bpRestart').onclick=()=>{if(confirm('Restart this Bubble Pop level?'))startBubbleLevel(bp.mode,bp.level)};
- host().querySelector('#bpExit').onclick=()=>{if(confirm('Exit Bubble Pop and return to Game Zone?'))endBubble(false,true)};
- host().querySelector('#bpFull').onclick=()=>{const el=host().querySelector('.bp-screen');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
- host().querySelector('#bpSound').onclick=()=>{bp.audioOn=!bp.audioOn;sound=bp.audioOn;host().querySelector('#bpSound').textContent=bp.audioOn?'♫ Sound ON':'♫ Sound OFF';playTone(500,.06)};
+ bpRoot().innerHTML='<div class="bp-screen"><header><button class="gz-control" id="bpExit">← Exit</button><div><small>MINDMETRIC ARCADE</small><b>🫧 Bubble Pop</b></div><button class="gz-control" id="bpFull">⛶ Fullscreen</button></header><div class="bp-hud"><div><small>DIFFICULTY</small><b>'+bp.mode.toUpperCase()+'</b></div><div><small>LEVEL</small><b>'+bp.level+' / 10</b></div><div><small>SCORE</small><b id="bpScore">0</b></div><div><small>BEST</small><b>'+(bpMode(bp.mode).best||0)+'</b></div><div><small>TIME</small><b id="bpTimer">'+bp.remaining+'s</b></div></div><div class="bp-progress"><i id="bpTimeFill" style="width:100%"></i></div><div class="bp-stage" id="bpStage"><div class="bp-stage-label"><b>POP THE BUBBLES</b><span id="bpCombo">Combo ×0</span></div><div class="bp-target">Target: <b>'+Math.max(8,cfg.goal+(bp.level-1)*2)+'</b> bubbles</div></div><div class="bp-controls"><button class="gz-control primary" id="bpPause">Ⅱ Pause</button><button class="gz-control" id="bpRestart">↻ Restart</button><button class="gz-control" id="bpSound">'+(bp.audioOn?'♫ Sound ON':'♫ Sound OFF')+'</button></div><p class="bp-tip">Tap the floating bubbles · golden bubbles give bonus points · avoid red hazards in Expert mode.</p></div>';
+ bpRoot().querySelector('#bpPause').onclick=toggleBubblePause;
+ bpRoot().querySelector('#bpRestart').onclick=()=>{if(confirm('Restart this Bubble Pop level?'))startBubbleLevel(bp.mode,bp.level)};
+ bpRoot().querySelector('#bpExit').onclick=()=>{if(confirm('Exit Bubble Pop and return to Game Zone?'))endBubble(false,true)};
+ bpRoot().querySelector('#bpFull').onclick=()=>{const el=bpRoot().querySelector('.bp-screen');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+ bpRoot().querySelector('#bpSound').onclick=()=>{bp.audioOn=!bp.audioOn;sound=bp.audioOn;bpRoot().querySelector('#bpSound').textContent=bp.audioOn?'♫ Sound ON':'♫ Sound OFF';playTone(500,.06)};
 }
-function toggleBubblePause(){if(bp.finished)return;bp.paused=!bp.paused;host().querySelector('#bpPause').textContent=bp.paused?'▶ Resume':'Ⅱ Pause';host().querySelector('#bpStage').classList.toggle('paused',bp.paused);if(bp.paused){cancelAnimationFrame(bp.raf)}else{bp.last=performance.now();bp.raf=requestAnimationFrame(bubbleFrame)}}
+function toggleBubblePause(){if(bp.finished)return;bp.paused=!bp.paused;bpRoot().querySelector('#bpPause').textContent=bp.paused?'▶ Resume':'Ⅱ Pause';bpRoot().querySelector('#bpStage').classList.toggle('paused',bp.paused);if(bp.paused){cancelAnimationFrame(bp.raf)}else{bp.last=performance.now();bp.raf=requestAnimationFrame(bubbleFrame)}}
 function bubbleFrame(now){
  if(bp.paused||bp.finished)return;
- const stage=host().querySelector('#bpStage');if(!stage)return;
+ const stage=bpRoot().querySelector('#bpStage');if(!stage)return;
  const cfg=bpConfig[bp.mode],rect=stage.getBoundingClientRect();
  if(now-bp.lastSpawn>Math.max(250,cfg.spawn-(bp.level-1)*35)){bp.lastSpawn=now;spawnBubblePop(stage,rect,cfg)}
  const dt=Math.min(2,(now-bp.last)/16.67||1);bp.last=now;
- bp.bubbles=bp.bubbles.filter(o=>{o.y-=o.speed*dt;o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0)';if(o.y<-o.size){o.el.remove();bp.combo=0;const c=host().querySelector('#bpCombo');if(c)c.textContent='Combo ×0';return false}return true});
+ bp.bubbles=bp.bubbles.filter(o=>{o.y-=o.speed*dt;o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0)';if(o.y<-o.size){o.el.remove();bp.combo=0;const c=bpRoot().querySelector('#bpCombo');if(c)c.textContent='Combo ×0';return false}return true});
  bp.raf=requestAnimationFrame(bubbleFrame);
 }
 function spawnBubblePop(stage,rect,cfg){
@@ -87,18 +88,18 @@ function spawnBubblePop(stage,rect,cfg){
  bp.hits++;bp.combo++;const points=(bonus?5:1)+Math.min(6,Math.floor(bp.combo/4));bp.score+=points;playTone(bonus?880:540,.07);const pop=document.createElement('span');pop.className='bp-points';pop.textContent='+'+points;pop.style.left=(x+size/2)+'px';pop.style.top=(y+size/2)+'px';stage.append(pop);el.classList.add('pop');setTimeout(()=>{el.remove();pop.remove()},230);bp.bubbles=bp.bubbles.filter(b=>b.el!==el);updateBubbleScore();if(bp.hits>=Math.max(8,cfg.goal+(bp.level-1)*2))endBubble(true)};
  stage.append(el);bp.bubbles.push({el,x,y,size,speed:cfg.speed*(.8+Math.random()*.6)*(1+(bp.level-1)*.09)});
 }
-function updateBubbleScore(){const s=host().querySelector('#bpScore'),c=host().querySelector('#bpCombo');if(s)s.textContent=bp.score;if(c)c.textContent='Combo ×'+bp.combo;const target=Math.max(8,bpConfig[bp.mode].goal+(bp.level-1)*2);const t=host().querySelector('.bp-target b');if(t)t.textContent=target}
+function updateBubbleScore(){const s=bpRoot().querySelector('#bpScore'),c=bpRoot().querySelector('#bpCombo');if(s)s.textContent=bp.score;if(c)c.textContent='Combo ×'+bp.combo;const target=Math.max(8,bpConfig[bp.mode].goal+(bp.level-1)*2);const t=bpRoot().querySelector('.bp-target b');if(t)t.textContent=target}
 function endBubble(won,exit=false){
  if(bp.finished)return;bp.finished=true;bp.paused=true;cancelAnimationFrame(bp.raf);clearInterval(bp.clock);bp.bubbles.forEach(b=>b.el.remove());bp.bubbles=[];
  if(won){const p=bpProgress(),m=p[bp.mode]||{unlocked:1,best:0,completed:[]};m.completed=[...new Set([...(m.completed||[]),bp.level])];m.best=Math.max(m.best,bp.score);m.unlocked=Math.min(10,Math.max(m.unlocked,bp.level+1));p[bp.mode]=m;try{localStorage.setItem(bpKey,JSON.stringify(p))}catch(_){}playTone(850,.22);completed=true}
  saveSession(!!won);
- if(exit){current=null;renderHome();return}
+ if(exit){bpRoot().remove();current=null;renderHome();return}
  const target=Math.max(8,bpConfig[bp.mode].goal+(bp.level-1)*2),next=Math.min(10,bp.level+1);
- const field=host().querySelector('.bp-screen');if(!field)return;
+ const field=bpRoot().querySelector('.bp-screen');if(!field)return;
  field.innerHTML='<div class="bp-result"><div class="bp-celebrate">'+(won?'✨ 🫧 ✨':'🌿')+'</div><small>'+(won?'LEVEL COMPLETE':'TIME IS UP')+'</small><h2>'+(won?'Beautifully done!':'Nice try. Take a breath.')+'</h2><p>'+(won?'You popped '+bp.hits+' bubbles and reached your target.':'You popped '+bp.hits+' of '+target+' bubbles. Every little break counts.')+'</p><div class="bp-result-score">Score <b>'+bp.score+'</b></div><div class="bp-result-actions">'+(won&&bp.level<10?'<button class="gz-play" id="bpNext">Next Level →</button>':'')+'<button class="gz-control" id="bpAgain">Play Again</button><button class="gz-control" id="bpReturn">Game Zone</button></div></div>';
- host().querySelector('#bpAgain').onclick=()=>startBubbleLevel(bp.mode,bp.level);
- host().querySelector('#bpReturn').onclick=()=>{current=null;renderHome()};
- host().querySelector('#bpNext')?.addEventListener('click',()=>startBubbleLevel(bp.mode,next));
+ bpRoot().querySelector('#bpAgain').onclick=()=>startBubbleLevel(bp.mode,bp.level);
+ bpRoot().querySelector('#bpReturn').onclick=()=>{current=null;renderHome()};
+ bpRoot().querySelector('#bpNext')?.addEventListener('click',()=>startBubbleLevel(bp.mode,next));
 }
 function renderGame(){const g=current;host().innerHTML='<div class="gz-game-shell">'+controls(g)+'<div class="gz-playfield" id="gzField">'+gameMarkup(g.id)+'</div><div class="gz-game-footer"><span id="gzScore">Score: 0</span><span id="gzLevel">Level 1</span></div><p class="gz-status" id="gzStatus">Enjoy the moment.</p></div><div class="gz-status-toast" role="status" hidden></div>';bindControls();bindGame(g.id);updateClock()}
 function gameMarkup(id){
