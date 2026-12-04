@@ -1362,10 +1362,55 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     window.scrollTo({top:0,left:0,behavior:'instant'});
     target.scrollTop=0;
     requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
-    if(page==='insights')document.dispatchEvent(new CustomEvent('mindmetric:page-open',{detail:{page:'insights'}}));
-    if(page==='history')document.dispatchEvent(new CustomEvent('mindmetric:page-open',{detail:{page:'history'}}));
+    document.dispatchEvent(new CustomEvent('mindmetric:page-open',{detail:{page}}));
+    loadMindMetricPageData(page);
     return true;
   };
+  let pageRequestController=null;
+  const pageEndpoints={
+    home:'/api/dashboard',
+    insights:'/api/insights/weekly',
+    journal:'/api/journal?limit=100',
+    toolkit:'/api/relaxation',
+    gamezone:'/api/games',
+    profile:'/api/profile',
+    settings:'/api/settings'
+  };
+  async function loadMindMetricPageData(page){
+    const mode=sessionStorage.getItem('mindmetric_mode');
+    if(mode!=='account'){
+      window.MINDMETRIC_PAGE_API_STATUS={page,mode:mode||'public',endpoint:null,source:'local-or-guest',loadedAt:new Date().toISOString()};
+      return;
+    }
+    const root=(window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com').replace(/\\/$/,'');
+    const paths=page==='history'?['/api/checkins?limit=100','/api/journal?limit=100','/api/games']:[pageEndpoints[page]];
+    if(!paths[0])return;
+    if(pageRequestController)pageRequestController.abort();
+    pageRequestController=new AbortController();
+    const controller=pageRequestController;
+    const endpoints=paths.map(path=>root+path);
+    window.MINDMETRIC_PAGE_API_STATUS={page,endpoint:endpoints.length===1?endpoints[0]:endpoints,source:'loading',loadedAt:new Date().toISOString()};
+    try{
+      const responses=await Promise.all(paths.map(path=>fetch(root+path,{credentials:'include',headers:{Accept:'application/json'},signal:controller.signal})));
+      const payloads=await Promise.all(responses.map(async response=>{
+        const data=await response.json().catch(()=>({}));
+        if(response.status===401){window.dispatchEvent(new Event('mindmetric:auth-expired'));throw new Error('Your sign-in session has expired.');}
+        if(!response.ok)throw new Error(data.message||'Could not load this page data.');
+        return data;
+      }));
+      if(controller.signal.aborted||sessionStorage.getItem('mindmetric_active_page')!==page)return;
+      const data=page==='history'?{checkIns:payloads[0].checkIns||payloads[0].assessments||[],journalEntries:payloads[1].entries||[],gameSessions:payloads[2].sessions||[]}:payloads[0];
+      window.MINDMETRIC_PAGE_DATA=window.MINDMETRIC_PAGE_DATA||{};
+      window.MINDMETRIC_PAGE_DATA[page]=data;
+      window.MINDMETRIC_PAGE_API_STATUS={page,endpoint:endpoints.length===1?endpoints[0]:endpoints,source:'server',status:'success',loadedAt:new Date().toISOString()};
+      document.dispatchEvent(new CustomEvent('mindmetric:page-data-loaded',{detail:{page,data,endpoints}}));
+    }catch(error){
+      if(error.name==='AbortError')return;
+      window.MINDMETRIC_PAGE_API_STATUS={page,endpoint:endpoints.length===1?endpoints[0]:endpoints,source:'server',status:'error',message:error.message,loadedAt:new Date().toISOString()};
+      console.warn('MindMetric page data request failed:',page,error.message);
+    }
+  }
+  window.loadMindMetricPageData=loadMindMetricPageData;
   window.mindmetricNavigate=go;
   $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
   $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
