@@ -119,3 +119,42 @@ body.mm-app-active{overflow-y:auto!important}
  .mm-page-back{margin-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.mm-page-back,.landing-cta{transition:none!important}}
+
+
+/* MindMetric professional page identity and navigation polish */
+:root{
+ --mm-page-home:#245bce;--mm-page-insights:#7254d6;--mm-page-journal:#b66b47;
+ --mm-page-toolkit:#21836a;--mm-page-history:#187f91;--mm-page-profile:#3e6fbd;--mm-page-settings:#64748b;
+}
+.page{position:relative;isolation:isolate;min-width:0}
+.page[aria-hidden="true"]{pointer-events:none}
+.page-heading{position:relative;overflow:hidden;padding:24px 26px 23px!important;border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,#fff 0%,#f8faff 100%);box-shadow:0 12px 32px rgba(16,24,40,.045)}
+.page-heading:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mm-page-accent,var(--mm-page-home))}
+.page-heading:after{content:"";position:absolute;width:150px;height:150px;right:-60px;top:-85px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mm-page-accent,var(--mm-page-home)) 18%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--mm-page-accent,var(--mm-page-home)) 4%,transparent),0 0 0 44px color-mix(in srgb,var(--mm-page-accent,var(--mm-page-home)) 3%,transparent);pointer-events:none}
+.page-heading .eyebrow{color:var(--mm-page-accent,var(--mm-page-home))!important}
+#page-home{--mm-page-accent:var(--mm-page-home)}
+#page-insights{--mm-page-accent:var(--mm-page-insights)}
+#page-journal{--mm-page-accent:var(--mm-page-journal)}
+#page-toolkit{--mm-page-accent:var(--mm-page-toolkit)}
+#page-history{--mm-page-accent:var(--mm-page-history)}
+#page-profile{--mm-page-accent:var(--mm-page-profile)}
+#page-settings{--mm-page-accent:var(--mm-page-settings)}
+#page-insights .dash-card{border-top:3px solid color-mix(in srgb,var(--mm-page-accent) 70%,white);transition:transform .2s,box-shadow .2s}
+#page-insights .dash-card:hover,#page-history .history-record:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(16,24,40,.075)}
+#page-journal .panel{border-radius:20px;box-shadow:0 12px 30px rgba(182,107,71,.055)}
+#page-profile .profile-card,#page-settings .profile-card{border-radius:20px;box-shadow:0 12px 30px rgba(62,111,189,.045)}
+#page-history .history-list-panel{border-radius:22px;box-shadow:0 12px 32px rgba(24,127,145,.055)}
+#page-toolkit .toolkit-hub-intro{border-radius:24px}
+#page-toolkit .toolkit-hub-card{transition:transform .22s,border-color .22s,box-shadow .22s}
+#page-toolkit .toolkit-hub-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(33,131,106,.11)}
+.nav button.active{position:relative}
+.nav button.active:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 4px 4px 0;background:currentColor}
+.page .panel,.page .dash-card,.page .profile-card{transition:border-color .2s,box-shadow .2s}
+.page .panel:hover,.page .profile-card:hover{border-color:color-mix(in srgb,var(--mm-page-accent,var(--mm-page-home)) 22%,var(--line))}
+@media(max-width:700px){
+ .page-heading{padding:20px 18px!important;border-radius:18px}
+ .page-heading:after{width:110px;height:110px;right:-55px;top:-65px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page .panel,.page .dash-card,.page .profile-card,#page-toolkit .toolkit-hub-card{transition:none!important}
+}
