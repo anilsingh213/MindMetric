@@ -13,3 +13,15 @@
 .bp-result{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}.bp-celebrate{font-size:55px;animation:bpFloat 1.5s infinite alternate}.bp-result>small{color:#a99bff;letter-spacing:2px;font-weight:900;margin-top:18px}.bp-result h2{font-size:clamp(28px,5vw,46px);margin:12px}.bp-result p{color:#b5c1d4;max-width:520px;line-height:1.6}.bp-result-score{margin:15px;padding:18px 35px;border-radius:17px;background:#1d2a44;color:#aebbd0}.bp-result-score b{display:block;font-size:38px;color:#fff}.bp-result-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:15px}.bp-result-actions button{padding:13px 19px;border-radius:12px;border:1px solid #52617b;background:#202c45;color:#fff;cursor:pointer;font-weight:800}.bp-result-actions .gz-play{background:#7c5ce0;border-color:#7c5ce0}
 @keyframes bpFloat{from{margin-top:0}to{margin-top:-7px}}@keyframes bpPop{to{transform:scale(1.7);opacity:0}}@keyframes bpPoints{to{transform:translateY(-35px);opacity:0}}
 @media(max-width:650px){.bp-modes{grid-template-columns:1fr}.bp-hud{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.bp-hud>div{padding:10px}.bp-hud b{font-size:18px}.bp-stage{min-height:48vh}.bp-levels{grid-template-columns:repeat(5,minmax(0,1fr))}.bp-setup-foot{align-items:flex-start;flex-direction:column}.bp-screen header b{font-size:14px}.bp-screen header .gz-control{padding:9px 10px;font-size:11px}}
+
+/* Always-visible Bubble Pop back navigation */
+#bpFloatingBack.bp-floating-back{
+ position:fixed!important;top:18px!important;left:18px!important;z-index:100020!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:44px!important;padding:11px 17px!important;border:1px solid rgba(255,255,255,.38)!important;
+ border-radius:13px!important;background:rgba(24,36,61,.96)!important;color:#fff!important;
+ font:700 13px/1.2 inherit!important;letter-spacing:.1px!important;cursor:pointer!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.32)!important;backdrop-filter:blur(12px)!important;
+}
+#bpFloatingBack.bp-floating-back:hover{background:#7656d8!important;transform:translateY(-1px)!important}
+@media(max-width:650px){#bpFloatingBack.bp-floating-back{top:10px!important;left:10px!important;min-height:40px!important;padding:9px 12px!important;font-size:12px!important}}
