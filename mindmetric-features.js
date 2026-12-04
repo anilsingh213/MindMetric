@@ -522,7 +522,7 @@ function setToolkitSection(section='all',persist=true){
  const isHome=valid==='all';
  if(toolkitHome){toolkitHome.hidden=!isHome;toolkitHome.setAttribute('aria-hidden',isHome?'false':'true');}
  if(toolkitSubpageNav){toolkitSubpageNav.hidden=isHome;toolkitSubpageNav.setAttribute('aria-hidden',isHome?'true':'false');}
- $('[data-group]').forEach(group=>{
+ $$('[data-group]').forEach(group=>{
   const active=!isHome&&group.dataset.group===valid;
   group.hidden=!active;
   group.setAttribute('aria-hidden',active?'false':'true');
