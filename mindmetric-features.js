@@ -520,14 +520,20 @@ const toolkitNames={detect:'DETECT & CHECK-IN',analyze:'ANALYZE & INSIGHTS',rela
 function setToolkitSection(section='all',persist=true){
  const valid=Object.prototype.hasOwnProperty.call(toolkitNames,section)?section:'all';
  const isHome=valid==='all';
- if(toolkitHome)toolkitHome.hidden=!isHome;
- if(toolkitSubpageNav)toolkitSubpageNav.hidden=isHome;
- $$('[data-group]').forEach(group=>{group.hidden=isHome||group.dataset.group!==valid;});
+ if(toolkitHome){toolkitHome.hidden=!isHome;toolkitHome.setAttribute('aria-hidden',isHome?'false':'true');}
+ if(toolkitSubpageNav){toolkitSubpageNav.hidden=isHome;toolkitSubpageNav.setAttribute('aria-hidden',isHome?'true':'false');}
+ $('[data-group]').forEach(group=>{
+  const active=!isHome&&group.dataset.group===valid;
+  group.hidden=!active;
+  group.setAttribute('aria-hidden',active?'false':'true');
+  group.inert=!active;
+ });
  if(toolkitBreadcrumb)toolkitBreadcrumb.textContent=toolkitNames[valid]||'WELLNESS TOOLKIT';
  if(persist){if(isHome)sessionStorage.removeItem('mindmetric_toolkit_section');else sessionStorage.setItem('mindmetric_toolkit_section',valid);}
  if(valid==='relax')relaxToolkit();if(valid==='analyze')renderAdvancedInsights();
  if(!isHome){const page=$('#page-toolkit');if(page)page.scrollTop=0;window.scrollTo({top:0,behavior:'auto'});}
 }
+window.mindmetricOpenToolkitSection=setToolkitSection;
 document.addEventListener('click',e=>{const card=e.target.closest('[data-open-toolkit-section]');if(card)setToolkitSection(card.dataset.openToolkitSection);});
 $('#toolkitBackHome')?.addEventListener('click',()=>setToolkitSection('all'));
 $$('[data-page="toolkit"]').forEach(b=>b.addEventListener('click',()=>setToolkitSection('all')));
