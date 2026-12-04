@@ -14,6 +14,8 @@ const profileRoutes = require('./routes/profile');
 const relaxationRoutes = require('./routes/relaxation');
 const behaviorRoutes = require('./routes/behavior');
 const gameRoutes = require('./routes/games');
+const dashboardRoutes = require('./routes/dashboard');
+const settingsRoutes = require('./routes/settings');
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -52,6 +54,8 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/relaxation', relaxationRoutes);
 app.use('/api/behavior', behaviorRoutes);
 app.use('/api/games', gameRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/settings', settingsRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));
 
