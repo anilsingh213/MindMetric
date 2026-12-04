@@ -63,6 +63,15 @@ function bpRoot(){let el=document.getElementById('bpOverlay');if(!el){el=documen
 function renderBubbleScreen(){
  const cfg=bpConfig[bp.mode];
  bpRoot().innerHTML='<div class="bp-screen"><header><button class="gz-control" id="bpExit">← Back to Game Zone</button><div><small>MINDMETRIC ARCADE</small><b>🫧 Bubble Pop</b></div><button class="gz-control" id="bpFull">⛶ Fullscreen</button></header><div class="bp-hud"><div><small>DIFFICULTY</small><b>'+bp.mode.toUpperCase()+'</b></div><div><small>LEVEL</small><b>'+bp.level+' / 10</b></div><div><small>SCORE</small><b id="bpScore">0</b></div><div><small>BEST</small><b>'+(bpMode(bp.mode).best||0)+'</b></div><div><small>TIME</small><b id="bpTimer">'+bp.remaining+'s</b></div></div><div class="bp-progress"><i id="bpTimeFill" style="width:100%"></i></div><div class="bp-stage" id="bpStage"><div class="bp-stage-label"><b>POP THE BUBBLES</b><span id="bpCombo">Combo ×0</span></div><div class="bp-target">Target: <b>'+Math.max(8,cfg.goal+(bp.level-1)*2)+'</b> bubbles</div></div><div class="bp-controls"><button class="gz-control primary" id="bpPause">Ⅱ Pause</button><button class="gz-control" id="bpRestart">↻ Restart</button><button class="gz-control" id="bpSound">'+(bp.audioOn?'♫ Sound ON':'♫ Sound OFF')+'</button></div><p class="bp-tip">Tap the floating bubbles · golden bubbles give bonus points · avoid red hazards in Expert mode.</p></div>';
+
+ // Persistent floating Back button stays visible during play and result screens.
+ bpRoot().querySelector('#bpFloatingBack')?.remove();
+ const back=document.createElement('button');
+ back.type='button';back.id='bpFloatingBack';back.className='bp-floating-back';
+ back.textContent='← Back to Game Zone';
+ back.setAttribute('aria-label','Back to Game Zone');
+ back.onclick=()=>{if(confirm('Leave Bubble Pop and return to the Game Zone?'))endBubble(false,true)};
+ bpRoot().appendChild(back);
  bpRoot().querySelector('#bpPause').onclick=toggleBubblePause;
  bpRoot().querySelector('#bpRestart').onclick=()=>{if(confirm('Restart this Bubble Pop level?'))startBubbleLevel(bp.mode,bp.level)};
  bpRoot().querySelector('#bpExit').onclick=()=>{if(confirm('Exit Bubble Pop and return to Game Zone?'))endBubble(false,true)};
