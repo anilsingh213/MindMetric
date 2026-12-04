@@ -4,6 +4,15 @@ const requireAuth=require('../middleware/auth');
 const router=express.Router();router.use(requireAuth);
 const allowed=new Set(['bubble-pop','water-ripple','breathing-bubble','color-sorting','memory-match','puzzle-challenge','connecting-dots']);
 router.get('/',async(req,res,next)=>{try{const doc=await GamePlay.findOne({user:req.user._id}).select('sessions').lean();res.json({sessions:(doc?.sessions||[]).slice(-200).reverse()});}catch(e){next(e);}});
+router.get('/progress',async(req,res,next)=>{try{const doc=await GamePlay.findOne({user:req.user._id}).select('progress sessions').lean();res.json({progress:doc?.progress||{},sessions:(doc?.sessions||[]).slice(-250).reverse()});}catch(e){next(e);}});
+router.put('/progress',async(req,res,next)=>{try{
+ const progress=req.body?.progress;
+ if(!progress||typeof progress!=='object'||Array.isArray(progress)||JSON.stringify(progress).length>30000)return res.status(400).json({message:'Please provide valid game progress.'});
+ const clean={};
+ for(const id of allowed){const game=progress[id];if(!game||typeof game!=='object')continue;clean[id]={};for(const mode of ['easy','medium','hard']){const value=game[mode]||{};const unlocked=Math.max(1,Math.min(10,Math.floor(Number(value.unlocked)||1)));const best=Math.max(0,Math.min(100000,Number(value.best)||0));const completed=Array.isArray(value.completed)?[...new Set(value.completed.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=10))].slice(0,10):[];clean[id][mode]={unlocked,best,completed};}}
+ const doc=await GamePlay.findOneAndUpdate({user:req.user._id},{$set:{progress:clean}},{new:true,upsert:true,setDefaultsOnInsert:true}).select('progress');
+ res.json({progress:doc.progress});
+}catch(e){next(e);}});
 router.post('/session',async(req,res,next)=>{try{
  const {gameId,gameName,durationSeconds,score,completed}=req.body;
  const duration=Number(durationSeconds);
