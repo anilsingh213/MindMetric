@@ -104,7 +104,10 @@ router.get('/openapi.json', (req, res) => {
       },
       '/api/relaxation': { get: { tags: ['Relaxation toolkit'], summary: 'Get relaxation favorites and sessions', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Relaxation data' } } } },
       '/api/games': { get: { tags: ['Game Zone'], summary: 'List game sessions', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Game sessions' } } } },
-      '/api/profile': {\n        get: { tags: ['Profile and settings'], summary: 'Get profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile data' } } },\n        put: { tags: ['Profile and settings'], summary: 'Update profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile updated' }, '400': { description: 'Invalid input' } } }\n      },
+      '/api/profile': {
+        get: { tags: ['Profile and settings'], summary: 'Get profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile data' } } },
+        put: { tags: ['Profile and settings'], summary: 'Update profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile updated' }, '400': { description: 'Invalid input' } } }
+      },
       '/api/settings': { get: { tags: ['Profile and settings'], summary: 'Get account settings context', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Settings context' } } } }
     }
   });
