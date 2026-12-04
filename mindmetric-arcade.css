@@ -16,3 +16,5 @@
 .mm-bubble-board.mode-easy{background:radial-gradient(circle at 50% 20%,#315b75,#15263d 75%)}
 .mm-bubble-board.mode-medium{background:radial-gradient(circle at 50% 20%,#3c326f,#191b3e 75%)}
 .mm-bubble-board.mode-hard{background:radial-gradient(circle at 50% 20%,#74365e,#24152f 75%)}
+
+.mm-bubble.hazard{background:radial-gradient(circle at 30% 25%,#fff1f1,#ed6579 65%);border-color:#ffd0d6;color:#8e1830;font-weight:950;box-shadow:0 0 22px #ed657966}
