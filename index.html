@@ -1369,7 +1369,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   let pageRequestController=null;
   const pageEndpoints={
     home:'/api/dashboard',
-    insights:'/api/insights/weekly',
+    insights:'/api/progress',
     journal:'/api/journal?limit=100',
     toolkit:'/api/relaxation',
     gamezone:'/api/games',
@@ -1383,7 +1383,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
       return;
     }
     const root=window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com';
-    const paths=page==='history'?['/api/checkins?limit=100','/api/journal?limit=100','/api/games']:[pageEndpoints[page]];
+    const paths=page==='history'?['/api/assessments?limit=100','/api/journal?limit=100','/api/games']:[pageEndpoints[page]];
     if(!paths[0])return;
     if(pageRequestController)pageRequestController.abort();
     pageRequestController=new AbortController();
