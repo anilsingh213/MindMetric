@@ -1382,7 +1382,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
       window.MINDMETRIC_PAGE_API_STATUS={page,mode:mode||'public',endpoint:null,source:'local-or-guest',loadedAt:new Date().toISOString()};
       return;
     }
-    const root=(window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com').replace(/\\/$/,'');
+    const root=window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com';
     const paths=page==='history'?['/api/checkins?limit=100','/api/journal?limit=100','/api/games']:[pageEndpoints[page]];
     if(!paths[0])return;
     if(pageRequestController)pageRequestController.abort();
