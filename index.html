@@ -1844,13 +1844,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     const cached = (() => { try { return JSON.parse(sessionStorage.getItem('mindmetric_user') || '{}'); } catch (_) { return {}; } })();
     if (isGuest()) { fillProfile(readLocalProfile()); return; }
     try {
-      const response = await fetch(api() + '/api/profile', { credentials: 'include' });
-      if (response.status === 401) {
-        window.dispatchEvent(new Event('mindmetric:auth-expired'));
-        return;
-      }
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message || 'Could not load your profile.');
+      const data = await window.MindMetricAPI.get('/api/profile');
       fillProfile(data.user || cached);
       sessionStorage.setItem('mindmetric_user', JSON.stringify(data.user || cached));
     } catch (error) {
@@ -1900,9 +1894,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
         saved={...payload,email:'',profilePhoto:selectedPhoto};
         localStorage.setItem('mindmetric_guest_profile',JSON.stringify(saved));
       } else {
-        const response=await fetch(api()+'/api/profile',{method:'PUT',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify(payload)});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok)throw new Error(data.message||'Could not save your profile.');
+        const data=await window.MindMetricAPI.put('/api/profile',payload);
         saved=data.user;
         sessionStorage.setItem('mindmetric_user',JSON.stringify(saved));
       }
