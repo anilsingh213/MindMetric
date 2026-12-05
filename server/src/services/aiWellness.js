@@ -30,8 +30,8 @@ function parseModelContent(content){
 }
 function validateOutput(value){
  if(!value||typeof value.text!=='string')return null;
- if(/<\\/?[a-z][^>]*>/i.test(value.text))return null;
- const text=value.text.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g,'').trim();
+ if(/<\/?[a-z][^>]*>/i.test(value.text))return null;
+ const text=value.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').trim();
  if(!text||text.length>MAX_OUTPUT||DIAGNOSIS_PATTERN.test(text)||CRISIS_PATTERN.test(text))return null;
  return text;
 }
@@ -51,6 +51,7 @@ async function generateWellnessText(task,data={},options={}){
   if(!response.ok)throw new Error('AI provider request failed.');
   const payload=await response.json();
   const parsed=parseModelContent(payload.choices?.[0]?.message?.content||'');
+  if(CRISIS_PATTERN.test(String(parsed.text||'')))return {text:crisisResponse(),mode:'safety'};
   const safe=validateOutput(parsed);
   if(!safe)throw new Error('AI response did not pass safety validation.');
   return {text:safe,mode:'ai'};
