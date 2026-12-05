@@ -31,7 +31,15 @@ const userSchema = new mongoose.Schema({
   averageSleepHours: { type: Number, min: 0, max: 24, default: null },
   occupation: { type: String, trim: true, maxlength: 80, default: '' },
   activityLevel: { type: String, enum: ['', 'low', 'moderate', 'high'], default: '' },
-  profilePhoto: { type: String, maxlength: 800000, default: '' },
+  profilePhoto: { type: String, maxlength: 800000, default: '', select: false },
+  privacyConsent: {
+    noticeVersion: { type: String, default: '' },
+    essentialAcceptedAt: { type: Date, default: null },
+    analytics: { type: Boolean, default: false },
+    analyticsUpdatedAt: { type: Date, default: null },
+    marketing: { type: Boolean, default: false },
+    marketingUpdatedAt: { type: Date, default: null }
+  },
   gender: { type: String, enum: ['', 'woman', 'man', 'non-binary', 'self-describe', 'prefer-not'], default: '' },
   foodHabits: { type: String, trim: true, maxlength: 240, default: '' },
   personalStressTriggers: { type: String, trim: true, maxlength: 500, default: '' },
