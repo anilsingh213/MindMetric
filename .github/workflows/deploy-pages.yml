@@ -26,6 +26,8 @@ jobs:
           node --check mindmetric-features.js
           node --check mindmetric-settings.js
           node --check game-zone.js
+      - name: Check frontend performance budgets
+        run: node scripts/performance-budget.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
