@@ -433,8 +433,50 @@ function breathing(){
 function music(){open('Ambient sound','A simple tone synthesized in your browser; no external recording is streamed.','<div class="feature-result">Use at a comfortable volume. Stop at any time.</div><div class="feature-actions"><button class="primary-btn" id="playSound">Play soft tone</button><button class="secondary-btn" id="stopSound">Stop</button></div>');$('#playSound').onclick=()=>{stopSound();trackActivity('Relaxing ambient sound played');const C=window.AudioContext||window.webkitAudioContext;if(!C)return toast('Audio is not supported.');audio=new C();const g=audio.createGain();g.gain.value=.025;g.connect(audio.destination);[110,165,220].forEach((hz,i)=>{const o=audio.createOscillator(),v=audio.createGain();o.frequency.value=hz;v.gain.value=1/(i+1);o.connect(v);v.connect(g);o.start();oscillators.push(o,v);});};$('#stopSound').onclick=stopSound;}
 function stopSound(){oscillators.forEach(x=>{try{x.stop?.();x.disconnect?.()}catch(_){}});oscillators=[];if(audio){audio.close();audio=null;}}
 function motivation(){const q=['You do not need to solve everything today. One small step is progress.','Rest is part of the work, not a reward you must earn.','You can begin again gently, exactly where you are.','A difficult moment is not the whole story.','Progress can be quiet, slow and meaningful.'];open('Daily motivation','A small reminder for today.','<div class="feature-result" style="font:700 17px/1.6 Manrope;text-align:center;padding:25px">'+q[Math.floor(Date.now()/86400000)%q.length]+'</div>');}
-function assistant(){open('MindMetric assistant','A rule-based reflection helper using your entries; not a generative AI or emergency service.','<div class="assistant-thread" id="chatThread"><div class="assistant-bubble">Hi. I can help you reflect on sleep, study pressure, mood and calming ideas. What is on your mind?</div></div><form class="feature-actions" id="chatForm"><input class="assistant-input" id="chatText" maxlength="500" placeholder="Ask about your wellbeing…" required><button class="primary-btn">Send</button></form>');$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatText').value.trim(),t=v.toLowerCase(),thread=$('#chatThread');const u=document.createElement('div');u.className='assistant-bubble user';u.textContent=v;thread.append(u);let a;if(/suicide|hurt myself|unsafe|emergency/.test(t))a='I am not an emergency service. If you are in immediate danger, contact local emergency services and someone you trust. In India, Tele-MANAS is available at 14416.';else if(/sleep|tired|rest/.test(t))a='Your latest recorded sleep is '+(checkins[0]?.sleepHours??'not recorded')+' hours. Try a consistent wind-down and wake time.';else if(/study|work|exam|deadline/.test(t))a='Choose one small task for the next 20 minutes, then take a short break. You do not need to finish everything at once.';else if(/stress|anxious|pressure/.test(t))a=recommendation(checkins[0]);else a='You do not need to fix the feeling immediately. What is one thing making today harder, and what is one small thing within your control?';const b=document.createElement('div');b.className='assistant-bubble';b.textContent=a;thread.append(b);$('#chatText').value='';thread.scrollTop=thread.scrollHeight;};}
+function assistant(){
+ open('MindMetric AI Wellness Assistant','A supportive AI reflection companion. Not a clinician, diagnostic tool, or emergency service.','<div class="mm-ai-chat-note">Your message is sent to the AI service configured by MindMetric only when you send it. Saved journal/check-in context is optional and off by default.</div><div class="assistant-thread" id="chatThread"><div class="assistant-bubble">Hi. I’m here to help you reflect on what’s going on, explore practical next steps, and notice patterns gently. What would you like to talk about?</div></div><form class="feature-actions" id="chatForm"><input class="assistant-input" id="chatText" maxlength="1000" placeholder="Ask about your wellbeing…" required><button class="primary-btn" id="chatSend">Send</button></form><div class="mm-ai-consent-chat"><label><input type="checkbox" id="aiConsentChat"><span>I agree to send this message to the configured AI service to generate a response.</span></label><label><input type="checkbox" id="aiContextChat"><span>Also include my recent check-ins and up to 3 recent journal excerpts for context.</span></label></div><p class="mm-ai-disclaimer">If you may be in immediate danger, contact emergency services. In India, call 112 or Tele-MANAS at 14416. MindMetric is not monitored for emergencies.</p>');
+ $('#chatForm').onsubmit=async e=>{
+  e.preventDefault();const field=$('#chatText'),v=field.value.trim(),thread=$('#chatThread'),button=$('#chatSend');
+  if(!v)return;
+  const u=document.createElement('div');u.className='assistant-bubble user';u.textContent=v;thread.append(u);
+  if(!account()){const b=document.createElement('div');b.className='assistant-bubble';b.textContent='Please sign in to use the private AI assistant. Guest mode keeps reflections on this device and does not send them to the AI service.';thread.append(b);return;}
+  if(!$('#aiConsentChat')?.checked){toast('Please review and accept the AI privacy notice first.');return;}
+  field.value='';field.disabled=true;button.disabled=true;button.textContent='Thinking…';
+  const pending=document.createElement('div');pending.className='assistant-bubble';pending.textContent='Thinking through that…';thread.append(pending);thread.scrollTop=thread.scrollHeight;
+  try{
+   const result=await request('/api/assistant/chat',{method:'POST',body:JSON.stringify({message:v,aiConsent:true,includeContext:$('#aiContextChat')?.checked===true})});
+   pending.textContent=result.reply||'I could not create a response just now.';
+   if(result.notice){const note=document.createElement('small');note.className='mm-ai-mode-note';note.textContent=result.notice;thread.append(note);}
+  }catch(error){pending.textContent=error.message||'The assistant could not respond. Please try again.';}
+  finally{field.disabled=false;button.disabled=false;button.textContent='Send';field.focus();thread.scrollTop=thread.scrollHeight;}
+ };
+}
 function journalPage(){close();document.querySelector('[data-page="journal"]')?.click();}
+async function runAiJournalAction(action,button){
+ const result=$('#mmAiResult'),consent=$('#mmAiConsent');
+ if(!account()){result.textContent='Sign in to use AI summaries and personalized suggestions. Guest mode keeps your reflections on this device.';return;}
+ if(!consent?.checked){toast('Please review and accept the AI privacy notice first.');return;}
+ const labels={'journal-summary':'Creating your journal summary…','weekly-reflection':'Preparing your weekly reflection…','recommendations':'Finding useful suggestions…'};
+ const field={'journal-summary':'summary','weekly-reflection':'reflection','recommendations':'recommendations'}[action];
+ button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Working…';
+ result.textContent=labels[action]||'Working…';
+ try{
+  const data=await request('/api/assistant/'+action,{method:'POST',body:JSON.stringify({aiConsent:true})});
+  result.replaceChildren();
+  const heading=document.createElement('strong');heading.textContent=action==='journal-summary'?'Your journal summary':action==='weekly-reflection'?'Your weekly reflection':'Suggestions to consider';
+  const copy=document.createElement('p');copy.textContent=data[field]||'No reflection is available yet.';
+  result.append(heading,copy);
+  const meta=document.createElement('small');meta.textContent=(data.mode==='ai'?'AI-generated reflection':data.mode==='safety'?'Safety response':'Guided fallback')+(data.entryCount!=null?' · '+data.entryCount+' journal entries':'')+(data.checkInCount!=null?' · '+data.checkInCount+' check-ins':'');
+  result.append(meta);
+  if(data.notice){const notice=document.createElement('p');notice.className='mm-ai-mode-note';notice.textContent=data.notice;result.append(notice);}
+  if(data.disclaimer){const disclaimer=document.createElement('small');disclaimer.className='mm-ai-disclaimer';disclaimer.textContent=data.disclaimer;result.append(disclaimer);}
+ }catch(error){result.textContent=error.message||'Could not generate this reflection. Please try again.';}
+ finally{button.disabled=false;button.textContent=button.dataset.originalText||'Try again';}
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-ai-action]');if(!button)return;
+ runAiJournalAction(button.dataset.aiAction,button);
+});
 document.addEventListener('click',async e=>{
  const check=e.target.closest('[data-delete-checkin]');
  if(check){const id=check.dataset.deleteCheckin;if(!await confirmAction('Remove check-in?','This check-in will be permanently removed from your history.'))return;try{if(account()&&id&&!id.startsWith('local-'))await request('/api/checkins/'+encodeURIComponent(id),{method:'DELETE'});checkins=checkins.filter(x=>String(x._id||x._localId||'')!==id);const data=read();data.checkins=(data.checkins||[]).filter(x=>String(x._id||x._localId||'')!==id);write(data);dashboard();renderRecentHistory();toast('Check-in removed.');}catch(err){toast(err.message);}return;}
