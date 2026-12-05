@@ -1,11 +1,19 @@
 const express = require('express');
 const requireAuth = require('../middleware/auth');
 const { deleteUserData } = require('../services/userDataCleanup');
+const ProfileImage = require('../models/ProfileImage');
+const StressAssessment = require('../models/StressAssessment');
+const JournalEntry = require('../models/JournalEntry');
+const RelaxationActivity = require('../models/RelaxationActivity');
+const BehaviorEvent = require('../models/BehaviorEvent');
+const GamePlay = require('../models/GamePlay');
 
 const router = express.Router();
 router.use(requireAuth);
 
-function profileUser(user) {
+async function profileUser(user) {
+  const storedImage = await ProfileImage.findOne({ user: user._id }).select('+data').lean();
+  const profilePhoto = storedImage ? 'data:' + storedImage.contentType + ';base64,' + storedImage.data.toString('base64') : (user.profilePhoto || '');
   return {
     id: user._id,
     name: user.name,
@@ -16,7 +24,7 @@ function profileUser(user) {
     averageSleepHours: user.averageSleepHours ?? null,
     occupation: user.occupation || '',
     activityLevel: user.activityLevel || '',
-    profilePhoto: user.profilePhoto || '',
+    profilePhoto,
     gender: user.gender || '',
     foodHabits: user.foodHabits || '',
     personalStressTriggers: user.personalStressTriggers || '',
@@ -24,7 +32,7 @@ function profileUser(user) {
   };
 }
 
-router.get('/', (req, res) => res.json({ user: profileUser(req.user) }));
+router.get('/', async (req, res, next) => { try { res.json({ user: await profileUser(req.user) }); } catch (error) { next(error); } });
 
 router.put('/', async (req, res, next) => {
   try {
@@ -52,7 +60,7 @@ router.put('/', async (req, res, next) => {
     if (!['', 'low', 'moderate', 'high'].includes(activityLevel || '')) {
       return res.status(400).json({ message: 'Choose a valid activity level.' });
     }
-    const cleanPhoto = profilePhoto === undefined ? req.user.profilePhoto || '' : profilePhoto;
+    const cleanPhoto = profilePhoto === undefined ? '' : profilePhoto;
     const cleanText = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
     if (!['', 'woman', 'man', 'non-binary', 'self-describe', 'prefer-not'].includes(gender || '')) return res.status(400).json({ message: 'Choose a valid gender option.' });
     if (cleanPhoto && (typeof cleanPhoto !== 'string' ||
@@ -62,17 +70,57 @@ router.put('/', async (req, res, next) => {
     }
 
     req.user.name = cleanName;
+    if (cleanPhoto) {
+      const match = cleanPhoto.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+      if (!match) return res.status(400).json({ message: 'The profile image is invalid.' });
+      const imageBuffer = Buffer.from(match[2], 'base64');
+      if (!imageBuffer.length || imageBuffer.length > 512 * 1024) return res.status(400).json({ message: 'Profile images must be smaller than 500 KB.' });
+      await ProfileImage.findOneAndUpdate({ user: req.user._id }, { $set: { contentType: match[1], data: imageBuffer, updatedAt: new Date() } }, { upsert: true, new: true, setDefaultsOnInsert: true });
+    } else if (profilePhoto === '') {
+      await ProfileImage.deleteOne({ user: req.user._id });
+    }
+    req.user.profilePhoto = undefined;
     Object.assign(req.user, values, {
       occupation: cleanOccupation,
       activityLevel: activityLevel || '',
-      profilePhoto: cleanPhoto,
       gender: gender || '',
       foodHabits: cleanText(foodHabits, 240),
       personalStressTriggers: cleanText(personalStressTriggers, 500),
       emergencyContact: cleanText(emergencyContact, 120)
     });
     await req.user.save();
-    res.json({ user: profileUser(req.user) });
+    res.json({ user: await profileUser(req.user) });
+  } catch (error) { next(error); }
+});
+
+router.get('/export', async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+    const [assessments, journal, relaxation, activity, games, image] = await Promise.all([
+      StressAssessment.find({ user: userId }).lean(), JournalEntry.find({ user: userId }).lean(),
+      RelaxationActivity.findOne({ user: userId }).lean(), BehaviorEvent.find({ user: userId }).lean(),
+      GamePlay.find({ user: userId }).lean(), ProfileImage.findOne({ user: userId }).select('contentType updatedAt').lean()
+    ]);
+    const exported = {
+      exportVersion: 1, exportedAt: new Date().toISOString(),
+      account: { id: req.user._id, name: req.user.name, email: req.user.email, age: req.user.age, heightCm: req.user.heightCm, weightKg: req.user.weightKg, averageSleepHours: req.user.averageSleepHours, occupation: req.user.occupation, activityLevel: req.user.activityLevel, gender: req.user.gender, foodHabits: req.user.foodHabits, personalStressTriggers: req.user.personalStressTriggers, emergencyContact: req.user.emergencyContact, privacyConsent: req.user.privacyConsent },
+      assessments, journal, relaxation, activity, games,
+      profileImage: image ? { stored: true, contentType: image.contentType, updatedAt: image.updatedAt } : { stored: false }
+    };
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="mindmetric-data-export.json"');
+    res.json(exported);
+  } catch (error) { next(error); }
+});
+
+router.get('/consent', (req, res) => res.json({ consent: req.user.privacyConsent || { noticeVersion: '', essentialAcceptedAt: null, analytics: false, marketing: false } }));
+router.put('/consent', async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    if (typeof body.analytics !== 'boolean' || typeof body.marketing !== 'boolean' || body.essentialAccepted !== true) return res.status(400).json({ message: 'Confirm the privacy notice and provide valid optional consent choices.' });
+    req.user.privacyConsent = { noticeVersion: '2026-12-05', essentialAcceptedAt: req.user.privacyConsent?.essentialAcceptedAt || new Date(), analytics: body.analytics, analyticsUpdatedAt: new Date(), marketing: body.marketing, marketingUpdatedAt: new Date() };
+    await req.user.save();
+    res.json({ consent: req.user.privacyConsent, message: 'Your privacy choices have been saved.' });
   } catch (error) { next(error); }
 });
 
