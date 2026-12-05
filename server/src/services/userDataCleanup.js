@@ -4,7 +4,8 @@ const defaults = {
   RelaxationActivity: require('../models/RelaxationActivity'),
   BehaviorEvent: require('../models/BehaviorEvent'),
   GamePlay: require('../models/GamePlay'),
-  User: require('../models/User')
+  User: require('../models/User'),
+  ProfileImage: require('../models/ProfileImage')
 };
 
 async function deleteUserData(userId, options = {}) {
@@ -15,6 +16,7 @@ async function deleteUserData(userId, options = {}) {
     models.JournalEntry.deleteMany({ user: userId }),
     models.BehaviorEvent.deleteMany({ user: userId }),
     models.GamePlay.deleteMany({ user: userId }),
+    models.ProfileImage.deleteMany({ user: userId }),
     includeAccount
       ? models.RelaxationActivity.deleteMany({ user: userId })
       : models.RelaxationActivity.updateOne({ user: userId }, { $set: { sessions: [] } })
