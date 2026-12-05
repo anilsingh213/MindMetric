@@ -34,8 +34,15 @@ jobs:
         run: npm install --ignore-scripts
       - name: Check backend JavaScript syntax
         run: npm run check
+      - name: Run backend unit tests
+        run: npm test
       - name: Check arcade JavaScript syntax
         run: node --check ../game-zone.js
+      - name: Check shared frontend JavaScript syntax
+        run: |
+          node --check ../mindmetric-api.js
+          node --check ../mindmetric-features.js
+          node --check ../mindmetric-settings.js
       - name: Check frontend JavaScript syntax
         run: |
           python - <<'PY'
