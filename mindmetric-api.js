@@ -33,6 +33,7 @@
     }
     const data=response.status===204?{}:await response.json().catch(()=>({}));
     if(response.status===401 && authRequired)window.dispatchEvent(new Event('mindmetric:auth-expired'));
+    if(response.ok && /\\/api\\/auth\\/logout(?:$|\\?)/.test(path))csrfToken='';
     if(!response.ok){
       const error=new Error(data.message||'The request could not be completed. Please try again.');
       error.status=response.status;
