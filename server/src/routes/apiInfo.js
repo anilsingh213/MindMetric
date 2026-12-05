@@ -25,6 +25,7 @@ const endpoints = [
     ['GET/POST', '/api/lifestyle', 'Use the shared assessment resource for lifestyle check-ins']
   ]},
   { module: 'Insights and progress', basePath: '/api/insights', access: 'Authenticated', routes: [
+    ['GET', '/api/insights/analytics?range=7|30|90', 'Load period comparisons, stress/mood trends, sleep insights and personalized plans'],
     ['GET', '/api/insights/weekly', 'Load weekly insights and correlations'],
     ['GET', '/api/progress/weekly', 'Load the weekly progress/insights resource'],
     ['GET', '/api/behavior/summary', 'Load 30-day app activity summary'],
