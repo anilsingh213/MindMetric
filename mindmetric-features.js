@@ -36,6 +36,21 @@ const mood={great:'😌 Great',good:'🙂 Good',okay:'😐 Okay',low:'😟 Low',
 const stressor={'not-sure':'Not specified','work-study':'Work or studies',relationships:'Relationships or family',money:'Money or responsibilities',health:'Health or sleep',future:'Future uncertainty',other:'Other'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=s=>{const e=$('#toast');if(!e)return;e.textContent=s;e.classList.add('show');clearTimeout(window.mmToast);window.mmToast=setTimeout(()=>e.classList.remove('show'),2800)};
+function syncNotice(selector,message){
+ const host=$(selector);if(!host)return;
+ let notice=host.querySelector(':scope > .mm-sync-notice');
+ if(!message){notice?.remove();return;}
+ if(!notice){
+  notice=document.createElement('div');notice.className='mm-sync-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
+  const page=host.closest('.page')||host;
+  const anchor=page.querySelector('.greeting,.page-heading');
+  if(anchor)anchor.insertAdjacentElement('afterend',notice);else host.insertBefore(notice,host.firstChild);
+ }
+ notice.replaceChildren();
+ const copy=document.createElement('div');copy.className='mm-sync-copy';copy.textContent=message;
+ const retry=document.createElement('button');retry.type='button';retry.className='mm-sync-retry';retry.textContent='Try again';retry.addEventListener('click',()=>{retry.disabled=true;retry.textContent='Retrying…';refresh().finally(()=>{if(retry.isConnected){retry.disabled=false;retry.textContent='Try again';}});},{once:true});
+ notice.append(copy,retry);
+}
 const close=()=>{$('#featureModal').classList.remove('open');if(timer){clearInterval(timer);timer=null;}if(relaxTimer){clearInterval(relaxTimer);relaxTimer=null;}relaxStopAudio?.();stopSound();};
 function open(title,desc,body){$('#featureTitle').textContent=title;$('#featureDescription').textContent=desc;$('#featureBody').innerHTML=body;$('#featureModal').classList.add('open');}
 function confirmAction(title,message,actionLabel='Remove'){
@@ -100,6 +115,15 @@ async function refresh(){
    request('/api/journal?limit=100')
   ]);
   dashboardSummary=results[0].status==='fulfilled'?results[0].value:null;
+  const failed=results.filter(result=>result.status==='rejected').length;
+  if(failed){
+   const fallbackCount=(read().checkins||[]).length+(read().journals||[]).length;
+   syncNotice('#page-home',fallbackCount?'Some account data could not be refreshed. Showing the records currently available on this device.':'MindMetric could not reach the account service. Your saved account records may not be up to date.');
+   syncNotice('[data-group="analyze"]', 'Insights may be incomplete until your account data can be refreshed.');
+  }else{
+   syncNotice('#page-home','');
+   syncNotice('[data-group="analyze"]','');
+  }
   if(results[1].status==='fulfilled'){
    const serverChecks=results[1].value.checkIns||results[1].value.assessments||[];
    const remaining=(read().checkins||[]).filter(x=>x.offline);
