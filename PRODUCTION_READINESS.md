@@ -7,7 +7,7 @@ This phase adds production guardrails and automated checks. It does not claim a 
 - Backend syntax checks and Node test suite run in the backend workflow.
 - API smoke/E2E tests start the Express app on an ephemeral port and exercise liveness, readiness, malformed JSON, 404 responses, correlation IDs and protected metrics.
 - Playwright browser tests cover landing-page load, guest entry, Insights/Game Zone navigation and mobile viewport overflow.
-- axe-core runs a WCAG 2.1 A/AA scan on the landing page. CI currently blocks critical violations; review the attached axe report for serious/moderate findings as well.
+- axe-core runs WCAG 2.1 A/AA scans on the landing page and guest dashboard. CI currently blocks critical violations; review the attached axe reports for serious/moderate findings as well.
 - A frontend asset size budget reports raw and gzip sizes and fails when configured limits are exceeded.
 
 ## Health and monitoring
@@ -41,7 +41,7 @@ This phase adds production guardrails and automated checks. It does not claim a 
 
 - Keyboard skip links and visible focus indicators are provided for the landing and app content.
 - Respect reduced-motion preferences.
-- Playwright + axe-core scans the landing page on every relevant CI run.
+- Playwright + axe-core scans the landing page and guest dashboard on every relevant CI run.
 - Before public launch, manually test all authenticated pages, forms, modals, game controls and mobile navigation with keyboard-only operation and a screen reader. The automated axe scan does not certify the entire application.
 
 ## Deployment verification still required
