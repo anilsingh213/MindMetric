@@ -30,7 +30,8 @@ function parseModelContent(content){
 }
 function validateOutput(value){
  if(!value||typeof value.text!=='string')return null;
- const text=value.text.replace(/<[^>]*>/g,'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').trim();
+ if(/<\\/?[a-z][^>]*>/i.test(value.text))return null;
+ const text=value.text.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g,'').trim();
  if(!text||text.length>MAX_OUTPUT||DIAGNOSIS_PATTERN.test(text)||CRISIS_PATTERN.test(text))return null;
  return text;
 }
