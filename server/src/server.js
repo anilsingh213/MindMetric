@@ -46,7 +46,7 @@ app.get('/api/health/ready', (req, res) => {
   const ready = mongoose.connection.readyState === 1;
   return res.status(ready ? 200 : 503).json({status:ready?'ready':'not_ready',database:ready?'connected':'unavailable',requestId:req.requestId});
 });
-app.get('/api/metrics', (req, res) => {
+app.get('/api/metrics', rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:'draft-7',legacyHeaders:false}), (req, res) => {
   const expected = process.env.METRICS_TOKEN;
   const provided = (req.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!safeTokenMatch(expected, provided)) return res.status(404).json({message:'Not found.'});
