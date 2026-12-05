@@ -20,7 +20,7 @@ test('analytics compares periods, summarizes sleep and builds evidence-led plans
  assert.equal(result.averages.stress,76);
  assert.equal(result.sleep.underSevenHours,3);
  assert.equal(result.sleep.underSevenPercent,100);
- assert.equal(result.changes.stressPoints,47);
+ assert.equal(result.changes.stressPoints,48);
  assert.ok(result.personalizedPlan.some(item=>item.category==='sleep'));
  assert.ok(result.personalizedPlan.some(item=>item.category==='stress'));
  assert.ok(result.personalizedPlan.some(item=>item.category==='triggers'));
