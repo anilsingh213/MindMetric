@@ -111,6 +111,9 @@ router.post('/login', authLimiter, async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({ message: 'Email or password is incorrect.' });
     }
+    // Rotate the session version on login so any previously issued token is revoked.
+    user.sessionVersion = (user.sessionVersion || 0) + 1;
+    await user.save();
     const remember = req.body.remember !== false;
     issueSession(user, res, remember);
     res.json({ user: publicUser(user) });
