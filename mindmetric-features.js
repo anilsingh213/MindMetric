@@ -31,7 +31,7 @@ const account=()=>sessionStorage.getItem('mindmetric_mode')==='account';
 const KEY='mindmetric_wellness_v1';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"checkins":[],"journals":[],"goals":[]}')}catch(_){return{checkins:[],journals:[],goals:[]}}};
 const write=x=>localStorage.setItem(KEY,JSON.stringify(x));
-let checkins=[],journals=[],goals=[],timer=null,audio=null,oscillators=[];
+let checkins=[],journals=[],goals=[],timer=null,audio=null,oscillators=[],dashboardSummary=null;
 const mood={great:'😌 Great',good:'🙂 Good',okay:'😐 Okay',low:'😟 Low',rough:'😣 Rough'};
 const stressor={'not-sure':'Not specified','work-study':'Work or studies',relationships:'Relationships or family',money:'Money or responsibilities',health:'Health or sleep',future:'Future uncertainty',other:'Other'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,10 +83,54 @@ function renderBehaviorDashboard(){
  };
  if(account())request('/api/behavior/summary').then(draw).catch(()=>draw(null));else draw(null);
 }
-async function refresh(){const s=read();if(account()){try{let pending=(s.checkins||[]).filter(x=>x.offline);for(const item of pending){try{await request('/api/checkins',{method:'POST',body:JSON.stringify(item)});const current=read();current.checkins=(current.checkins||[]).filter(x=>x._localId!==item._localId);write(current);}catch(_){break;}}const a=await Promise.all([request('/api/checkins?limit=100'),request('/api/journal?limit=100')]);const serverChecks=a[0].checkIns||a[0].assessments||[];const remaining=(read().checkins||[]).filter(x=>x.offline);checkins=[...serverChecks,...remaining].sort((x,y)=>dt(y)-dt(x));journals=a[1].entries||[];const v=read();v.checkins=remaining;v.journals=journals;write(v);}catch(_){checkins=read().checkins||s.checkins||[];journals=s.journals||[];}}else{checkins=s.checkins||[];journals=s.journals||[];}goals=read().goals||[];dashboard();renderJournal();renderRecentHistory();relaxToolkit();renderBehaviorDashboard();}
+async function refresh(){
+ const local=read();
+ if(account()){
+  for(const item of (local.checkins||[]).filter(x=>x.offline)){
+   try{
+    await request('/api/checkins',{method:'POST',body:JSON.stringify(item)});
+    const current=read();
+    current.checkins=(current.checkins||[]).filter(x=>x._localId!==item._localId);
+    write(current);
+   }catch(_){break;}
+  }
+  const results=await Promise.allSettled([
+   request('/api/dashboard'),
+   request('/api/checkins?limit=100'),
+   request('/api/journal?limit=100')
+  ]);
+  dashboardSummary=results[0].status==='fulfilled'?results[0].value:null;
+  if(results[1].status==='fulfilled'){
+   const serverChecks=results[1].value.checkIns||results[1].value.assessments||[];
+   const remaining=(read().checkins||[]).filter(x=>x.offline);
+   checkins=[...serverChecks,...remaining].sort((x,y)=>dt(y)-dt(x));
+   const current=read();current.checkins=remaining;write(current);
+  }else{
+   checkins=read().checkins||local.checkins||[];
+   console.warn('MindMetric check-ins could not be refreshed:',results[1].reason?.message||'Request failed');
+  }
+  if(results[2].status==='fulfilled'){
+   journals=results[2].value.entries||[];
+   const current=read();current.journals=journals;write(current);
+  }else{
+   journals=read().journals||local.journals||[];
+   console.warn('MindMetric journal could not be refreshed:',results[2].reason?.message||'Request failed');
+  }
+ }else{
+  dashboardSummary=null;
+  checkins=local.checkins||[];
+  journals=local.journals||[];
+ }
+ goals=read().goals||[];
+ dashboard();
+ renderJournal();
+ renderRecentHistory();
+ relaxToolkit();
+ renderBehaviorDashboard();
+}
 async function saveCheckin(payload){if(account()){try{const d=await request('/api/checkins',{method:'POST',body:JSON.stringify(payload)});const saved=d.assessment||d.checkIn;if(!saved)throw Error('The server did not confirm the saved assessment.');checkins.unshift(saved);trackActivity('Stress check-in completed');return saved;}catch(error){const local={...payload,_localId:'local-'+Date.now(),date:new Date().toISOString(),offline:true};localCheckin(local);checkins.unshift(local);trackActivity('Stress check-in completed');toast('Server connection unavailable. Your check-in is saved on this device for now.');return local;}}const x={...payload,_localId:'local-'+Date.now(),date:new Date().toISOString()};localCheckin(x);checkins.unshift(x);trackActivity('Stress check-in completed');return x;}
 function recommendation(x){if(!x)return'Start with a check-in to get a suggestion based on your reflection.';const s=x.mainStressor||x.stressor;if(score(x)>=70)return'Your latest reflection suggests a difficult day. Try a gentle breathing pause, drink some water and reach out to someone you trust.';if(s==='work-study')return'Work or study pressure came up. Choose one manageable task, then take a short movement break.';if(s==='health')return'Sleep or health was on your mind. A calm wind-down routine may help. Seek professional advice if health concerns persist.';if(s==='relationships')return'Relationships were noted. A pause before responding and a calm conversation may help.';return'Try a short mindfulness pause and notice one thing within your control today.';}
-function dashboard(){const now=new Date(),fmt=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if($('#todayDate'))$('#todayDate').textContent=fmt.format(now).toUpperCase();if($('#overviewDateLabel'))$('#overviewDateLabel').textContent=fmt.format(now).toUpperCase()+' · YOUR WELLNESS SPACE';const list=[...checkins].sort((a,b)=>dt(b)-dt(a)),last=list[0],today=list.find(x=>dt(x).toDateString()===now.toDateString());if($('#dashStress'))$('#dashStress').textContent=last?score(last)+'/100':'—';if($('#dashStressLabel'))$('#dashStressLabel').textContent=last?(score(last)>=70?'Higher reflection range':score(last)>=40?'Moderate reflection range':'Lower reflection range'):'Complete a check-in to begin';if($('#dashMood'))$('#dashMood').textContent=today?(mood[today.mood]||today.mood):last?(mood[last.mood]||last.mood):'—';if($('#dashMoodLabel'))$('#dashMoodLabel').textContent=today?'Recorded today':'No mood recorded today';let p={};try{p=JSON.parse(sessionStorage.getItem('mindmetric_user')||'{}')}catch(_){}const sl=today?.sleepHours??last?.sleepHours??p.averageSleepHours;if($('#dashSleep'))$('#dashSleep').textContent=sl!=null?sl+' h':'—';if($('#dashSleepLabel'))$('#dashSleepLabel').textContent=sl!=null?(sl<7?'Below common adult sleep guidance':'Sleep duration recorded'):'Add sleep details to your profile';const start=new Date(now);start.setDate(now.getDate()-6);start.setHours(0,0,0,0);const week=list.filter(x=>dt(x)>=start);if($('#dashWeekCount'))$('#dashWeekCount').textContent=week.length+' check-ins';if($('#dashWeekBars')){$('#dashWeekBars').innerHTML='';for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const xs=list.filter(x=>dt(x).toDateString()===d.toDateString());const v=xs.length?average(xs.map(score)):0;const col=document.createElement('div');col.innerHTML='<i style="height:'+Math.max(4,v)+'%"></i><span>'+d.toLocaleDateString('en',{weekday:'short'})+'</span>';$('#dashWeekBars').append(col);}}const month=list.filter(x=>dt(x).getMonth()===now.getMonth()&&dt(x).getFullYear()===now.getFullYear());if($('#dashMonthCount'))$('#dashMonthCount').textContent=month.length;if($('#recentActivities')){const acts=(read().activities||[]).slice(0,3);const combined=acts.map(x=>({name:x.name,date:x.date})).concat(list.slice(0,3).map(x=>({name:'Stress check-in · score '+score(x),date:x.createdAt||x.date}))).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4);$('#recentActivities').innerHTML=combined.map(x=>'<div class="activity-item"><b>✓</b><span>'+esc(x.name)+' · '+new Date(x.date).toLocaleDateString()+'</span></div>').join('')||'<div class="activity-item"><b>✳</b>Your completed activities will appear here.</div>';}if($('#dashboardRecommendations'))$('#dashboardRecommendations').textContent=recommendation(last);if($('#checkinCount'))$('#checkinCount').textContent=week.length;if($('#insightCount'))$('#insightCount').textContent=list.length;if(last){$('#scoreValue').textContent=score(last);$('#scoreCaption').textContent='Reflection indicator · not a diagnosis';$('#gaugeProgress').style.strokeDashoffset=339-339*score(last)/100;}
+function dashboard(){const now=new Date(),fmt=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if($('#todayDate'))$('#todayDate').textContent=fmt.format(now).toUpperCase();if($('#overviewDateLabel'))$('#overviewDateLabel').textContent=fmt.format(now).toUpperCase()+' · YOUR WELLNESS SPACE';const list=[...checkins].sort((a,b)=>dt(b)-dt(a)),last=list[0]||dashboardSummary?.latestCheckIn||null,today=list.find(x=>dt(x).toDateString()===now.toDateString())||(last&&dt(last).toDateString()===now.toDateString()?last:null);if($('#dashStress'))$('#dashStress').textContent=last?score(last)+'/100':'—';if($('#dashStressLabel'))$('#dashStressLabel').textContent=last?(score(last)>=70?'Higher reflection range':score(last)>=40?'Moderate reflection range':'Lower reflection range'):'Complete a check-in to begin';if($('#dashMood'))$('#dashMood').textContent=today?(mood[today.mood]||today.mood):last?(mood[last.mood]||last.mood):'—';if($('#dashMoodLabel'))$('#dashMoodLabel').textContent=today?'Recorded today':'No mood recorded today';let p={};try{p=JSON.parse(sessionStorage.getItem('mindmetric_user')||'{}')}catch(_){}const sl=today?.sleepHours??last?.sleepHours??p.averageSleepHours;if($('#dashSleep'))$('#dashSleep').textContent=sl!=null?sl+' h':'—';if($('#dashSleepLabel'))$('#dashSleepLabel').textContent=sl!=null?(sl<7?'Below common adult sleep guidance':'Sleep duration recorded'):'Add sleep details to your profile';const start=new Date(now);start.setDate(now.getDate()-6);start.setHours(0,0,0,0);const week=list.filter(x=>dt(x)>=start);if($('#dashWeekCount'))$('#dashWeekCount').textContent=(week.length||dashboardSummary?.dailyTrend?.reduce((total,day)=>total+(day.checkIns||0),0)||0)+' check-ins';if($('#dashWeekBars')){$('#dashWeekBars').innerHTML='';for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const xs=list.filter(x=>dt(x).toDateString()===d.toDateString());const v=xs.length?average(xs.map(score)):0;const col=document.createElement('div');col.innerHTML='<i style="height:'+Math.max(4,v)+'%"></i><span>'+d.toLocaleDateString('en',{weekday:'short'})+'</span>';$('#dashWeekBars').append(col);}}const month=list.filter(x=>dt(x).getMonth()===now.getMonth()&&dt(x).getFullYear()===now.getFullYear());if($('#dashMonthCount'))$('#dashMonthCount').textContent=month.length;if($('#recentActivities')){const acts=(read().activities||[]).slice(0,3);const combined=acts.map(x=>({name:x.name,date:x.date})).concat(list.slice(0,3).map(x=>({name:'Stress check-in · score '+score(x),date:x.createdAt||x.date}))).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4);$('#recentActivities').innerHTML=combined.map(x=>'<div class="activity-item"><b>✓</b><span>'+esc(x.name)+' · '+new Date(x.date).toLocaleDateString()+'</span></div>').join('')||'<div class="activity-item"><b>✳</b>Your completed activities will appear here.</div>';}if($('#dashboardRecommendations'))$('#dashboardRecommendations').textContent=recommendation(last);if($('#checkinCount'))$('#checkinCount').textContent=week.length;if($('#insightCount'))$('#insightCount').textContent=list.length;if(last){$('#scoreValue').textContent=score(last);$('#scoreCaption').textContent='Reflection indicator · not a diagnosis';$('#gaugeProgress').style.strokeDashoffset=339-339*score(last)/100;}
 if($('#reportTotal'))$('#reportTotal').textContent=list.length;
 const seven=list.filter(x=>now-dt(x)<604800000),monthly=list.filter(x=>dt(x).getMonth()===now.getMonth()&&dt(x).getFullYear()===now.getFullYear());
 if($('#reportWeek'))$('#reportWeek').textContent=average(seven.map(score))===null?'—':average(seven.map(score));
