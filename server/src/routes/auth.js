@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
 const User = require('../models/User');
 const requireAuth = require('../middleware/auth');
+const { issueCsrf } = require('../middleware/csrf');
 
 const router = express.Router();
 const authLimiter = rateLimit({
@@ -30,14 +31,14 @@ function cookieOptions(remember = true) {
     sameSite,
     path: '/'
   };
-  if (remember) options.maxAge = 30 * 24 * 60 * 60 * 1000;
+  if (remember) options.maxAge = 7 * 24 * 60 * 60 * 1000;
   return options;
 }
 function issueSession(user, res, remember = true) {
   const token = jwt.sign(
     { sub: user._id.toString(), ver: user.sessionVersion || 0 },
     process.env.JWT_SECRET,
-    { expiresIn: remember ? '30d' : '1d' }
+    { expiresIn: remember ? '7d' : '12h' }
   );
   res.cookie('mindmetric_token', token, cookieOptions(remember));
 }
@@ -80,6 +81,8 @@ async function sendResetEmail(user, resetUrl) {
     throw new Error(`Resend email failed: ${response.status} ${detail}`);
   }
 }
+
+router.get('/csrf', (req, res) => res.json({ csrfToken: issueCsrf(req, res) }));
 
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
@@ -190,10 +193,20 @@ router.get('/me', async (req, res, next) => {
   }
 });
 
-router.post('/logout', (req, res) => {
+router.post('/logout', async (req, res, next) => {
+  try {
+    const token = req.cookies?.mindmetric_token;
+    if (token) {
+      try {
+        const payload = jwt.verify(token, process.env.JWT_SECRET);
+        await User.updateOne({ _id: payload.sub }, { $inc: { sessionVersion: 1 } });
+      } catch (_) { /* An expired/invalid token is already unusable. */ }
+    }
+  } catch (error) { return next(error); }
   const options = cookieOptions();
   delete options.maxAge;
   res.clearCookie('mindmetric_token', options);
+  res.clearCookie('mindmetric_csrf', { httpOnly: false, secure: process.env.NODE_ENV === 'production' || process.env.COOKIE_SAME_SITE === 'none', sameSite: process.env.COOKIE_SAME_SITE || 'lax', path: '/api' });
   res.status(204).end();
 });
 
