@@ -1325,6 +1325,10 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
             </section>
             <section class="profile-card settings-card"><div class="settings-card-heading"><span class="settings-card-icon">⇩</span><div><h3>Your data & privacy</h3><p>Keep a copy of the information currently available to your account or this device.</p></div></div>
               <div class="settings-row"><div><strong>Export my data</strong><small>Download available profile, check-in, journal and relaxation records.</small></div><button class="secondary-btn" id="mmExportData" type="button">Export data</button></div>
+              <div class="settings-row"><div><strong>Optional analytics</strong><small>Allow optional product-usage analytics to help improve MindMetric. This does not change your wellness records.</small></div><label class="mm-switch"><input id="mmConsentAnalytics" type="checkbox"><span></span></label></div>
+              <div class="settings-row"><div><strong>Product updates</strong><small>Allow optional product announcements and updates.</small></div><label class="mm-switch"><input id="mmConsentMarketing" type="checkbox"><span></span></label></div>
+              <div class="settings-actions"><button class="secondary-btn" id="mmSavePrivacyConsent" type="button">Save privacy choices</button></div>
+              <p class="settings-feedback" id="mmReminderStatus" role="status" aria-live="polite">Essential account processing is required to provide the service. Optional choices can be changed at any time.</p>
               <div class="settings-row"><div><strong>Reset appearance</strong><small>Restore default theme and accessibility preferences. Records stay untouched.</small></div><button class="secondary-btn" id="mmResetAppearance" type="button">Reset</button></div>
               <p class="settings-feedback">Export creates a JSON file on your device. It does not share your information with anyone.</p>
             </section>
