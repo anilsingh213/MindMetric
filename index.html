@@ -1340,6 +1340,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="feature-modal" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="featureTitle"><div class="feature-dialog"><div class="feature-dialog-head"><div><h3 id="featureTitle">Wellness tool</h3><p id="featureDescription"></p></div><button class="feature-close" id="featureClose" type="button" aria-label="Close">×</button></div><div id="featureBody"></div></div></div>
   <div class="breath-modal" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="breathTitle"><div class="modal-card"><div class="eyebrow">A MOMENT FOR YOU</div><h3 id="breathTitle">Let's slow things down.</h3><p>Follow the gentle rhythm. No need to force your breath.</p><div class="breath-orb" id="breathOrb"><strong id="breathCue">Ready?</strong></div><div style="font:700 12px Manrope" id="breathTimer">2:00</div><button class="primary-btn" id="beginBreath">Begin exercise</button><br><button class="modal-close" id="closeBreath">Close for now</button></div></div>
 </div>
+<script src="./mindmetric-api.js?v=1"></script>
 <script>
   const $ = (s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
   const toast=(message)=>{const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)};
@@ -1391,13 +1392,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     const endpoints=paths.map(path=>root+path);
     window.MINDMETRIC_PAGE_API_STATUS={page,endpoint:endpoints.length===1?endpoints[0]:endpoints,source:'loading',loadedAt:new Date().toISOString()};
     try{
-      const responses=await Promise.all(paths.map(path=>fetch(root+path,{credentials:'include',headers:{Accept:'application/json'},signal:controller.signal})));
-      const payloads=await Promise.all(responses.map(async response=>{
-        const data=await response.json().catch(()=>({}));
-        if(response.status===401){window.dispatchEvent(new Event('mindmetric:auth-expired'));throw new Error('Your sign-in session has expired.');}
-        if(!response.ok)throw new Error(data.message||'Could not load this page data.');
-        return data;
-      }));
+      const payloads=await Promise.all(paths.map(path=>window.MindMetricAPI.request(path,{signal:controller.signal})));
       if(controller.signal.aborted||sessionStorage.getItem('mindmetric_active_page')!==page)return;
       const data=page==='history'?{checkIns:payloads[0].checkIns||payloads[0].assessments||[],journalEntries:payloads[1].entries||[],gameSessions:payloads[2].sessions||[]}:payloads[0];
       window.MINDMETRIC_PAGE_DATA=window.MINDMETRIC_PAGE_DATA||{};
@@ -1513,20 +1508,11 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
     document.getElementById('loginSignupPrompt').hidden = registering;
   }
   async function request(path, payload) {
-    let response;
-    try {
-      response = await fetch(API + path, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(payload)
-      });
-    } catch (error) {
-      throw new Error('MindMetric API is not reachable yet. Please try again when the backend is running.');
-    }
-    const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.');
-    return data;
+    return window.MindMetricAPI.request('/api/auth' + path, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      authRequired: false
+    });
   }
   function enterApp(user, guest=false, startAtHome=false) {
     document.body.classList.add('mm-app-active');
@@ -1577,7 +1563,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   }
   async function leaveApp() {
     if (currentUser) {
-      try { await fetch(API + '/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+      try { await window.MindMetricAPI.request('/api/auth/logout', { method: 'POST', authRequired: false }); } catch (_) {}
     }
     sessionStorage.removeItem('mindmetric_mode');
     sessionStorage.removeItem('mindmetric_user');
