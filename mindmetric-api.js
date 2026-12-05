@@ -1,13 +1,16 @@
 (function(){
   'use strict';
   function root(){
-    return String(window.MINDMETRIC_API_ROOT || window.MINDMETRIC_API_URL || 'https://mindmetric-egrl.onrender.com').replace(/\\/+$/,'');
+    let value=String(window.MINDMETRIC_API_ROOT || window.MINDMETRIC_API_URL || 'https://mindmetric-egrl.onrender.com');
+    while(value.endsWith('/'))value=value.slice(0,-1);
+    return value;
   }
   async function request(path, options={}){
     const {authRequired=true,headers={},...fetchOptions}=options;
-    const url=/^https?:\\/\\//i.test(path)?path:root()+(path.startsWith('/')?path:'/'+path);
+    const absolute=path.startsWith('https://')||path.startsWith('http://');
+    const url=absolute?path:root()+(path.startsWith('/')?path:'/'+path);
     const requestHeaders={Accept:'application/json',...headers};
-    if(fetchOptions.body!=null && !(fetchOptions.body instanceof FormData) && !Object.keys(requestHeaders).some(k=>k.toLowerCase()==='content-type')){
+    if(fetchOptions.body!=null && typeof FormData!=='undefined' && !(fetchOptions.body instanceof FormData) && !Object.keys(requestHeaders).some(k=>k.toLowerCase()==='content-type')){
       requestHeaders['Content-Type']='application/json';
     }
     let response;
@@ -20,9 +23,7 @@
       throw networkError;
     }
     const data=response.status===204?{}:await response.json().catch(()=>({}));
-    if(response.status===401 && authRequired){
-      window.dispatchEvent(new Event('mindmetric:auth-expired'));
-    }
+    if(response.status===401 && authRequired)window.dispatchEvent(new Event('mindmetric:auth-expired'));
     if(!response.ok){
       const error=new Error(data.message||'The request could not be completed. Please try again.');
       error.status=response.status;
