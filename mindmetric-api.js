@@ -31,7 +31,13 @@
       networkError.cause=error;
       throw networkError;
     }
-    const data=response.status===204?{}:await response.json().catch(()=>({}));
+    let data=response.status===204?{}:await response.json().catch(()=>({}));
+    if(response.status===403 && String(data.error?.code||'').startsWith('CSRF_TOKEN_') && !fetchOptions._csrfRetried){
+      csrfToken='';
+      requestHeaders['X-CSRF-Token']=await getCsrfToken();
+      response=await fetch(url,{credentials:'include',...fetchOptions,headers:requestHeaders});
+      data=response.status===204?{}:await response.json().catch(()=>({}));
+    }
     if(response.status===401 && authRequired)window.dispatchEvent(new Event('mindmetric:auth-expired'));
     if(response.ok && String(path).includes('/api/auth/logout'))csrfToken='';
     if(!response.ok){
