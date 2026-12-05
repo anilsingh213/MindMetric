@@ -65,16 +65,29 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api', apiInfoRoutes);
 
-app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));
+app.use((req, res) => res.status(404).json({
+  success: false,
+  error: { code: 'ROUTE_NOT_FOUND', message: 'Route not found.' },
+  message: 'Route not found.'
+}));
 
 app.use((error, req, res, next) => {
+  const send = (status, code, message) => res.status(status).json({
+    success: false,
+    error: { code, message },
+    message
+  });
   if (error.message === 'Origin is not allowed by CORS.') {
-    return res.status(403).json({ message: 'This website is not allowed to access the API.' });
+    return send(403, 'ORIGIN_NOT_ALLOWED', 'This website is not allowed to access the API.');
   }
-  if (error.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON request body.' });
-  if (error.name === 'CastError') return res.status(400).json({ message: 'Invalid resource identifier.' });
-  console.error(error);
-  res.status(500).json({ message: 'Something went wrong. Please try again.' });
+  if (error.type === 'entity.parse.failed') return send(400, 'INVALID_JSON', 'Invalid JSON request body.');
+  if (error.type === 'entity.too.large') return send(413, 'REQUEST_TOO_LARGE', 'Request body is too large.');
+  if (error.name === 'CastError') return send(400, 'INVALID_RESOURCE_ID', 'Invalid resource identifier.');
+  if (error.name === 'ValidationError') return send(400, 'VALIDATION_ERROR', 'Please check the submitted information.');
+  if (error.code === 11000) return send(409, 'RESOURCE_CONFLICT', 'A record with this information already exists.');
+  // Log only request metadata; never serialize request bodies, cookies or database errors.
+  console.error('Unhandled API error:', error.name || 'Error', req.method, req.originalUrl);
+  return send(500, 'INTERNAL_ERROR', 'Something went wrong. Please try again.');
 });
 
 async function start() {
