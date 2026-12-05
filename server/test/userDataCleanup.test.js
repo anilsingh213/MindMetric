@@ -23,7 +23,7 @@ function fakeModels(){
 test('wellness data deletion clears assessments, journals, activity, games and relaxation sessions while preserving favorites',async()=>{
   const {calls,models}=fakeModels();
   await deleteUserData('user-123',{models});
-  assert.equal(calls.length,7);
+  assert.equal(calls.length,6);
   assert.ok(calls.some(x=>x.model==='StressAssessment'&&x.method==='deleteMany'));
   assert.ok(calls.some(x=>x.model==='JournalEntry'&&x.method==='deleteMany'));
   assert.ok(calls.some(x=>x.model==='BehaviorEvent'&&x.method==='deleteMany'));
@@ -36,7 +36,7 @@ test('wellness data deletion clears assessments, journals, activity, games and r
 test('account deletion removes all user-owned records and the user document',async()=>{
   const {calls,models}=fakeModels();
   await deleteUserData('user-456',{models,includeAccount:true});
-  assert.equal(calls.length,6);
+  assert.equal(calls.length,7);
   assert.ok(calls.some(x=>x.model==='RelaxationActivity'&&x.method==='deleteMany'));
   assert.ok(calls.some(x=>x.model==='ProfileImage'&&x.method==='deleteMany'));
   assert.ok(calls.some(x=>x.model==='User'&&x.method==='deleteOne'&&x.query._id==='user-456'));
