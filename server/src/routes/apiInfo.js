@@ -46,7 +46,7 @@ const endpoints = [
     ['POST', '/api/games/session', 'Save a game session'],
     ['DELETE', '/api/games/session/{id}', 'Delete a game session']
   ]},
-  { module: 'Profile and settings', basePath: 'Account resources', access: 'Authenticated', routes: [
+  { module: 'AI wellness assistant', basePath: '/api/assistant', access: 'Authenticated · explicit per-request consent', routes: [\n    ['POST', '/api/assistant/chat', 'Send a wellness message with optional personal context'],\n    ['POST', '/api/assistant/journal-summary', 'Summarize recent private journal entries'],\n    ['POST', '/api/assistant/weekly-reflection', 'Generate a weekly wellness reflection'],\n    ['POST', '/api/assistant/recommendations', 'Generate personalized wellness suggestions']\n  ]},\n  { module: 'Profile and settings', basePath: 'Account resources', access: 'Authenticated', routes: [
     ['GET', '/api/profile', 'Load profile'],
     ['PUT', '/api/profile', 'Update profile'],
     ['DELETE', '/api/profile/data', 'Delete wellness history'],
@@ -104,7 +104,7 @@ router.get('/openapi.json', (req, res) => {
       },
       '/api/relaxation': { get: { tags: ['Relaxation toolkit'], summary: 'Get relaxation favorites and sessions', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Relaxation data' } } } },
       '/api/games': { get: { tags: ['Game Zone'], summary: 'List game sessions', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Game sessions' } } } },
-      '/api/profile': {
+      '/api/assistant/chat': { post: { tags: ['AI wellness assistant'], summary: 'Send a consented wellness message', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Validated wellness response' }, '400': { description: 'Consent or message validation failed' }, '401': { description: 'Authentication required' } } } },\n      '/api/assistant/journal-summary': { post: { tags: ['AI wellness assistant'], summary: 'Summarize the user’s recent journal entries', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Journal summary' } } } },\n      '/api/assistant/weekly-reflection': { post: { tags: ['AI wellness assistant'], summary: 'Create a weekly reflection from the user’s records', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Weekly reflection' } } } },\n      '/api/assistant/recommendations': { post: { tags: ['AI wellness assistant'], summary: 'Create personalized wellness suggestions', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Wellness suggestions' } } } },\n      '/api/profile': {
         get: { tags: ['Profile and settings'], summary: 'Get profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile data' } } },
         put: { tags: ['Profile and settings'], summary: 'Update profile', security: [{ sessionCookie: [] }], responses: { '200': { description: 'Profile updated' }, '400': { description: 'Invalid input' } } }
       },
