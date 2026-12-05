@@ -38,12 +38,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=s=>{const e=$('#toast');if(!e)return;e.textContent=s;e.classList.add('show');clearTimeout(window.mmToast);window.mmToast=setTimeout(()=>e.classList.remove('show'),2800)};
 function syncNotice(selector,message){
  const host=$(selector);if(!host)return;
- let notice=host.querySelector(':scope > .mm-sync-notice');
+ let notice=host.querySelector('.mm-sync-notice');
  if(!message){notice?.remove();return;}
  if(!notice){
   notice=document.createElement('div');notice.className='mm-sync-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
-  const page=host.closest('.page')||host;
-  const anchor=page.querySelector('.greeting,.page-heading');
+  const anchor=selector==='#page-home'?host.querySelector('.greeting'):null;
   if(anchor)anchor.insertAdjacentElement('afterend',notice);else host.insertBefore(notice,host.firstChild);
  }
  notice.replaceChildren();
