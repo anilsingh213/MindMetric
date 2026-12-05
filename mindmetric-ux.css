@@ -268,3 +268,31 @@ input[type=checkbox],input[type=radio]{accent-color:var(--mm-brand)}
  .mm-ai-actions{display:grid;grid-template-columns:1fr}
  .mm-ai-actions button{width:100%}
 }
+
+/* Phase 5 — analytics, reporting and evidence-led wellness plans */
+.mm-analytics-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.mm-analytics-controls label{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--mm-muted)}
+.mm-analytics-controls select{min-height:38px;padding:7px 10px;border:1px solid var(--mm-line);border-radius:10px;background:#fff;color:var(--mm-ink);font:700 11px 'DM Sans',sans-serif}
+.mm-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mm-trend-chart{height:142px;display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:8px 2px 0}
+.mm-trend-column{height:100%;min-width:13px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.mm-trend-bar{width:min(100%,18px);min-height:3px;border-radius:5px 5px 2px 2px;display:block}
+.mm-trend-bar.stress{background:linear-gradient(180deg,#f59e8b,#e76f51)}
+.mm-trend-bar.mood{background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+.mm-trend-column small{font-size:8px;color:var(--mm-muted);white-space:nowrap}
+.mm-sleep-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mm-sleep-metrics>div{padding:11px 9px;border:1px solid var(--mm-line);border-radius:12px;background:#fafaff;min-width:0}
+.mm-sleep-metrics small{display:block;font-size:8px;letter-spacing:.5px;color:var(--mm-muted);font-weight:800}
+.mm-sleep-metrics b{display:block;margin-top:7px;font:800 17px Manrope;color:var(--mm-ink);overflow-wrap:anywhere}
+.mm-wellness-plan{margin:18px 0;padding:18px;border:1px solid #e4def8;border-radius:19px;background:linear-gradient(145deg,#fff,#faf8ff)}
+.mm-wellness-plan .detect-dashboard-head{margin-bottom:12px}
+.mm-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mm-plan-card{padding:15px;border:1px solid var(--mm-line);border-radius:15px;background:#fff;min-width:0}
+.mm-plan-top{display:flex;justify-content:space-between;gap:8px;color:var(--mm-muted);font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.mm-plan-priority{padding:4px 7px;border-radius:20px;background:#f1edff;color:#6941c6}
+.mm-plan-card h4{font:800 14px/1.35 Manrope;margin:12px 0 7px;color:var(--mm-ink)}
+.mm-plan-card>p{font-size:11px;line-height:1.65;color:#475467;margin:0 0 12px}
+.mm-plan-reason{display:grid;gap:4px;padding:10px;border-radius:11px;background:#f7f8fc;color:#667085;font-size:10px;line-height:1.55}
+.mm-plan-reason b{color:#344054;font-size:9px;letter-spacing:.3px}
+@media(max-width:850px){.mm-analytics-controls{justify-content:flex-start}.mm-analytics-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.mm-analytics-controls{width:100%;justify-content:flex-start}.mm-analytics-controls select{flex:1;min-width:120px}.mm-plan-grid{grid-template-columns:1fr}.mm-sleep-metrics b{font-size:15px}.mm-trend-chart{height:126px}}
