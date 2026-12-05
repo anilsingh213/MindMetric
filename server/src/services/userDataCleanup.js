@@ -21,8 +21,15 @@ async function deleteUserData(userId, options = {}) {
       ? models.RelaxationActivity.deleteMany({ user: userId })
       : models.RelaxationActivity.updateOne({ user: userId }, { $set: { sessions: [] } })
   ];
-  if (includeAccount) operations.push(models.User.deleteOne({ _id: userId }));
-  await Promise.all(operations);
+  const results = await Promise.allSettled(operations);
+  const failures = results.filter(result => result.status === 'rejected');
+  if (failures.length) {
+    const error = new Error('Some user records could not be deleted. The account was retained so deletion can be retried safely.');
+    error.name = 'UserDataDeletionError';
+    error.causes = failures.length;
+    throw error;
+  }
+  if (includeAccount) await models.User.deleteOne({ _id: userId });
 }
 
 module.exports = { deleteUserData };
