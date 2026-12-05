@@ -41,3 +41,20 @@ test('mobile viewport can reach the landing page without document-level horizont
   const widths = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
   expect(widths.content).toBeLessThanOrEqual(widths.viewport + 1);
 });
+
+test('guest dashboard has no critical axe accessibility violations', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /explore as guest/i }).click();
+  await expect(page.locator('#page-home')).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  await testInfo.attach('axe-dashboard-report.json', {
+    body: Buffer.from(JSON.stringify({
+      violations: results.violations.map(item => ({ id:item.id, impact:item.impact, help:item.help, nodes:item.nodes.length })),
+      passes: results.passes.length,
+      incomplete: results.incomplete.length
+    }, null, 2)),
+    contentType: 'application/json'
+  });
+  const critical = results.violations.filter(item => item.impact === 'critical');
+  expect(critical, 'Resolve all critical dashboard accessibility violations').toEqual([]);
+});
