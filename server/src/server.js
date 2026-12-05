@@ -16,6 +16,7 @@ const behaviorRoutes = require('./routes/behavior');
 const gameRoutes = require('./routes/games');
 const dashboardRoutes = require('./routes/dashboard');
 const settingsRoutes = require('./routes/settings');
+const assistantRoutes = require('./routes/assistant');
 const apiInfoRoutes = require('./routes/apiInfo');
 const { csrfProtection } = require('./middleware/csrf');
 
@@ -65,6 +66,7 @@ app.use('/api/behavior', behaviorRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/assistant', assistantRoutes);
 app.use('/api', apiInfoRoutes);
 
 app.use((req, res) => res.status(404).json({
