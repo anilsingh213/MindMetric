@@ -35,7 +35,7 @@ function csrfProtection(req, res, next) {
   const expected = Buffer.from(signature(parts[0]));
   const supplied = Buffer.from(parts[1]);
   if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) {
-    return res.status(403).json({ success: false, error: { code: 'CSRF_TOKEN_INVALID', message: 'Security token invalid. Refresh and try again.' }, message: 'Security token invalid. Refresh and try again.' });
+    return res.status(403).json({ success: false, error: { code: 'CSRF_TOKEN_INVALID', message: 'Security token invalid. Refresh and try again.' }, message: 'Security token invalid. Refresh and try again.', requestId: req.requestId });
   }
   next();
 }
