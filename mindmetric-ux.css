@@ -177,3 +177,23 @@ input[type=checkbox],input[type=radio]{accent-color:var(--mm-brand)}
  .mm-skeleton:after{animation:none!important}
  .tool,.feature-tool,.toolkit-hub-card,.detect-tool-card,.relax-card,.history-record{transition:none!important}
 }
+
+
+/* Visible account-sync feedback and recovery */
+.mm-sync-notice{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ margin:0 0 18px;padding:13px 15px;border:1px solid #fed7aa;border-radius:15px;
+ background:#fffaf3;color:#9a3412;font-size:12px;line-height:1.55;
+ box-shadow:var(--mm-shadow-sm)
+}
+.mm-sync-copy{min-width:0}
+.mm-sync-retry{
+ flex:0 0 auto;min-height:36px;padding:8px 12px;border:1px solid #fdba74;
+ border-radius:10px;background:#fff;color:#9a3412;font-size:11px;font-weight:800
+}
+.mm-sync-retry:hover{background:#fff1df}
+.mm-sync-retry:focus-visible{outline:0;box-shadow:var(--mm-focus)}
+@media(max-width:560px){
+ .mm-sync-notice{align-items:flex-start;flex-direction:column;gap:9px;padding:12px}
+ .mm-sync-retry{width:100%}
+}
