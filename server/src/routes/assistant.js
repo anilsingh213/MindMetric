@@ -20,7 +20,7 @@ router.post('/chat',async(req,res,next)=>{
   if(!message||message.length>1000)return res.status(400).json({message:'Message must contain 1 to 1,000 characters.'});
   if(detectCrisis(message))return res.json({reply:crisisResponse(),mode:'safety',disclaimer:'MindMetric is not an emergency service.'});
   let context={message};
-  if(req.body.includeContext===true){const [checks,entries]=await Promise.all([loadCheckins(req.user._id,7),loadJournals(req.user._id,7)]);context={...context,checkins:compactCheckins(checks),journalExcerpts:entries.slice(0,3).map(x=>({date:x.createdAt,text:x.body.slice(0,900)}))};}
+  if(req.body.includeContext===true){const [checks,entries]=await Promise.all([loadCheckins(req.user._id,7),loadJournals(req.user._id,7)]);if(entries.some(x=>detectCrisis(x.body)))return res.json({reply:crisisResponse(),mode:'safety',disclaimer:'MindMetric is not an emergency service.'});context={...context,checkins:compactCheckins(checks),journalExcerpts:entries.slice(0,3).map(x=>({date:x.createdAt,text:x.body.slice(0,900)}))};}
   const result=await generateWellnessText('chat',context);
   res.json({reply:result.text,mode:result.mode,notice:result.notice||null,disclaimer:'General wellness support only; not a diagnosis, treatment, or emergency service.'});
  }catch(error){next(error);}
