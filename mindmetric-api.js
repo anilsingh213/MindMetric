@@ -5,11 +5,20 @@
     while(value.endsWith('/'))value=value.slice(0,-1);
     return value;
   }
+  let csrfToken='';
+  let csrfPromise=null;
+  async function getCsrfToken(){
+    if(csrfToken)return csrfToken;
+    if(!csrfPromise)csrfPromise=fetch(root()+'/api/auth/csrf',{method:'GET',credentials:'include',headers:{Accept:'application/json'}}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok||!data.csrfToken)throw new Error('Could not establish a secure session. Refresh and try again.');csrfToken=data.csrfToken;return csrfToken;}).finally(()=>{csrfPromise=null;});
+    return csrfPromise;
+  }
   async function request(path, options={}){
     const {authRequired=true,headers={},...fetchOptions}=options;
     const absolute=path.startsWith('https://')||path.startsWith('http://');
     const url=absolute?path:root()+(path.startsWith('/')?path:'/'+path);
     const requestHeaders={Accept:'application/json',...headers};
+    const method=String(fetchOptions.method||'GET').toUpperCase();
+    if(!['GET','HEAD','OPTIONS'].includes(method))requestHeaders['X-CSRF-Token']=await getCsrfToken();
     if(fetchOptions.body!=null && typeof FormData!=='undefined' && !(fetchOptions.body instanceof FormData) && !Object.keys(requestHeaders).some(k=>k.toLowerCase()==='content-type')){
       requestHeaders['Content-Type']='application/json';
     }
@@ -35,6 +44,7 @@
   }
   window.MindMetricAPI=Object.freeze({
     request,
+    refreshCsrf:()=>{csrfToken='';return getCsrfToken();},
     get:(path,options={})=>request(path,{...options,method:'GET'}),
     post:(path,body,options={})=>request(path,{...options,method:'POST',body:body==null?undefined:typeof body==='string'?body:JSON.stringify(body)}),
     put:(path,body,options={})=>request(path,{...options,method:'PUT',body:body==null?undefined:typeof body==='string'?body:JSON.stringify(body)}),
