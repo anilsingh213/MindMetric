@@ -71,7 +71,7 @@ router.put('/', async (req, res, next) => {
 
     req.user.name = cleanName;
     if (cleanPhoto) {
-      const match = cleanPhoto.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+      const match = cleanPhoto.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
       if (!match) return res.status(400).json({ message: 'The profile image is invalid.' });
       const imageBuffer = Buffer.from(match[2], 'base64');
       if (!imageBuffer.length || imageBuffer.length > 512 * 1024) return res.status(400).json({ message: 'Profile images must be smaller than 500 KB.' });
