@@ -99,13 +99,13 @@ router.get('/export', async (req, res, next) => {
     const [assessments, journal, relaxation, activity, games, image] = await Promise.all([
       StressAssessment.find({ user: userId }).lean(), JournalEntry.find({ user: userId }).lean(),
       RelaxationActivity.findOne({ user: userId }).lean(), BehaviorEvent.find({ user: userId }).lean(),
-      GamePlay.find({ user: userId }).lean(), ProfileImage.findOne({ user: userId }).select('contentType updatedAt').lean()
+      GamePlay.find({ user: userId }).lean(), ProfileImage.findOne({ user: userId }).select('+data contentType updatedAt').lean()
     ]);
     const exported = {
       exportVersion: 1, exportedAt: new Date().toISOString(),
       account: { id: req.user._id, name: req.user.name, email: req.user.email, age: req.user.age, heightCm: req.user.heightCm, weightKg: req.user.weightKg, averageSleepHours: req.user.averageSleepHours, occupation: req.user.occupation, activityLevel: req.user.activityLevel, gender: req.user.gender, foodHabits: req.user.foodHabits, personalStressTriggers: req.user.personalStressTriggers, emergencyContact: req.user.emergencyContact, privacyConsent: req.user.privacyConsent },
       assessments, journal, relaxation, activity, games,
-      profileImage: image ? { stored: true, contentType: image.contentType, updatedAt: image.updatedAt } : { stored: false }
+      profileImage: image ? { stored: true, contentType: image.contentType, updatedAt: image.updatedAt, data: 'data:' + image.contentType + ';base64,' + image.data.toString('base64') } : { stored: false }
     };
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="mindmetric-data-export.json"');
