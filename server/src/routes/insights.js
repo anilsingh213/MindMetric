@@ -2,6 +2,7 @@ const express = require('express');
 const StressAssessment = require('../models/StressAssessment');
 const JournalEntry = require('../models/JournalEntry');
 const requireAuth = require('../middleware/auth');
+const { buildAnalytics } = require('../services/analytics');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -15,6 +16,20 @@ const pearson = pairs => {
   const dy = Math.sqrt(ys.reduce((s,y)=>s+(y-my)**2,0));
   return dx && dy ? Number((numerator/(dx*dy)).toFixed(3)) : null;
 };
+
+router.get('/analytics', async (req,res,next)=>{
+  try {
+    const rangeDays = Number.parseInt(req.query.range,10) || 30;
+    if (![7,30,90].includes(rangeDays)) return res.status(400).json({message:'Choose an analytics range of 7, 30 or 90 days.'});
+    const since = new Date();
+    since.setHours(0,0,0,0);
+    since.setDate(since.getDate()-(rangeDays*2));
+    const assessments = await StressAssessment.find({user:req.user._id,createdAt:{$gte:since}})
+      .sort({createdAt:1})
+      .select('mood moodLabel reflectionScore weightedStressIndex pss4Score sleepQuality workloadLevel energyLevel tensionLevel sleepHours bedtime wakeTime moodTriggers mainStressor createdAt');
+    res.json(buildAnalytics({assessments,rangeDays}));
+  } catch(error){next(error);}
+});
 
 router.get('/weekly', async (req, res, next) => {
   try {
@@ -39,7 +54,7 @@ router.get('/weekly', async (req, res, next) => {
     const journalSignals = journalEntries.map(entry=>{
       const text=entry.body.toLowerCase(), words=text.match(/[a-z']+/g)||[];
       const hits=negativeWords.reduce((n,w)=>n+(text.match(new RegExp('\\b'+w+'\\b','g'))||[]).length,0);
-      const firstPerson=(text.match(/\b(i|me|my|mine|myself)\b/g)||[]).length;
+      const firstPerson=(text.match(/\\b(i|me|my|mine|myself)\\b/g)||[]).length;
       return {createdAt:entry.createdAt,negativeTermCount:hits,negativeTermRate:words.length?Number((hits/words.length*100).toFixed(1)):0,firstPersonCount:firstPerson};
     });
     res.json({
@@ -50,10 +65,7 @@ router.get('/weekly', async (req, res, next) => {
       pss4Average:avg(assessments.map(x=>x.pss4Score).filter(Number.isFinite)),
       dailyTrend:daily,
       sleepStressCorrelation:{sampleSize:sleepPairs.length,pearson:pearson(sleepPairs),message:sleepPairs.length<3?'At least 3 paired sleep and stress records are needed.':'Correlation describes association, not cause.'},
-      repeatedTriggers,
-      journalSignals,
-      checkIns:assessments,
-      assessments,
+      repeatedTriggers,journalSignals,checkIns:assessments,assessments,
       disclaimer:'MindMetric uses self-reported wellness signals and simple text heuristics. It is not a validated clinical assessment, diagnosis, or substitute for professional care.'
     });
   } catch(error) { next(error); }
