@@ -133,6 +133,7 @@ router.delete('/account', async (req, res, next) => {
       sameSite: process.env.COOKIE_SAME_SITE || 'lax',
       path: '/'
     });
+    res.clearCookie('mindmetric_csrf', { httpOnly: false, secure: process.env.NODE_ENV === 'production' || process.env.COOKIE_SAME_SITE === 'none', sameSite: process.env.COOKIE_SAME_SITE || 'lax', path: '/api' });
     res.json({ message: 'Your account and associated wellness data have been deleted.' });
   } catch (error) { next(error); }
 });
@@ -140,7 +141,7 @@ router.delete('/account', async (req, res, next) => {
 router.delete('/data', async (req, res, next) => {
   try {
     await deleteUserData(req.user._id);
-    res.json({ message: 'Your check-ins, journal entries, game history, relaxation session history and app-usage history have been deleted.' });
+    res.json({ message: 'Your check-ins, journal entries, game history, relaxation session history, app-usage history and stored profile photo have been deleted.' });
   } catch (error) { next(error); }
 });
 
