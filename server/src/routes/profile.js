@@ -1,10 +1,5 @@
 const express = require('express');
 const requireAuth = require('../middleware/auth');
-const StressAssessment = require('../models/StressAssessment');
-const JournalEntry = require('../models/JournalEntry');
-const RelaxationActivity = require('../models/RelaxationActivity');
-const BehaviorEvent = require('../models/BehaviorEvent');
-const User = require('../models/User');
 const { deleteUserData } = require('../services/userDataCleanup');
 
 const router = express.Router();
