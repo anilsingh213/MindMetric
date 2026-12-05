@@ -17,7 +17,7 @@ let history=[],current=null,tick=null,elapsed=0,paused=false,sound=true,audio=nu
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-async function apiCall(path,options={}){const r=await fetch(api()+path,{credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});if(r.status===401){window.dispatchEvent(new Event('mindmetric:auth-expired'));throw Error('Your session expired. Please sign in again.');}const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.message||'Could not load game history.');return data;}
+async function apiCall(path,options={}){return window.MindMetricAPI.request(path,options);}
 function loadGuest(){try{return JSON.parse(localStorage.getItem(guestKey)||'[]')}catch(_){return[]}}
 async function loadHistory(){if(account()){try{const d=await apiCall('/api/games');history=d.sessions||[];}catch(e){history=[];showToast(e.message);}}else history=loadGuest();}
 function showToast(msg){const el=host()?.querySelector('.gz-status-toast');if(el){el.textContent=msg;el.hidden=false;setTimeout(()=>{if(el.isConnected)el.hidden=true},2600)}}
