@@ -20,8 +20,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check Game Zone JavaScript syntax
-        run: node --check game-zone.js
+      - name: Check application JavaScript syntax
+        run: |
+          node --check mindmetric-api.js
+          node --check mindmetric-features.js
+          node --check mindmetric-settings.js
+          node --check game-zone.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
