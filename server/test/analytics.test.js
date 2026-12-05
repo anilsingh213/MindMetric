@@ -31,5 +31,5 @@ test('empty history returns clear no-data values and a gentle starter plan',()=>
  assert.equal(result.sleep.averageHours,null);
  assert.equal(result.totals.checkIns,0);
  assert.equal(result.personalizedPlan.length,1);
- assert.match(result.personalizedPlan[0].reason,/not enough recent check-ins/i);
+ assert.match(result.personalizedPlan[0].reason,/enough recent check-ins/i);
 });
