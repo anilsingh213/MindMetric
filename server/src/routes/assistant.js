@@ -29,6 +29,7 @@ router.post('/journal-summary',async(req,res,next)=>{
  try{
   if(!consent(req,res))return;
   const entries=await loadJournals(req.user._id,14);
+  if(entries.some(x=>detectCrisis(x.body)))return res.json({summary:crisisResponse(),entryCount:entries.length,periodDays:14,mode:'safety',disclaimer:'A journal reflection is not an emergency service.'});
   const result=await generateWellnessText('journal-summary',{entries:entries.map(x=>({date:x.createdAt,prompt:x.prompt,text:x.body.slice(0,1800)}))});
   res.json({summary:result.text,entryCount:entries.length,periodDays:14,mode:result.mode,notice:result.notice||null,disclaimer:'A reflective summary of your writing, not a psychological assessment or diagnosis.'});
  }catch(error){next(error);}
@@ -37,6 +38,7 @@ router.post('/weekly-reflection',async(req,res,next)=>{
  try{
   if(!consent(req,res))return;
   const [checks,entries]=await Promise.all([loadCheckins(req.user._id,7),loadJournals(req.user._id,7)]);
+  if(entries.some(x=>detectCrisis(x.body)))return res.json({reflection:crisisResponse(),checkInCount:checks.length,journalEntryCount:entries.length,periodDays:7,mode:'safety',disclaimer:'A weekly reflection is not an emergency service.'});
   const triggers={};checks.forEach(x=>(x.moodTriggers||[]).forEach(t=>triggers[t]=(triggers[t]||0)+1));
   const topTriggers=Object.entries(triggers).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
   const result=await generateWellnessText('weekly-reflection',{checkins:compactCheckins(checks),journalEntries:entries.map(x=>({date:x.createdAt,text:x.body.slice(0,1000)})),topTriggers});
