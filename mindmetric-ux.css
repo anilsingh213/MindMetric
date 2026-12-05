@@ -296,3 +296,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--mm-brand)}
 .mm-plan-reason b{color:#344054;font-size:9px;letter-spacing:.3px}
 @media(max-width:850px){.mm-analytics-controls{justify-content:flex-start}.mm-analytics-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.mm-analytics-controls{width:100%;justify-content:flex-start}.mm-analytics-controls select{flex:1;min-width:120px}.mm-plan-grid{grid-template-columns:1fr}.mm-sleep-metrics b{font-size:15px}.mm-trend-chart{height:126px}}
+
+/* Phase 6 — keyboard access and reduced visual work */
+.mm-skip-link{position:fixed;z-index:10000;top:10px;left:10px;transform:translateY(-160%);padding:11px 15px;border-radius:10px;background:#101828;color:#fff;font:700 13px/1.3 'DM Sans',sans-serif;box-shadow:0 8px 24px rgba(16,24,40,.2)}
+.mm-skip-link:focus{transform:translateY(0);outline:3px solid #a7f3d0;outline-offset:3px}
+#main-content:focus,#landing-main-content:focus{outline:none}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
