@@ -37,13 +37,15 @@ function normalizeAssessment(input={}) {
   if (physicalItems.length > PHYSICAL.length || physicalItems.some(item => !item || !PHYSICAL.includes(item.symptom))) throw new Error('Invalid physical symptom selections.');
   const physical = { items: physicalItems.map(item => ({symptom:item.symptom,intensity:boundedInt(item.intensity,1,10,'Symptom intensity'),frequency:FREQUENCIES.includes(item.frequency)?item.frequency:'sometimes'})) };
   const lifestyleIn = input.sleepLifestyle || {};
+  const sleepDifficulty = lifestyleIn.sleepDifficulty == null ? '' : String(lifestyleIn.sleepDifficulty);
+  if (sleepDifficulty && !['Falling asleep','Staying asleep','Waking too early','Not feeling rested'].includes(sleepDifficulty)) throw new Error('Choose a valid sleep follow-up response.');
   const sleepLifestyle = {
     sleepHours: optionalRating(lifestyleIn.sleepHours,0,24,'Sleep duration'),
     sleepQuality: optionalRating(lifestyleIn.sleepQuality,1,5,'Sleep quality'),
     dailyEnergy: optionalRating(lifestyleIn.dailyEnergy,1,5,'Daily energy'),
     activityMinutes: optionalRating(lifestyleIn.activityMinutes,0,1440,'Activity minutes'),
     screenTimeMinutes: optionalRating(lifestyleIn.screenTimeMinutes,0,1440,'Screen time'),
-    sleepDifficulty: typeof lifestyleIn.sleepDifficulty === 'string' ? lifestyleIn.sleepDifficulty.slice(0,80) : '',
+    sleepDifficulty,
     academicPressure: optionalRating(lifestyleIn.academicPressure,1,5,'Academic pressure'),
     workload: optionalRating(lifestyleIn.workload,1,5,'Workload'),
     socialInteraction: optionalRating(lifestyleIn.socialInteraction,1,5,'Social interaction')
@@ -88,6 +90,13 @@ function buildSummary(data) {
   const present=data.availableDimensions||[];
   const missing=['psychological','emotional','physical','sleepLifestyle','triggers','cognitive','reflection'].filter(x=>!present.includes(x));
   const p=data.psychological?.score;
+  const lifestyle=data.sleepLifestyle||{};
+  const suggestions=[];
+  if (Number.isFinite(lifestyle.sleepHours) && lifestyle.sleepHours<7) suggestions.push({topic:'Rest',reason:'You reported less than seven hours of sleep.',suggestion:'If possible, try a consistent wind-down and a realistic bedtime routine.'});
+  if (data.triggers?.selected?.includes('academic-pressure') || data.triggers?.selected?.includes('workload')) suggestions.push({topic:'Pressure',reason:'You selected study or workload pressure.',suggestion:'Choose one next step that can be completed in 15–20 minutes, then take a short pause.'});
+  if ((data.emotional?.items||[]).some(x=>['anxious','overwhelmed','frustrated','emotionally-exhausted'].includes(x.emotion))) suggestions.push({topic:'Emotional reset',reason:'You reported an emotion that may feel demanding.',suggestion:'Try a brief grounding pause or consider talking with someone you trust.'});
+  if ((data.physical?.items||[]).some(x=>x.symptom==='muscle-tension'||x.symptom==='fatigue')) suggestions.push({topic:'Body care',reason:'You reported fatigue or muscle tension.',suggestion:'Consider a gentle stretch, hydration and a short break; seek professional advice for persistent or concerning symptoms.'});
+  if (!suggestions.length) suggestions.push({topic:'Continue noticing',reason:'There is limited information to tailor a suggestion.',suggestion:'Keep checking in when useful and choose one small action that feels supportive.'});
   return {
     availableDimensions:present,
     missingDimensions:missing,
@@ -95,6 +104,7 @@ function buildSummary(data) {
       instrument:data.psychological.instrument,score:p,max:data.psychological.instrument==='PSS-10'?40:16,
       interpretation:'A questionnaire score describing perceived stress over the stated period. It is not a diagnosis; no universal clinical cut-off is applied.'
     }:null,
+    personalizedSuggestions:suggestions,
     indicatorNotice:'Emotional, physical, lifestyle, trigger and cognitive responses are self-reported indicators. They are not combined into a validated overall stress score.',
     confidence:'Completeness only: '+present.length+' of 7 dimensions supplied. This is not diagnostic confidence.'
   };
