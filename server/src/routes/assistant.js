@@ -25,7 +25,7 @@ router.post('/assessment-text-analysis',async(req,res,next)=>{
   if(!assessment)return res.status(404).json({message:'Assessment not found.'});
   if(detectCrisis(reflection))return res.json({analysis:crisisResponse(),mode:'safety',notice:'MindMetric is not an emergency service.'});
   const result=await generateWellnessText('assessment-text-analysis',{reflection});
-  const textAnalysis={summary:result.text,mode:result.mode,providerNotice:result.notice||null,analyzedAt:new Date(),notice:'Tentative language-pattern reflection only. It cannot determine actual stress, provide a diagnosis, or replace professional support.'};
+  const textAnalysis={summary:result.text,mode:result.mode,providerNotice:result.notice||null,consentGrantedAt:new Date(),analyzedAt:new Date(),notice:'Tentative language-pattern reflection only. It cannot determine actual stress, provide a diagnosis, or replace professional support.'};
   assessment.textAnalysis=textAnalysis;
   await assessment.save();
   res.json({textAnalysis,disclaimer:textAnalysis.notice});
