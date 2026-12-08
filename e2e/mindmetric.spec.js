@@ -24,6 +24,7 @@ test('multi-dimensional assessment opens as a guided seven-step flow', async ({ 
   await page.goto('/');
   await page.getByRole('button', { name: /explore as guest/i }).click();
   await page.locator('[data-page="toolkit"]').first().click();
+  await page.locator('[data-open-toolkit-section="detect"]').click();
   await page.locator('[data-tool="assessment"]').click();
   await expect(page.getByRole('dialog', { name: /stress assessment/i })).toBeVisible();
   await expect(page.locator('.mm-assess-progress nav span')).toHaveCount(7);
