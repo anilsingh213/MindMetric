@@ -210,7 +210,7 @@ router.post('/', async (req, res, next) => {
 router.get('/', async (req, res, next) => {
   try {
     const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 30, 1), 100);
-    const checkIns = await StressAssessment.find({ user: req.user._id })
+    const checkIns = await StressAssessment.find({ user: req.user._id, assessmentVersion: { $ne: 2 } })
       .sort({ createdAt: -1 }).limit(limit).select('-__v');
     res.json({ checkIns, assessments: checkIns });
   } catch (error) { next(error); }
