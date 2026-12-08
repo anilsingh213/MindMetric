@@ -7,6 +7,8 @@ const budgets=[
  {file:'index.html',limit:350*1024},
  {file:'mindmetric-api.js',limit:200*1024},
  {file:'mindmetric-features.js',limit:500*1024},
+ {file:'mindmetric-assessment-v2.js',limit:100*1024},
+ {file:'mindmetric-assessment-v2.css',limit:100*1024},
  {file:'mindmetric-settings.js',limit:200*1024},
  {file:'game-zone.js',limit:400*1024},
  {file:'mindmetric-ux.css',limit:400*1024},
