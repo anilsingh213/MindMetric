@@ -20,6 +20,22 @@ test('guest can enter the app and navigate to insights and Game Zone', async ({ 
   await expect(page.locator('#page-gamezone')).toHaveClass(/active/);
 });
 
+test('multi-dimensional assessment opens as a guided seven-step flow', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /explore as guest/i }).click();
+  await page.locator('[data-page="toolkit"]').first().click();
+  await page.locator('[data-tool="assessment"]').click();
+  await expect(page.getByRole('dialog', { name: /stress assessment/i })).toBeVisible();
+  await expect(page.locator('.mm-assess-progress nav span')).toHaveCount(7);
+  await expect(page.locator('.mm-assess-card h2')).toHaveText('Psychological');
+  await page.locator('#mmAssessNext').click();
+  await expect(page.locator('.mm-assess-card h2')).toHaveText('Emotional');
+  await page.locator('#mmAssessBack').click();
+  await expect(page.locator('.mm-assess-card h2')).toHaveText('Psychological');
+  await page.locator('.mm-assess-close').click();
+  await expect(page.locator('#mmMultiAssessment')).toBeHidden();
+});
+
 test('landing page has no critical axe accessibility violations', async ({ page }, testInfo) => {
   await page.goto('/');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
