@@ -89,6 +89,29 @@ async function save(){
  }catch(e){alert(e.message||'Unable to save the assessment. Please try again.');if(btn){btn.disabled=false;btn.textContent='Save assessment';}}
  finally{saving=false;}
 }
-async function history(){try{const [data,summary]=await Promise.all([window.MindMetricAPI.get('/api/checkins/multidimensional/history?limit=30'),window.MindMetricAPI.get('/api/checkins/multidimensional/summary?range=30')]);const rows=data.assessments||[];const root=shell();root.innerHTML='<div class="mm-assess-dialog"><header class="mm-assess-header"><div><span>YOUR WELLNESS JOURNEY</span><h1>Assessment history</h1></div><button class="mm-assess-close" aria-label="Close">×</button></header><div class="mm-assess-history">'+(rows.length?rows.map(x=>'<article><b>'+new Date(x.createdAt).toLocaleString()+'</b><p>'+(x.assessmentSummary?.availableDimensions?.length||0)+' of 7 dimensions · '+(x.multidimensional?.psychological?.instrument?x.multidimensional.psychological.instrument+' '+x.multidimensional.psychological.score:'No questionnaire score')+'</p></article>').join(''):'<p>No multi-dimensional assessments saved yet.</p>')+'</div></div>';root.hidden=false;root.querySelector('.mm-assess-close').onclick=close;root.querySelector('.mm-assess-close').focus();root.querySelector('#mmAssessRange').onchange=async e=>{try{const x=await window.MindMetricAPI.get('/api/checkins/multidimensional/summary?range='+e.target.value);root.querySelector('#mmAssessSummary').textContent='Last '+e.target.value+' days · '+x.totalAssessments+' assessments · Recurring triggers: '+(x.recurringTriggers||[]).slice(0,3).map(v=>v.name.replaceAll('-',' ')).join(', ');}catch(err){alert(err.message||'Could not load the selected summary.');}};}catch(e){alert(e.message||'Could not load assessment history.');}}
+async function history(){
+ try{
+  const [data,summary]=await Promise.all([
+   window.MindMetricAPI.get('/api/checkins/multidimensional/history?limit=30'),
+   window.MindMetricAPI.get('/api/checkins/multidimensional/summary?range=30')
+  ]);
+  const rows=data.assessments||[],root=shell();
+  const records=rows.length?rows.map(x=>'<article><b>'+new Date(x.createdAt).toLocaleString()+'</b><p>'+(x.assessmentSummary?.availableDimensions?.length||0)+' of 7 dimensions · '+(x.multidimensional?.psychological?.instrument?x.multidimensional.psychological.instrument+' '+x.multidimensional.psychological.score:'No questionnaire score')+'</p><button type="button" class="secondary-btn" data-delete-assessment="'+x._id+'">Delete this assessment</button></article>').join(''):'<p>No multi-dimensional assessments saved yet.</p>';
+  root.innerHTML='<div class="mm-assess-dialog"><header class="mm-assess-header"><div><span>YOUR WELLNESS JOURNEY</span><h1>Assessment history</h1></div><button class="mm-assess-close" aria-label="Close">×</button></header><div class="mm-assess-history"><label class="mm-assess-field">Summary period <select id="mmAssessRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label><div class="mm-assess-note" id="mmAssessSummary">Last 30 days · '+summary.totalAssessments+' assessments · Recurring triggers: '+(summary.recurringTriggers||[]).slice(0,3).map(x=>x.name.replaceAll('-',' ')).join(', ')+'</div>'+records+'</div></div>';
+  root.hidden=false;
+  root.querySelector('.mm-assess-close').onclick=close;
+  root.querySelector('.mm-assess-close').focus();
+  root.querySelector('#mmAssessRange').onchange=async e=>{
+   try{const x=await window.MindMetricAPI.get('/api/checkins/multidimensional/summary?range='+e.target.value);root.querySelector('#mmAssessSummary').textContent='Last '+e.target.value+' days · '+x.totalAssessments+' assessments · Recurring triggers: '+(x.recurringTriggers||[]).slice(0,3).map(v=>v.name.replaceAll('-',' ')).join(', ');}
+   catch(err){alert(err.message||'Could not load the selected summary.');}
+  };
+  root.querySelectorAll('[data-delete-assessment]').forEach(button=>button.onclick=async()=>{
+   if(!confirm('Delete this assessment permanently?'))return;
+   button.disabled=true;
+   try{await window.MindMetricAPI.delete('/api/checkins/'+button.dataset.deleteAssessment);await history();}
+   catch(err){button.disabled=false;alert(err.message||'Could not delete this assessment.');}
+  });
+ }catch(e){alert(e.message||'Could not load assessment history.');}
+}
 window.MindMetricMultiAssessment={start(){previousFocus=document.activeElement;document.body.style.overflow='hidden';step=0;form={};renderStep();},history};
 })();
