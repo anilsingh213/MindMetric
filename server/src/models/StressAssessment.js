@@ -46,9 +46,16 @@ const stressAssessmentSchema = new mongoose.Schema({
   },
   note: { type: String, trim: true, maxlength: 500, default: '' },
   // A self-reflection indicator only; this is not a validated clinical stress score.
-  reflectionScore: { type: Number, min: 0, max: 100, required: true }
+  reflectionScore: { type: Number, min: 0, max: 100, required: true },
+  // Versioned, optional multi-dimensional assessment. Existing check-ins remain readable.
+  assessmentVersion: { type: Number, min: 1, default: 1 },
+  idempotencyKey: { type: String, maxlength: 100, default: null },
+  multidimensional: { type: mongoose.Schema.Types.Mixed, default: null },
+  assessmentSummary: { type: mongoose.Schema.Types.Mixed, default: null },
+  textAnalysis: { type: mongoose.Schema.Types.Mixed, default: null }
 }, { timestamps: true, collection: 'checkins' });
 
 stressAssessmentSchema.index({ user: 1, createdAt: -1 });
+stressAssessmentSchema.index({ user: 1, idempotencyKey: 1 }, { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } });
 
 module.exports = mongoose.model('StressAssessment', stressAssessmentSchema);
