@@ -8,6 +8,8 @@ on:
       - 'index.html'
       - 'mindmetric-api.js'
       - 'mindmetric-features.js'
+      - 'mindmetric-assessment-v2.js'
+      - 'mindmetric-assessment-v2.css'
       - 'mindmetric-settings.js'
       - 'game-zone.js'
       - 'mindmetric-arcade.css'
@@ -51,6 +53,7 @@ jobs:
         run: |
           node --check ../mindmetric-api.js
           node --check ../mindmetric-features.js
+          node --check ../mindmetric-assessment-v2.js
           node --check ../mindmetric-settings.js
       - name: Check frontend JavaScript syntax
         run: |
