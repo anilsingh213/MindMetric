@@ -13,6 +13,7 @@ test('PSS-10 reverses the standard four positively worded items',()=>{
  assert.equal(scorePss10(Array(10).fill(4)),24);
  assert.throws(()=>scorePss10([0,1]),/ten responses/);
 });
+test('PSS-10 cannot be activated before permission is confirmed',()=>{assert.throws(()=>normalizeAssessment({psychological:{instrument:'PSS-10',answers:Array(10).fill(2)}}),/permission is confirmed/);});
 test('normalization keeps dimensions separate and leaves missing answers null',()=>{
  const result=normalizeAssessment({emotional:{items:[{emotion:'anxious',intensity:7,frequency:'often'}]},sleepLifestyle:{sleepHours:5.5},triggers:{selected:['academic-pressure']}});
  assert.deepEqual(result.availableDimensions,['emotional','sleepLifestyle','triggers']);
