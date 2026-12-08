@@ -43,6 +43,7 @@ function normalizeAssessment(input={}) {
     dailyEnergy: optionalRating(lifestyleIn.dailyEnergy,1,5,'Daily energy'),
     activityMinutes: optionalRating(lifestyleIn.activityMinutes,0,1440,'Activity minutes'),
     screenTimeMinutes: optionalRating(lifestyleIn.screenTimeMinutes,0,1440,'Screen time'),
+    sleepDifficulty: typeof lifestyleIn.sleepDifficulty === 'string' ? lifestyleIn.sleepDifficulty.slice(0,80) : '',
     academicPressure: optionalRating(lifestyleIn.academicPressure,1,5,'Academic pressure'),
     workload: optionalRating(lifestyleIn.workload,1,5,'Workload'),
     socialInteraction: optionalRating(lifestyleIn.socialInteraction,1,5,'Social interaction')
