@@ -3,6 +3,7 @@ const express=require('express');
 const rateLimit=require('express-rate-limit');
 const requireAuth=require('../middleware/auth');
 const StressAssessment=require('../models/StressAssessment');
+const mongoose=require('mongoose');
 const JournalEntry=require('../models/JournalEntry');
 const {generateWellnessText,detectCrisis,crisisResponse}=require('../services/aiWellness');
 const router=express.Router();
@@ -13,6 +14,24 @@ const sinceDays=days=>new Date(Date.now()-days*86400000);
 async function loadCheckins(userId,days=7){return StressAssessment.find({user:userId,createdAt:{$gte:sinceDays(days)}}).sort({createdAt:-1}).limit(30).select('mood moodLabel reflectionScore weightedStressIndex sleepHours sleepQuality workloadLevel energyLevel tensionLevel mainStressor moodTriggers createdAt').lean();}
 async function loadJournals(userId,days=14){return JournalEntry.find({user:userId,createdAt:{$gte:sinceDays(days)}}).sort({createdAt:-1}).limit(7).select('body prompt createdAt').lean();}
 const compactCheckins=rows=>rows.map(x=>({date:x.createdAt,mood:x.moodLabel||x.mood,reflectionScore:x.reflectionScore,stressIndex:x.weightedStressIndex,sleepHours:x.sleepHours,stressor:x.mainStressor,triggers:(x.moodTriggers||[]).slice(0,5)}));
+router.post('/assessment-text-analysis',async(req,res,next)=>{
+ try{
+  if(!consent(req,res))return;
+  const reflection=typeof req.body.reflection==='string'?req.body.reflection.trim():'';
+  const assessmentId=String(req.body.assessmentId||'');
+  if(!reflection||reflection.length>2000)return res.status(400).json({message:'Reflection must contain 1 to 2,000 characters.'});
+  if(!mongoose.isValidObjectId(assessmentId))return res.status(400).json({message:'A valid assessment identifier is required.'});
+  const assessment=await StressAssessment.findOne({_id:assessmentId,user:req.user._id,assessmentVersion:2});
+  if(!assessment)return res.status(404).json({message:'Assessment not found.'});
+  if(detectCrisis(reflection))return res.json({analysis:crisisResponse(),mode:'safety',notice:'MindMetric is not an emergency service.'});
+  const result=await generateWellnessText('assessment-text-analysis',{reflection});
+  const textAnalysis={summary:result.text,mode:result.mode,providerNotice:result.notice||null,consentGrantedAt:new Date(),analyzedAt:new Date(),notice:'Tentative language-pattern reflection only. It cannot determine actual stress, provide a diagnosis, or replace professional support.'};
+  assessment.textAnalysis=textAnalysis;
+  await assessment.save();
+  res.json({textAnalysis,disclaimer:textAnalysis.notice});
+ }catch(error){next(error);}
+});
+
 router.post('/chat',async(req,res,next)=>{
  try{
   if(!consent(req,res))return;
