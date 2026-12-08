@@ -20,6 +20,7 @@ test('normalization keeps dimensions separate and leaves missing answers null',(
  assert.equal(result.sleepLifestyle.sleepQuality,null);
  assert.equal(result.emotional.items[0].intensity,7);
 });
+test('fractional sleep duration is preserved',()=>{assert.equal(normalizeAssessment({sleepLifestyle:{sleepHours:7.5}}).sleepLifestyle.sleepHours,7.5);});
 test('normalization validates ranges, enum values and duplicate trigger submissions',()=>{
  assert.throws(()=>normalizeAssessment({emotional:{items:[{emotion:'anxious',intensity:11,frequency:'often'}]}}),/intensity/);
  assert.throws(()=>normalizeAssessment({triggers:{selected:['workload','workload']}}),/Invalid stress trigger/);
