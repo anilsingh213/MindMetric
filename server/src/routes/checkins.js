@@ -28,19 +28,18 @@ router.post('/multidimensional', async (req, res, next) => {
     if (!idempotencyKey || idempotencyKey.length > 100) return res.status(400).json({message:'A valid Idempotency-Key is required.'});
     const existing = await StressAssessment.findOne({user:req.user._id,idempotencyKey}).select('-__v');
     if (existing) return res.status(200).json({assessment:existing,duplicate:true});
-    const multidimensional = normalizeAssessment(req.body);
+    let multidimensional;
+    try { multidimensional = normalizeAssessment(req.body); }
+    catch(validationError) { return res.status(400).json({message:validationError.message}); }
     if (!multidimensional.availableDimensions.length) return res.status(400).json({message:'Complete at least one assessment section before saving.'});
     const assessmentSummary = buildSummary(multidimensional);
     const record = await StressAssessment.create({
       user:req.user._id,
-      mood:'neutral',
       sleepQuality:multidimensional.sleepLifestyle.sleepQuality,
       workloadLevel:multidimensional.sleepLifestyle.workload,
       energyLevel:multidimensional.sleepLifestyle.dailyEnergy,
       tensionLevel:null,
       sleepHours:multidimensional.sleepLifestyle.sleepHours,
-      moodTriggers:[],
-      note:'',
       reflectionScore:null,
       assessmentVersion:2,
       idempotencyKey,
@@ -53,7 +52,6 @@ router.post('/multidimensional', async (req, res, next) => {
       const existing = await StressAssessment.findOne({user:req.user._id,idempotencyKey:String(req.get('Idempotency-Key') || req.body.idempotencyKey || '')}).select('-__v');
       if (existing) return res.status(200).json({assessment:existing,duplicate:true});
     }
-    if (error instanceof Error && !error.name?.includes('Mongo')) return res.status(400).json({message:error.message});
     return next(error);
   }
 });
