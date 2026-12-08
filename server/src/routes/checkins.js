@@ -15,7 +15,13 @@ function isRating(value) {
 }
 
 function calculateReflectionScore({ mood, sleepQuality, workloadLevel, energyLevel, tensionLevel }) {
-  const moodFactor = { great: 1, good: 2, okay: 3, low: 4, rough: 5 }[mood];
+  // Legacy 0–100 reflection indicator only; mood aliases must never produce NaN.
+  const moodFactor = {
+    great:1, happy:1, excited:1, relaxed:1, calm:1,
+    good:2, neutral:3, okay:3, confused:3, tired:4,
+    low:4, sad:4, lonely:4, anxious:5, stressed:5,
+    angry:5, rough:5
+  }[mood] ?? 3;
   const raw = moodFactor * 30 + sleepQuality * 20 + workloadLevel * 20
     + (6 - energyLevel) * 15 + tensionLevel * 15;
   return Math.max(0, Math.min(100, Math.round((raw - 100) / 4)));
