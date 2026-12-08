@@ -37,11 +37,11 @@ function scorePss10(answers) {
 }
 function normalizeAssessment(input={}) {
   const emotionItems = Array.isArray(input.emotional?.items) ? input.emotional.items : [];
-  if (emotionItems.length > EMOTIONS.length || emotionItems.some(item => !item || !EMOTIONS.includes(item.emotion) || !FREQUENCIES.includes(item.frequency))) throw new Error('Invalid emotional assessment responses.');
-  const emotional = { dailyPressure: optionalRating(input.emotional?.dailyPressure,1,10,'Daily pressure'), items: emotionItems.map(item => ({emotion:item.emotion,intensity:boundedInt(item.intensity,1,10,'Emotional intensity'),frequency:item.frequency})) };
+  if (emotionItems.length > EMOTIONS.length || emotionItems.some(item => !item || !EMOTIONS.includes(item.emotion) || (item.frequency!==null&&!FREQUENCIES.includes(item.frequency)))) throw new Error('Invalid emotional assessment responses.');
+  const emotional = { dailyPressure: optionalRating(input.emotional?.dailyPressure,1,10,'Daily pressure'), items: emotionItems.map(item => ({emotion:item.emotion,intensity:item.intensity==null?null:boundedInt(item.intensity,1,10,'Emotional intensity'),frequency:item.frequency||null})) };
   const physicalItems = Array.isArray(input.physical?.items) ? input.physical.items : [];
-  if (physicalItems.length > PHYSICAL.length || physicalItems.some(item => !item || !PHYSICAL.includes(item.symptom))) throw new Error('Invalid physical symptom selections.');
-  const physical = { items: physicalItems.map(item => ({symptom:item.symptom,intensity:boundedInt(item.intensity,1,10,'Symptom intensity'),frequency:FREQUENCIES.includes(item.frequency)?item.frequency:'sometimes'})) };
+  if (physicalItems.length > PHYSICAL.length || physicalItems.some(item => !item || !PHYSICAL.includes(item.symptom) || (item.frequency!=null&&!FREQUENCIES.includes(item.frequency)))) throw new Error('Invalid physical symptom selections.');
+  const physical = { items: physicalItems.map(item => ({symptom:item.symptom,intensity:item.intensity==null?null:boundedInt(item.intensity,1,10,'Symptom intensity'),frequency:item.frequency||null})) };
   const lifestyleIn = input.sleepLifestyle || {};
   const sleepDifficulty = lifestyleIn.sleepDifficulty == null ? '' : String(lifestyleIn.sleepDifficulty);
   if (sleepDifficulty && !['Falling asleep','Staying asleep','Waking too early','Not feeling rested'].includes(sleepDifficulty)) throw new Error('Choose a valid sleep follow-up response.');
