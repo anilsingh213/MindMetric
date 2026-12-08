@@ -70,6 +70,31 @@ router.get('/multidimensional/history', async (req,res,next) => {
   } catch(error){next(error);}
 });
 
+router.get('/multidimensional/summary', async (req,res,next) => {
+  try {
+    const days=Number.parseInt(req.query.range,10)||30;
+    if(![7,30,90].includes(days))return res.status(400).json({message:'Choose a summary range of 7, 30 or 90 days.'});
+    const since=new Date(Date.now()-days*86400000);
+    const rows=await StressAssessment.find({user:req.user._id,assessmentVersion:2,createdAt:{$gte:since}})
+      .sort({createdAt:1}).select('multidimensional assessmentSummary createdAt').lean();
+    const triggerCounts={},emotionCounts={},symptomCounts={},instrumentScores={};
+    rows.forEach(row=>{
+      const data=row.multidimensional||{};
+      (data.triggers?.selected||[]).forEach(key=>triggerCounts[key]=(triggerCounts[key]||0)+1);
+      (data.emotional?.items||[]).forEach(item=>emotionCounts[item.emotion]=(emotionCounts[item.emotion]||0)+1);
+      (data.physical?.items||[]).forEach(item=>symptomCounts[item.symptom]=(symptomCounts[item.symptom]||0)+1);
+      const psych=data.psychological||{};
+      if(psych.instrument&&Number.isFinite(psych.score)){
+        instrumentScores[psych.instrument]=instrumentScores[psych.instrument]||[];
+        instrumentScores[psych.instrument].push({score:psych.score,date:row.createdAt});
+      }
+    });
+    const rank=counts=>Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({name,count}));
+    const questionnaireTrends=Object.fromEntries(Object.entries(instrumentScores).map(([name,values])=>[name,{count:values.length,averageScore:Math.round(values.reduce((sum,x)=>sum+x.score,0)/values.length),latest:values.at(-1),previous:values.length>1?values.at(-2):null}]));
+    res.json({rangeDays:days,totalAssessments:rows.length,recurringTriggers:rank(triggerCounts),recurringEmotions:rank(emotionCounts),recurringPhysicalExperiences:rank(symptomCounts),questionnaireTrends,disclaimer:'Summaries describe the records you chose to enter. They are not a diagnosis or a clinical interpretation.'});
+  } catch(error){next(error);}
+});
+
 router.post('/', async (req, res, next) => {
   try {
     const { mood } = req.body;
