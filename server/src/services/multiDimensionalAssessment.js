@@ -21,6 +21,12 @@ function optionalRating(value, min, max, label) {
   if (value === undefined || value === null || value === '') return null;
   return boundedInt(value, min, max, label);
 }
+function optionalNumber(value,min,max,label){
+  if(value===undefined||value===null||value==='')return null;
+  const number=Number(value);
+  if(!Number.isFinite(number)||number<min||number>max)throw new Error(label+' must be between '+min+' and '+max+'.');
+  return number;
+}
 function scorePss4(answers) {
   if (!Array.isArray(answers) || answers.length !== 4 || answers.some(x => !Number.isInteger(x) || x < 0 || x > 4)) throw new Error('PSS-4 requires four responses from 0 to 4.');
   return answers[0] + (4-answers[1]) + (4-answers[2]) + answers[3];
@@ -40,7 +46,7 @@ function normalizeAssessment(input={}) {
   const sleepDifficulty = lifestyleIn.sleepDifficulty == null ? '' : String(lifestyleIn.sleepDifficulty);
   if (sleepDifficulty && !['Falling asleep','Staying asleep','Waking too early','Not feeling rested'].includes(sleepDifficulty)) throw new Error('Choose a valid sleep follow-up response.');
   const sleepLifestyle = {
-    sleepHours: optionalRating(lifestyleIn.sleepHours,0,24,'Sleep duration'),
+    sleepHours: optionalNumber(lifestyleIn.sleepHours,0,24,'Sleep duration'),
     sleepQuality: optionalRating(lifestyleIn.sleepQuality,1,5,'Sleep quality'),
     dailyEnergy: optionalRating(lifestyleIn.dailyEnergy,1,5,'Daily energy'),
     activityMinutes: optionalRating(lifestyleIn.activityMinutes,0,1440,'Activity minutes'),
