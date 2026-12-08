@@ -13,7 +13,6 @@ const steps=['Psychological','Emotional','Physical','Sleep & lifestyle','Stress 
 function shell(){let root=$('#mmMultiAssessment');if(!root){root=document.createElement('div');root.id='mmMultiAssessment';root.className='mm-assessment-overlay';root.hidden=true;document.body.append(root);}return root;}
 function card(title,sub,body){return '<section class="mm-assess-card"><span class="mm-assess-eyebrow">MINDMETRIC 2.0 · SELF-REFLECTION</span><h2>'+title+'</h2><p class="mm-assess-intro">'+sub+'</p>'+body+'</section>';}
 function rating(name,label,options,min=1){return '<label class="mm-assess-field"><span>'+label+'</span><select name="'+name+'"><option value="">Prefer not to say</option>'+options.map((x,i)=>'<option value="'+(i+min)+'">'+x+'</option>').join('')+'</select></label>';}
-function scale(name,label){return '<label class="mm-assess-field"><span>'+label+'</span><input type="range" name="'+name+'" min="1" max="5" value="'+(form[name]||3)+'" oninput="this.nextElementSibling.textContent=this.value+'/5"><output>'+(form[name]||3)+'/5</output></label>';}
 function renderStep(){
  const root=shell();root.hidden=false;
  let body='';
