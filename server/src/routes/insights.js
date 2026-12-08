@@ -24,7 +24,7 @@ router.get('/analytics', async (req,res,next)=>{
     const since = new Date();
     since.setHours(0,0,0,0);
     since.setDate(since.getDate()-(rangeDays*2));
-    const assessments = await StressAssessment.find({user:req.user._id,createdAt:{$gte:since}})
+    const assessments = await StressAssessment.find({user:req.user._id,assessmentVersion:{$ne:2},createdAt:{$gte:since}})
       .sort({createdAt:1})
       .select('mood moodLabel reflectionScore weightedStressIndex pss4Score sleepQuality workloadLevel energyLevel tensionLevel sleepHours bedtime wakeTime moodTriggers mainStressor createdAt');
     res.json(buildAnalytics({assessments,rangeDays}));
@@ -36,7 +36,7 @@ router.get('/weekly', async (req, res, next) => {
     const since = new Date();
     since.setDate(since.getDate() - 6);
     since.setHours(0, 0, 0, 0);
-    const assessments = await StressAssessment.find({ user: req.user._id, createdAt: { $gte: since } })
+    const assessments = await StressAssessment.find({ user: req.user._id, assessmentVersion: { $ne: 2 }, createdAt: { $gte: since } })
       .sort({ createdAt: 1 })
       .select('mood reflectionScore weightedStressIndex pss4Score sleepQuality workloadLevel energyLevel tensionLevel sleepHours bedtime wakeTime activityMinutes screenTimeMinutes hydrationMl workLifeBalance dailyRoutine foodQuality moodIntensity stressIntensity moodTriggers moodLabel mainStressor createdAt');
     const avg = values => values.length ? Math.round(values.reduce((a,b)=>a+b,0)/values.length) : null;
