@@ -38,7 +38,7 @@ function scorePss10(answers) {
 function normalizeAssessment(input={}) {
   const emotionItems = Array.isArray(input.emotional?.items) ? input.emotional.items : [];
   if (emotionItems.length > EMOTIONS.length || emotionItems.some(item => !item || !EMOTIONS.includes(item.emotion) || !FREQUENCIES.includes(item.frequency))) throw new Error('Invalid emotional assessment responses.');
-  const emotional = { items: emotionItems.map(item => ({emotion:item.emotion,intensity:boundedInt(item.intensity,1,10,'Emotional intensity'),frequency:item.frequency})) };
+  const emotional = { dailyPressure: optionalRating(input.emotional?.dailyPressure,1,10,'Daily pressure'), items: emotionItems.map(item => ({emotion:item.emotion,intensity:boundedInt(item.intensity,1,10,'Emotional intensity'),frequency:item.frequency})) };
   const physicalItems = Array.isArray(input.physical?.items) ? input.physical.items : [];
   if (physicalItems.length > PHYSICAL.length || physicalItems.some(item => !item || !PHYSICAL.includes(item.symptom))) throw new Error('Invalid physical symptom selections.');
   const physical = { items: physicalItems.map(item => ({symptom:item.symptom,intensity:boundedInt(item.intensity,1,10,'Symptom intensity'),frequency:FREQUENCIES.includes(item.frequency)?item.frequency:'sometimes'})) };
@@ -84,7 +84,7 @@ function normalizeAssessment(input={}) {
     reflection,
     availableDimensions:[
       ...(psychological.instrument?['psychological']:[]),
-      ...(emotional.items.length?['emotional']:[]),
+      ...(emotional.items.length||emotional.dailyPressure!==null?['emotional']:[]),
       ...(physical.items.length?['physical']:[]),
       ...(Object.values(sleepLifestyle).some(v=>v!==null)?['sleepLifestyle']:[]),
       ...(triggers.length||triggerDescription?['triggers']:[]),
