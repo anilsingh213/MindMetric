@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f6f7fb" />
   <meta name="description" content="MindMetric helps you notice stress patterns, check in with yourself, and build healthier daily habits." />
   <title>MindMetric — Your personal wellness space</title>
+  <link rel="stylesheet" href="./mindmetric-assessment-v2.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1348,6 +1349,7 @@ body.dark-theme .detect-hero{background:linear-gradient(115deg,#1b3934,#203b3d 4
   <div class="breath-modal" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="breathTitle"><div class="modal-card"><div class="eyebrow">A MOMENT FOR YOU</div><h3 id="breathTitle">Let's slow things down.</h3><p>Follow the gentle rhythm. No need to force your breath.</p><div class="breath-orb" id="breathOrb"><strong id="breathCue">Ready?</strong></div><div style="font:700 12px Manrope" id="breathTimer">2:00</div><button class="primary-btn" id="beginBreath">Begin exercise</button><br><button class="modal-close" id="closeBreath">Close for now</button></div></div>
 </div>
 <script src="./mindmetric-api.js?v=1"></script>
+<script src="./mindmetric-assessment-v2.js?v=1"></script>
 <script>
   const $ = (s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
   const toast=(message)=>{const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)};
