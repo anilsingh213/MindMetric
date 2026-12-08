@@ -15,12 +15,12 @@ router.get('/', async (req, res, next) => {
     since.setDate(since.getDate() - 6);
     since.setHours(0, 0, 0, 0);
     const [latestCheckIn, checkInCount, journalCount, gameDoc, relaxationDoc, weeklyCheckIns] = await Promise.all([
-      StressAssessment.findOne({ user }).sort({ createdAt: -1 }).select('mood reflectionScore weightedStressIndex sleepHours createdAt'),
-      StressAssessment.countDocuments({ user }),
+      StressAssessment.findOne({ user, assessmentVersion: { $ne: 2 } }).sort({ createdAt: -1 }).select('mood reflectionScore weightedStressIndex sleepHours createdAt'),
+      StressAssessment.countDocuments({ user, assessmentVersion: { $ne: 2 } }),
       JournalEntry.countDocuments({ user }),
       GamePlay.findOne({ user }).select('sessions').lean(),
       RelaxationActivity.findOne({ user }).select('sessions').lean(),
-      StressAssessment.find({ user, createdAt: { $gte: since } }).sort({ createdAt: 1 }).select('reflectionScore weightedStressIndex createdAt')
+      StressAssessment.find({ user, assessmentVersion: { $ne: 2 }, createdAt: { $gte: since } }).sort({ createdAt: 1 }).select('reflectionScore weightedStressIndex createdAt')
     ]);
     const dailyTrend = Array.from({ length: 7 }, (_, index) => {
       const date = new Date(since);
