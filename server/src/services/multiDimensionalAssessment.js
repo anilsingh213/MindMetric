@@ -66,6 +66,7 @@ function normalizeAssessment(input={}) {
   let psychological = { instrument:null, answers:[], score:null, scoringVersion:null };
   if (instrumentIn.instrument) {
     if (!['PSS-4','PSS-10'].includes(instrumentIn.instrument)) throw new Error('Unsupported perceived-stress instrument.');
+    if (instrumentIn.instrument === 'PSS-10') throw new Error('PSS-10 is not enabled until the applicable use permission is confirmed.');
     const answers = instrumentIn.instrument === 'PSS-4' ? instrumentIn.answers : instrumentIn.answers;
     const score = instrumentIn.instrument === 'PSS-4' ? scorePss4(answers) : scorePss10(answers);
     psychological = {instrument:instrumentIn.instrument,answers:answers.slice(),score,scoringVersion:instrumentIn.instrument+'-standard-reverse-items-v1'};
