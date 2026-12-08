@@ -9,7 +9,7 @@ const stressAssessmentSchema = new mongoose.Schema({
   mood: {
     type: String,
     enum: ['great', 'good', 'okay', 'low', 'rough', 'happy', 'relaxed', 'calm', 'neutral', 'sad', 'lonely', 'angry', 'anxious', 'stressed', 'tired', 'excited', 'confused'],
-    required: true
+    required: false
   },
   moodLabel: { type: String, default: null },
   pss4Answers: { type: [Number], default: [] },
