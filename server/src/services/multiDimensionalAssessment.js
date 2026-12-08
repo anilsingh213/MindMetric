@@ -37,7 +37,7 @@ function scorePss10(answers) {
 }
 function normalizeAssessment(input={}) {
   const emotionItems = Array.isArray(input.emotional?.items) ? input.emotional.items : [];
-  if (emotionItems.length > EMOTIONS.length || emotionItems.some(item => !item || !EMOTIONS.includes(item.emotion) || (item.frequency!==null&&!FREQUENCIES.includes(item.frequency)))) throw new Error('Invalid emotional assessment responses.');
+  if (emotionItems.length > EMOTIONS.length || emotionItems.some(item => !item || !EMOTIONS.includes(item.emotion) || (item.frequency!=null&&!FREQUENCIES.includes(item.frequency)))) throw new Error('Invalid emotional assessment responses.');
   const emotional = { dailyPressure: optionalRating(input.emotional?.dailyPressure,1,10,'Daily pressure'), items: emotionItems.map(item => ({emotion:item.emotion,intensity:item.intensity==null?null:boundedInt(item.intensity,1,10,'Emotional intensity'),frequency:item.frequency||null})) };
   const physicalItems = Array.isArray(input.physical?.items) ? input.physical.items : [];
   if (physicalItems.length > PHYSICAL.length || physicalItems.some(item => !item || !PHYSICAL.includes(item.symptom) || (item.frequency!=null&&!FREQUENCIES.includes(item.frequency)))) throw new Error('Invalid physical symptom selections.');
