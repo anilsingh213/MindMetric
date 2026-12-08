@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const StressAssessment = require('../models/StressAssessment');
 const requireAuth = require('../middleware/auth');
+const { normalizeAssessment, buildSummary } = require('../services/multiDimensionalAssessment');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -19,6 +20,51 @@ function calculateReflectionScore({ mood, sleepQuality, workloadLevel, energyLev
     + (6 - energyLevel) * 15 + tensionLevel * 15;
   return Math.max(0, Math.min(100, Math.round((raw - 100) / 4)));
 }
+
+// Version 2 assessment endpoints reuse the existing StressAssessment collection and auth.
+router.post('/multidimensional', async (req, res, next) => {
+  try {
+    const idempotencyKey = String(req.get('Idempotency-Key') || req.body.idempotencyKey || '').trim();
+    if (!idempotencyKey || idempotencyKey.length > 100) return res.status(400).json({message:'A valid Idempotency-Key is required.'});
+    const existing = await StressAssessment.findOne({user:req.user._id,idempotencyKey}).select('-__v');
+    if (existing) return res.status(200).json({assessment:existing,duplicate:true});
+    const multidimensional = normalizeAssessment(req.body);
+    if (!multidimensional.availableDimensions.length) return res.status(400).json({message:'Complete at least one assessment section before saving.'});
+    const assessmentSummary = buildSummary(multidimensional);
+    const record = await StressAssessment.create({
+      user:req.user._id,
+      mood:'neutral',
+      sleepQuality:multidimensional.sleepLifestyle.sleepQuality,
+      workloadLevel:multidimensional.sleepLifestyle.workload,
+      energyLevel:multidimensional.sleepLifestyle.dailyEnergy,
+      tensionLevel:null,
+      sleepHours:multidimensional.sleepLifestyle.sleepHours,
+      moodTriggers:[],
+      note:'',
+      reflectionScore:null,
+      assessmentVersion:2,
+      idempotencyKey,
+      multidimensional,
+      assessmentSummary
+    });
+    return res.status(201).json({assessment:record,summary:assessmentSummary});
+  } catch(error) {
+    if (error.code === 11000) {
+      const existing = await StressAssessment.findOne({user:req.user._id,idempotencyKey:String(req.get('Idempotency-Key') || req.body.idempotencyKey || '')}).select('-__v');
+      if (existing) return res.status(200).json({assessment:existing,duplicate:true});
+    }
+    if (error instanceof Error && !error.name?.includes('Mongo')) return res.status(400).json({message:error.message});
+    return next(error);
+  }
+});
+
+router.get('/multidimensional/history', async (req,res,next) => {
+  try {
+    const limit=Math.min(Math.max(Number.parseInt(req.query.limit,10)||30,1),100);
+    const records=await StressAssessment.find({user:req.user._id,assessmentVersion:2}).sort({createdAt:-1}).limit(limit).select('-__v');
+    res.json({assessments:records});
+  } catch(error){next(error);}
+});
 
 router.post('/', async (req, res, next) => {
   try {
