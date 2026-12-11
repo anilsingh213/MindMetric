@@ -8,7 +8,6 @@ const games=[
 {id:'color-sorting',name:'Color Sorting',icon:'🎨',desc:'Sort the colored balls into matching tubes, one move at a time.',level:'Medium',time:'3–5 min',tone:'#f4e9dc'},
 {id:'memory-match',name:'Memory Match',icon:'🧠',desc:'Flip cards, find pairs and give your attention a gentle workout.',level:'Easy–Hard',time:'2–4 min',tone:'#eee8f7'},
 {id:'puzzle-challenge',name:'Puzzle Challenge',icon:'🧩',desc:'Arrange the numbered tiles in order to complete the puzzle.',level:'Medium',time:'3–5 min',tone:'#e9efe5'},
-{id:'connecting-dots',name:'Connecting Dots',icon:'🔵',desc:'Connect matching dots on a simple grid without crossing paths.',level:'Medium',time:'2–4 min',tone:'#e8edf7'}
 ];
 const api=()=>window.MINDMETRIC_API_ROOT||'https://mindmetric-egrl.onrender.com';
 const account=()=>sessionStorage.getItem('mindmetric_mode')==='account';
@@ -118,7 +117,7 @@ if(id==='breathing-bubble')return '<div style="text-align:center"><strong>Follow
 if(id==='memory-match')return '<div style="width:100%;text-align:center"><strong>Find the matching pairs</strong><p style="font-size:11px;color:#61756b">Moves: <b id="gzMoves">0</b> · Pairs: <b id="gzPairs">0/6</b></p><div class="gz-memory-grid" id="gzMemory"></div><div style="margin-top:10px"><label style="font-size:10px">Difficulty <select id="gzDifficulty"><option value="6">Easy · 6 pairs</option><option value="8">Medium · 8 pairs</option><option value="10">Hard · 10 pairs</option></select></label></div></div>';
 if(id==='color-sorting')return '<div style="width:100%;text-align:center"><strong>Sort each color into its tube</strong><p style="font-size:11px;color:#61756b">Select a tube, then select the tube to move its top ball.</p><label style="font-size:10px">Difficulty <select id="gzSortDifficulty"><option value="3">Easy · 3 colors</option><option value="4" selected>Medium · 4 colors</option><option value="5">Hard · 5 colors</option></select></label><div class="gz-tubes" id="gzTubes"></div><p style="font-size:10px;color:#61756b">Complete when every tube contains one color.</p></div>';
 if(id==='puzzle-challenge')return '<div style="width:100%;text-align:center"><strong>Arrange the numbers from 1 to 8</strong><p style="font-size:11px;color:#61756b">Move a tile into the empty space next to it.</p><label style="font-size:10px">Difficulty <select id="gzPuzzleDifficulty"><option value="easy">Easy</option><option value="medium">Medium</option></select></label><div class="gz-puzzle-grid" id="gzPuzzle"></div></div>';
-return '<div style="width:100%;text-align:center"><strong>Connect the matching colors</strong><p style="font-size:11px;color:#61756b">Tap two dots of the same color to connect a pair.</p><div class="gz-dots-grid" id="gzDots"></div><p style="font-size:10px;color:#61756b" id="gzDotProgress">0 / 3 pairs connected</p></div>';
+return '';
 }
 function bindControls(){host().querySelector('#gzSound').onclick=()=>{sound=!sound;host().querySelector('#gzSound').textContent=sound?'Sound ON':'Sound OFF';playTone()};host().querySelector('#gzPause').onclick=()=>{paused=!paused;host().querySelector('#gzPause').textContent=paused?'Resume':'Pause';host().querySelector('#gzStatus').textContent=paused?'Game paused. Take your time.':'You are back in the game.';if(current.id==='breathing-bubble'&&breathCycleFn){if(paused){if(breathInterval)clearInterval(breathInterval);breathInterval=null}else{breathInterval=setInterval(breathCycleFn,breathDuration)}}};host().querySelector('#gzRestart').onclick=()=>startGame(current.id);host().querySelector('#gzExit').onclick=()=>finish(false,true)}
 function score(n=1){gameState.score=(gameState.score||0)+n;const e=host().querySelector('#gzScore');if(e)e.textContent='Score: '+gameState.score;playTone(550+n*35)}
@@ -133,7 +132,7 @@ if(id==='breathing-bubble'){let interval=null;host().querySelector('#gzBreathSta
 if(id==='memory-match')initMemory(6);
 if(id==='color-sorting')initSort();
 if(id==='puzzle-challenge')initPuzzle();
-if(id==='connecting-dots')initDots();
+
 }
 function initMemory(pairs){const icons=['🌿','🌙','☁️','🌼','🍃','⭐','🫧','🌸','🌊','🦋'].slice(0,pairs),deck=[...icons,...icons].sort(()=>Math.random()-.5),box=host().querySelector('#gzMemory');gameState.flips=[];gameState.matched=[];gameState.moves=0;box.innerHTML=deck.map((x,i)=>'<button class="gz-memory-card" data-card="'+i+'">?</button>').join('');box.style.gridTemplateColumns='repeat('+(pairs>6?5:4)+',1fr)';box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(paused||gameState.matched.includes(i)||gameState.flips.includes(i)||gameState.flips.length===2)return;gameState.flips.push(i);b.textContent=deck[i];b.classList.add('flipped');if(gameState.flips.length===2){gameState.moves++;host().querySelector('#gzMoves').textContent=gameState.moves;const [a,z]=gameState.flips;if(deck[a]===deck[z]){gameState.matched.push(a,z);[a,z].forEach(k=>box.children[k].classList.add('matched'));gameState.flips=[];score(10);host().querySelector('#gzPairs').textContent=(gameState.matched.length/2)+'/'+pairs;if(gameState.matched.length===deck.length)done()}else setTimeout(()=>{[a,z].forEach(k=>{box.children[k].textContent='?';box.children[k].classList.remove('flipped')});gameState.flips=[]},650)}});host().querySelector('#gzDifficulty').onchange=e=>{const n=Number(e.target.value);startGame('memory-match');initMemory(n)}}
 function initSort(){
@@ -163,32 +162,7 @@ function initSort(){
  draw();
  host().querySelector('#gzSortDifficulty').onchange=()=>initSort();
 }
-function initPuzzle(){const a=[1,2,3,4,5,6,7,8,0],difficulty=host().querySelector('#gzPuzzleDifficulty')?.value||'easy';for(let i=0;i<(difficulty==='medium'?90:28);i++){const z=a.indexOf(0),opts=[z-3,z+3,z%3?z-1:-1,z%3<2?z+1:-1].filter(n=>n>=0&&n<9);const n=opts[Math.floor(Math.random()*opts.length)];[a[z],a[n]]=[a[n],a[z]]}gameState.tiles=a;const box=host().querySelector('#gzPuzzle');draw();function draw(){box.innerHTML=a.map((v,i)=>'<button class="gz-puzzle-piece" data-tile="'+i+'" style="'+(!v?'opacity:.25;background:transparent':'')+'">'+(v||'')+'</button>').join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.tile),z=a.indexOf(0);if([z-3,z+3,z%3?z-1:-1,z%3<2?z+1:-1].includes(i)){[a[i],a[z]]=[a[z],a[i]];score(1);draw();if(a.every((v,k)=>v===(k===8?0:k+1)))done()}});host().querySelector('#gzPuzzleDifficulty').onchange=()=>initPuzzle()}}function initDots(){
- const box=host().querySelector('#gzDots');
- const pairs=[[0,4],[5,9],[10,14]],colors=['#e27a7a','#65a6d8','#8d78c7'];
- gameState.dotPairs=[];
- box.innerHTML=Array.from({length:15},(_,index)=>{
-  const pairIndex=pairs.findIndex(pair=>pair.includes(index));
-  return '<button class="gz-dot" style="--dot:'+colors[pairIndex]+'" data-dot="'+index+'" aria-label="Dot '+(index+1)+'"></button>';
- }).join('');
- let selected=null;
- box.querySelectorAll('button').forEach(button=>{
-  button.onclick=()=>{
-   const index=Number(button.dataset.dot);
-   if(selected===null){selected=index;button.style.background='var(--dot)';return;}
-   const pairIndex=pairs.findIndex(pair=>pair.includes(selected)&&pair.includes(index));
-   if(pairIndex>=0&&selected!==index&&!gameState.dotPairs.includes(pairIndex)){
-    gameState.dotPairs.push(pairIndex);
-    box.querySelectorAll('button').forEach(dot=>{if(pairs[pairIndex].includes(Number(dot.dataset.dot)))dot.classList.add('connected');});
-    score(10);
-    host().querySelector('#gzDotProgress').textContent=gameState.dotPairs.length+' / 3 pairs connected';
-    if(gameState.dotPairs.length===3)done();
-   }
-   selected=null;
-  };
- });
-}
-document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;const pageNav=target?.closest('[data-page]');if(pageNav&&pageNav.dataset.page!=='gamezone'&&current&&started){finish(false,false);current=null;}const nav=target?.closest('[data-page="gamezone"]');if(nav){setTimeout(()=>{if(!host())return;renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())},0)}},{capture:true});
+function initPuzzle(){const a=[1,2,3,4,5,6,7,8,0],difficulty=host().querySelector('#gzPuzzleDifficulty')?.value||'easy';for(let i=0;i<(difficulty==='medium'?90:28);i++){const z=a.indexOf(0),opts=[z-3,z+3,z%3?z-1:-1,z%3<2?z+1:-1].filter(n=>n>=0&&n<9);const n=opts[Math.floor(Math.random()*opts.length)];[a[z],a[n]]=[a[n],a[z]]}gameState.tiles=a;const box=host().querySelector('#gzPuzzle');draw();function draw(){box.innerHTML=a.map((v,i)=>'<button class="gz-puzzle-piece" data-tile="'+i+'" style="'+(!v?'opacity:.25;background:transparent':'')+'">'+(v||'')+'</button>').join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.tile),z=a.indexOf(0);if([z-3,z+3,z%3?z-1:-1,z%3<2?z+1:-1].includes(i)){[a[i],a[z]]=[a[z],a[i]];score(1);draw();if(a.every((v,k)=>v===(k===8?0:k+1)))done()}});host().querySelector('#gzPuzzleDifficulty').onchange=()=>initPuzzle()}}document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;const pageNav=target?.closest('[data-page]');if(pageNav&&pageNav.dataset.page!=='gamezone'&&current&&started){finish(false,false);current=null;}const nav=target?.closest('[data-page="gamezone"]');if(nav){setTimeout(()=>{if(!host())return;renderHome();loadHistory().then(()=>{if(document.getElementById('page-gamezone')?.classList.contains('active'))renderHome()}).catch(()=>renderHome())},0)}},{capture:true});
 const gamePage=document.getElementById('page-gamezone');
 if(gamePage&&'MutationObserver'in window){const gamePageObserver=new MutationObserver(()=>{if(gamePage.classList.contains('active')&&host()?.querySelector('.gz-loading')){renderHome();loadHistory().then(()=>{if(gamePage.classList.contains('active'))renderHome()}).catch(()=>renderHome())}});gamePageObserver.observe(gamePage,{attributes:true,attributeFilter:['class']});}
 // Render the game catalogue immediately, even when this page is initially hidden.
