@@ -2,7 +2,7 @@ const express=require('express');
 const GamePlay=require('../models/GamePlay');
 const requireAuth=require('../middleware/auth');
 const router=express.Router();router.use(requireAuth);
-const allowed=new Set(['bubble-pop','water-ripple','breathing-bubble','color-sorting','memory-match','puzzle-challenge','connecting-dots']);
+const allowed=new Set(['bubble-pop','water-ripple','breathing-bubble','color-sorting','memory-match','puzzle-challenge']);
 router.get('/',async(req,res,next)=>{try{const doc=await GamePlay.findOne({user:req.user._id}).select('sessions').lean();res.json({sessions:(doc?.sessions||[]).slice(-200).reverse()});}catch(e){next(e);}});
 router.post('/session',async(req,res,next)=>{try{
  const {gameId,gameName,durationSeconds,score,completed}=req.body;
